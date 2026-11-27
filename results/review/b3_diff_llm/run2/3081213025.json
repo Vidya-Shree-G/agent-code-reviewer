@@ -1,0 +1,150 @@
+{
+ "pr_id": 3081213025,
+ "repository": "wandb/weave",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Summary field default should be None to match existing behavior",
+   "explanation": "The requirement states that users should be able to edit summary and ensure those edits are included in the eventual data write. However, changing the default from None to {} means that even when no summary is explicitly set, the field will be an empty dict instead of None. This could cause confusion in the deep merge logic and potentially break existing behavior where None was used to indicate no summary was set.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "summary=dict(server_call.summary) if server_call.summary is not None else {}",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent summary initialization for loaded calls",
+   "explanation": "When loading a call from the server, summary is initialized as {} instead of None. This creates inconsistency with the behavior for newly created calls where summary is None by default. This could lead to unexpected behavior in the deep merge logic where the distinction between 'no summary set' and 'empty summary' becomes blurred.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential performance issue with deep copy",
+   "explanation": "The code uses copy.deepcopy() on the user's summary, which can be expensive for large summary dictionaries. While this is necessary for deep merging, it could be a performance bottleneck in high-frequency calling scenarios. The deep copy should be optimized to only copy what's necessary for the merge operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 821,
+   "quote": "if self.__dict__.get(\"_frozen\", False):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Attribute freezing mechanism may not work correctly with inheritance",
+   "explanation": "The freeze check uses `self.__dict__.get(\"_frozen\", False)` which may not work correctly if the AttributesDict is subclassed or if the __dict__ structure is modified. This could lead to attributes still being modifiable after freezing in certain edge cases, violating the requirement that attributes become immutable once the call starts.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 821
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Summary field default should be None to match existing behavior",
+   "explanation": "The requirement states that users should be able to edit summary and ensure those edits are included in the eventual data write. However, changing the default from None to {} means that even when no summary is explicitly set, the field will be an empty dict instead of None. This could cause confusion in the deep merge logic and potentially break existing behavior where None was used to indicate no summary was set.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "summary=dict(server_call.summary) if server_call.summary is not None else {}",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent summary initialization for loaded calls",
+   "explanation": "When loading a call from the server, summary is initialized as {} instead of None. This creates inconsistency with the behavior for newly created calls where summary is None by default. This could lead to unexpected behavior in the deep merge logic where the distinction between 'no summary set' and 'empty summary' becomes blurred.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential performance issue with deep copy",
+   "explanation": "The code uses copy.deepcopy() on the user's summary, which can be expensive for large summary dictionaries. While this is necessary for deep merging, it could be a performance bottleneck in high-frequency calling scenarios. The deep copy should be optimized to only copy what's necessary for the merge operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 821,
+   "quote": "if self.__dict__.get(\"_frozen\", False):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Attribute freezing mechanism may not work correctly with inheritance",
+   "explanation": "The freeze check uses `self.__dict__.get(\"_frozen\", False)` which may not work correctly if the AttributesDict is subclassed or if the __dict__ structure is modified. This could lead to attributes still being modifiable after freezing in certain edge cases, violating the requirement that attributes become immutable once the call starts.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 821
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 6166,
+  "completion_tokens": 635,
+  "seconds": 3.374006167985499,
+  "parse_failures": 0
+ },
+ "seconds": 3.4
+}

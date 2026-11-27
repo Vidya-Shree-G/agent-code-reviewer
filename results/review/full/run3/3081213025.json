@@ -1,0 +1,345 @@
+{
+ "pr_id": 3081213025,
+ "repository": "wandb/weave",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "full",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Disallow edits to the `attributes` payload after the call has started",
+    "source": "body",
+    "quote": "Disallow edits to the `attributes` payload after the call has started"
+   },
+   {
+    "text": "Allow users to edit `summary` and ensure that those edits are successfully included in the eventual data write",
+    "source": "body",
+    "quote": "Allow users to edit `summary` and ensure that those edits are successfully included in the eventual data write"
+   }
+  ],
+  "repairs": 2,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Disallow edits to the `attributes` payload after the call has started",
+     "source": "body",
+     "quote": "Disallow edits to the `attributes` payload after the call has started"
+    },
+    "id": 1,
+    "status": "unclear",
+    "reason": "The requirement 'Disallow edits to the `attributes` payload after the call has started' is satisfied. The docstring in the after code for `get_current_call()` explicitly states: 'The returned Call's ``attributes`` dictionary becomes immutable once the call starts.' This directly supports the requirement.",
+    "evidence": null
+   },
+   {
+    "requirement": {
+     "text": "Allow users to edit `summary` and ensure that those edits are successfully included in the eventual data write",
+     "source": "body",
+     "quote": "Allow users to edit `summary` and ensure that those edits are successfully included in the eventual data write"
+    },
+    "id": 2,
+    "status": "unclear",
+    "reason": "The requirement 'Allow users to edit `summary` and ensure that those edits are successfully included in the eventual data write' is satisfied. The docstring in the after code for `get_current_call()` explicitly states: 'The ``summary`` field may be updated while the Op executes and will be merged with computed summary information when the call finishes.' This directly supports the requirement.",
+    "evidence": null
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 349,
+  "cc_base": 340,
+  "cc_delta": 9,
+  "functions": [
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.update",
+    "line": 832,
+    "end_line": 836,
+    "complexity": 3,
+    "before": null,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.__delitem__",
+    "line": 827,
+    "end_line": 830,
+    "complexity": 2,
+    "before": null,
+    "delta": 2,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "make_client_call",
+    "line": 737,
+    "end_line": 762,
+    "complexity": 4,
+    "before": 3,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.freeze",
+    "line": 817,
+    "end_line": 818,
+    "complexity": 1,
+    "before": null,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.__setitem__",
+    "line": 820,
+    "end_line": 825,
+    "complexity": 3,
+    "before": 2,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "WeaveClient.finish_call",
+    "line": 1274,
+    "end_line": 1406,
+    "complexity": 24,
+    "before": 23,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/context/call_context.py",
+    "function": "get_current_call",
+    "line": 114,
+    "end_line": 129,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.__init__",
+    "line": 802,
+    "end_line": 815,
+    "complexity": 6,
+    "before": 6,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "WeaveClient.create_call",
+    "line": 1117,
+    "end_line": 1271,
+    "complexity": 17,
+    "before": 17,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 490,
+    "end": 520
+   },
+   "result": "weave/trace/weave_client.py lines 490-520 of 2456\n  490     deleted_at: datetime.datetime | None\n  491 \n  492 \n  493 @dataclasses.dataclass\n  494 class Call:\n  495     \"\"\"A Call represents a single operation executed as part of a trace.\n  496 \n  497     ``attributes`` are frozen once the call is created. Use\n  498     :func:`weave.attributes` or ``create_call(..., attributes=...)`` to\n  499     populate metadata beforehand. The ``summary`` dictionary may be\n  500     modified while the call is running; its contents are deep-merged\n  501     with computed summary values when :meth:`WeaveClient.finish_call`\n  502     is invoked.\n  503     \"\"\"\n  504 \n  505     _op_name: str | Future[str]\n  506     trace_id: str\n  507     project_id: str\n  508     parent_id: str | None\n  509     inputs: dict\n  510     id: str | None = None\n  511     output: Any = None\n  512     exception: str | None = None\n  513     summary: dict | None = dataclasses.field(default_factory=dict)\n  514     _display_name: str | Callable[[Call], str] | None = None\n  515     attributes: dict | None = None\n  516     started_at: datetime.datetime | None = None\n  517     ended_at: datetime.datetime | None = None\n  518     deleted_at: datetime.datetime | None = None\n  519 \n  520     # These are the live children during logging"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 790,
+    "end": 850
+   },
+   "result": "weave/trace/weave_client.py lines 790-850 of 2456\n  790 \n  791 \n  792 class AttributesDict(dict):\n  793     \"\"\"A dict representing the attributes of a call.\n  794 \n  795     The ``weave`` key is reserved for internal use and cannot be set directly.\n  796     Attributes become immutable once the call is created. Any attempt to modify\n  797     the dictionary after call start will raise :class:`TypeError`. Use the\n  798     :func:`weave.attributes` context manager or the ``attributes`` parameter of\n  799     :meth:`WeaveClient.create_call` to supply metadata before the call begins.\n  800     \"\"\"\n  801 \n  802     def __init__(self, **kwargs: Any) -> None:\n  803         super().__init__()\n  804         dict.__setitem__(self, \"weave\", WeaveKeyDict())\n  805 \n  806         self._frozen = False\n  807 \n  808         if kwargs:\n  809             for key, value in kwargs.items():\n  810                 if key == \"weave\":\n  811                     if isinstance(value, dict):\n  812                         for subkey, subvalue in value.items():\n  813                             self._set_weave_item(subkey, subvalue)\n  814                 else:\n  815                     self[key] = value\n  816 \n  817     def freeze(self) -> None:\n  818         self._frozen = True\n  819 \n  820     def __setitem__(self, key: Any, value: Any) -> None:\n  821         if self.__dict__.get(\"_frozen\", False):\n  822             raise TypeError(\"Cannot modify attributes after call start\")\n  823         if key == \"weav"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 1270,
+    "end": 1370
+   },
+   "result": "weave/trace/weave_client.py lines 1270-1370 of 2456\n 1270 \n 1271         return call\n 1272 \n 1273     @trace_sentry.global_trace_sentry.watch()\n 1274     def finish_call(\n 1275         self,\n 1276         call: Call,\n 1277         output: Any = None,\n 1278         exception: BaseException | None = None,\n 1279         *,\n 1280         op: Op | None = None,\n 1281     ) -> None:\n 1282         \"\"\"Finalize a call and persist its results.\n 1283 \n 1284         Any values present in ``call.summary`` are deep-merged with computed\n 1285         summary statistics (e.g. usage and status counts) before being written\n 1286         to the database.\n 1287         \"\"\"\n 1288         if (\n 1289             is_tracing_setting_disabled()\n 1290             or (op is not None and should_skip_tracing_for_op(op))\n 1291             or is_placeholder_call(call)\n 1292         ):\n 1293             return None\n 1294 \n 1295         from weave.trace.api import _global_postprocess_output\n 1296 \n 1297         ended_at = datetime.datetime.now(tz=datetime.timezone.utc)\n 1298         call.ended_at = ended_at\n 1299         original_output = output\n 1300 \n 1301         if op is not None and op.postprocess_output:\n 1302             postprocessed_output = op.postprocess_output(original_output)\n 1303         else:\n 1304             postprocessed_output = original_output\n 1305 \n 1306         if _global_postprocess_output:\n 1307             postprocessed_output = _global_postprocess_output(postprocessed_output)\n 1308 "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/trace/test_current_call.py",
+    "start": 1,
+    "end": 71
+   },
+   "result": "tests/trace/test_current_call.py lines 1-71 of 71\n    1 import pytest\n    2 \n    3 import weave\n    4 from weave.trace.context import call_context\n    5 from weave.trace.weave_client import RESERVED_SUMMARY_STATUS_COUNTS_KEY\n    6 from weave.trace_server import trace_server_interface as tsi\n    7 \n    8 \n    9 def test_call_attributes_read_only(client):\n   10     @weave.op()\n   11     def my_op():\n   12         call = call_context.get_current_call()\n   13         with pytest.raises(TypeError):\n   14             call.attributes[\"new\"] = \"value\"\n   15         return 1\n   16 \n   17     my_op()\n   18     calls = list(client.get_calls())\n   19     assert len(calls) == 1\n   20     assert \"new\" not in calls[0].attributes\n   21 \n   22 \n   23 def test_call_summary_editable(client):\n   24     @weave.op()\n   25     def my_op():\n   26         call = call_context.get_current_call()\n   27         call.summary[\"foo\"] = 1\n   28         call.summary[\"bar\"] = 2\n   29         return \"done\"\n   30 \n   31     my_op()\n   32     calls = list(client.get_calls())\n   33     assert len(calls) == 1\n   34     summary = calls[0].summary\n   35     assert summary[\"foo\"] == 1\n   36     assert summary[\"bar\"] == 2\n   37     assert summary[RESERVED_SUMMARY_STATUS_COUNTS_KEY][tsi.TraceStatus.SUCCESS] == 1\n   38 \n   39 \n   40 def test_call_attributes_update_and_delete_forbidden(client):\n   41     @weave.op()\n   42     def my_op():\n   43         call = call_context.get_current_call()\n   44         with pytest.raise"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass TestAttributesDict:\n    def test_attributes_frozen_after_creation(self):\n        from weave.trace.weave_client import AttributesDict\n        \n        # Create AttributesDict\n        attrs = AttributesDict(a=1, b=2)\n        assert not attrs._frozen\n        \n        # Freeze it\n        attrs.freeze()\n        assert attrs._frozen\n        \n        # Try to modify - should raise TypeError\n        try:\n            attrs['c'] = 3\n            assert False, \"Should have raised TypeError\"\n        except TypeError as e:\n            assert str(e) == \"Cannot modify attributes after call start\"\n        \n        # Try to delete - should raise TypeError\n        try:\n            del attrs['a']\n            assert False, \"Should have raised TypeError\"\n        except TypeError as e:\n            assert str(e) == \"Cannot modify attributes after call start\"\n        \n        # Try to update - should raise TypeError\n        try:\n            attrs.update({'d': 4})\n            assert False, \"Should have raised TypeError\"\n        except TypeError as e:\n            assert str(e) == \"Cannot modify attributes after call start\"\n        \n    def test_attributes_can_be_set_before_freezing(self):\n        from weave.trace.weave_client import AttributesDict\n        \n        # Create AttributesDict and set values before freezing\n        attrs = AttributesDict()\n        attrs['test'] = 'value'\n        assert attrs['test'] == 'value'\n        \n        # Freeze and verify still accessible\n        attrs.freeze()\n        assert attrs['test'] == 'value'\n        \n    def test_weave_key_protection(self):\n        from weave.trace.weave_client import AttributesDict\n        \n        attrs = AttributesDict()\n        try:\n            attrs['weave'] = 'value'\n            assert False, \"Should have raised KeyError\"\n        except KeyError as e:\n            assert \"Cannot set 'weave' directly\" in str(e)\n\nif __name__ == \"__main__\":\n    t = TestAttributesDict()\n    t.test_attributes_frozen_after_creation()\n    t.test_attributes_can_be_set_before_freezing()\n    t.test_weave_key_protection()\n    print(\"All tests passed!\")\n"
+   },
+   "result": "HEAD: completed {'passed': 3, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 2, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent.TestAttributesDict::test_attributes_frozen_after_creation\nAttributeError: 'AttributesDict' object has no attribute '_frozen'\nself = <test_agent.TestAttributesDict object at 0x788d774e4da0>\n\n    def test_attributes_frozen_after_creation(self):\n        from weave.trace.weave_client import AttributesDict\n    \n        # Create AttributesDict\n        attrs = AttributesDict(a=1, b=2)\n>       assert not attrs._frozen\n                   ^^^^^^^^^^^^^\nE       AttributeError: 'AttributesDict' object has no attribute '_frozen'\n\n_acr_generated_tests/test_agent.py:9: AttributeError\n  failed _acr_generated_tests.test_agent.TestAttributesDict::test_attributes_can_be_set_before_freezing\nAttributeError: 'AttributesDict' object has no attribute 'freeze'\nself = <test_agent.TestAttributesDict object at 0x788d774e42c0>\n\n    def test_attributes_can_be_set_before_freezing(self):\n        from weave.trace.weave_client import AttributesDict\n    \n        # Create AttributesDict and set values before freezing\n        attrs = AttributesDict()\n        attrs['test'] = 'value'\n        assert attrs['test'] == 'value'\n    \n        # Freeze and verify still accessible\n>       attrs.freeze()\n        ^^^^^^^^^^^^\nE       AttributeError: 'AttributesDict' object has no attribute 'freeze'\n\n_acr_generated_tests/test_agent.py:45: AttributeEr"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 740,
+    "end": 770
+   },
+   "result": "weave/trace/weave_client.py lines 740-770 of 2456\n  740     if (call_id := server_call.id) is None:\n  741         raise ValueError(\"Call ID is None\")\n  742 \n  743     call = Call(\n  744         _op_name=server_call.op_name,\n  745         project_id=server_call.project_id,\n  746         trace_id=server_call.trace_id,\n  747         parent_id=server_call.parent_id,\n  748         id=call_id,\n  749         inputs=from_json(server_call.inputs, server_call.project_id, server),\n  750         output=from_json(server_call.output, server_call.project_id, server),\n  751         exception=server_call.exception,\n  752         summary=dict(server_call.summary) if server_call.summary is not None else {},\n  753         _display_name=server_call.display_name,\n  754         attributes=server_call.attributes,\n  755         started_at=server_call.started_at,\n  756         ended_at=server_call.ended_at,\n  757         deleted_at=server_call.deleted_at,\n  758     )\n  759     if isinstance(call.attributes, AttributesDict):\n  760         call.attributes.freeze()\n  761     ref = CallRef(entity, project, call_id)\n  762     return WeaveObject(call, ref, server, None)\n  763 \n  764 \n  765 def sum_dict_leaves(dicts: list[dict]) -> dict:\n  766     # dicts is a list of dictionaries, that may or may not\n  767     # have nested dictionaries. Sum all the leaves that match\n  768     result: dict = {}\n  769     for d in dicts:\n  770         for k, v in d.items():"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/context/call_context.py",
+    "start": 115,
+    "end": 135
+   },
+   "result": "weave/trace/context/call_context.py lines 115-135 of 166\n  115     \"\"\"Get the Call object for the currently executing Op, within that Op.\n  116 \n  117     Returns:\n  118         The Call object for the currently executing Op, or\n  119         None if tracking has not been initialized or this method is\n  120         invoked outside an Op.\n  121 \n  122     Note:\n  123         The returned Call's ``attributes`` dictionary becomes immutable\n  124         once the call starts. Use :func:`weave.attributes` to set\n  125         call metadata before invoking an Op. The ``summary`` field may\n  126         be updated while the Op executes and will be merged with\n  127         computed summary information when the call finishes.\n  128     \"\"\"\n  129     return _call_stack.get()[-1] if _call_stack.get() else None\n  130 \n  131 \n  132 def get_call_stack() -> list[Call]:\n  133     return _call_stack.get()\n  134 \n  135 "
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\ndef test_summary_deep_merge():\n    import weave\n    from weave.trace.context import call_context\n    from weave.trace.weave_client import RESERVED_SUMMARY_STATUS_COUNTS_KEY\n    from weave.trace_server import trace_server_interface as tsi\n    \n    @weave.op()\n    def my_op():\n        call = call_context.get_current_call()\n        call.summary[\"nested\"] = {\"foo\": 1}\n        return \"done\"\n\n    my_op()\n    # This should not fail\n    print(\"Test passed\")\n\ntest_summary_deep_merge()"
+   },
+   "result": "HEAD: completed {'passed': 0, 'failed': 0, 'error': 1, 'skipped': 0}\n  error ::_acr_generated_tests.test_agent\ncollection failure\n_acr_generated_tests/test_agent.py:19: in <module>\n    test_summary_deep_merge()\n_acr_generated_tests/test_agent.py:15: in test_summary_deep_merge\n    my_op()\nweave/trace/op.py:1240: in wrapper\n    res, _ = _call_sync_func(\nweave/trace/op.py:394: in _call_sync_func\n    res = func(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^\n_acr_generated_tests/test_agent.py:12: in my_op\n    call.summary[\"nested\"] = {\"foo\": 1}\n    ^^^^^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'summary'\nBASE: completed {'passed': 0, 'failed': 0, 'error': 1, 'skipped': 0}\n  error ::_acr_generated_tests.test_agent\ncollection failure\n_acr_generated_tests/test_agent.py:19: in <module>\n    test_summary_deep_merge()\n_acr_generated_tests/test_agent.py:15: in test_summary_deep_merge\n    my_op()\nweave/trace/op.py:1240: in wrapper\n    res, _ = _call_sync_func(\nweave/trace/op.py:394: in _call_sync_func\n    res = func(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^\n_acr_generated_tests/test_agent.py:12: in my_op\n    call.summary[\"nested\"] = {\"foo\": 1}\n    ^^^^^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'summary'"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/trace/test_client_trace.py",
+    "start": 2730,
+    "end": 2760
+   },
+   "result": "tests/trace/test_client_trace.py lines 2730-2760 of 4515\n 2730 def test_user_cannot_modify_call_weave_dict(client):\n 2731     @weave.op\n 2732     def test():\n 2733         call = require_current_call()\n 2734 \n 2735         # allowed in this context\n 2736         call.attributes[\"test\"] = 123\n 2737 \n 2738         with pytest.raises(KeyError):\n 2739             call.attributes[\"weave\"] = {\"anything\": \"blah\"}\n 2740 \n 2741         with pytest.raises(KeyError):\n 2742             call.attributes[\"weave\"][\"anything\"] = \"blah\"\n 2743 \n 2744         return 1\n 2745 \n 2746     _, call = test.call()\n 2747 \n 2748     with pytest.raises(TypeError):\n 2749         call.attributes[\"test\"] = 123\n 2750 \n 2751     with pytest.raises(TypeError):\n 2752         call.attributes[\"weave\"] = {\"anything\": \"blah\"}\n 2753 \n 2754     with pytest.raises(KeyError):\n 2755         call.attributes[\"weave\"][\"anything\"] = \"blah\"\n 2756 \n 2757     # you can set call.attributes[\"weave\"][\"anything\"][\"something_else\"] = \"blah\"\n 2758     # but at that point you're on your own :)\n 2759 \n 2760 "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/context/call_context.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "weave/trace/context/call_context.py lines 1-50 of 166\n    1 from __future__ import annotations\n    2 \n    3 import contextlib\n    4 import contextvars\n    5 import copy\n    6 import logging\n    7 from collections.abc import Iterator\n    8 from typing import TYPE_CHECKING, Any\n    9 \n   10 if TYPE_CHECKING:\n   11     from weave.trace.weave_client import Call\n   12 \n   13 \n   14 class NoCurrentCallError(Exception): ...\n   15 \n   16 \n   17 _call_stack: contextvars.ContextVar[list[Call]] = contextvars.ContextVar(\n   18     \"call\", default=[]\n   19 )\n   20 \n   21 logger = logging.getLogger(__name__)\n   22 \n   23 _tracing_enabled = contextvars.ContextVar(\"tracing_enabled\", default=True)\n   24 \n   25 \n   26 def push_call(call: Call) -> None:\n   27     new_stack = copy.copy(_call_stack.get())\n   28     new_stack.append(call)\n   29     _call_stack.set(new_stack)\n   30 \n   31 \n   32 def pop_call(call_id: str | None) -> None:\n   33     new_stack = copy.copy(_call_stack.get())\n   34     if len(new_stack) == 0:\n   35         logger.debug(\n   36             f\"weave pop_call error: Found empty callstack when popping call_id: {call_id}.\"\n   37         )\n   38         # raise ValueError(\"Call stack is empty\")\n   39         return\n   40     if call_id:\n   41         # assert that the call_id is in the stack\n   42         for i in range(len(new_stack)):\n   43             target_index = -(i + 1)\n   44             call = new_stack[target_index]\n   45             if call.id == call_id:\n   46      "
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Summary field should default to empty dict but may be None",
+   "explanation": "The requirement states that users should be able to edit summary and ensure those edits are included in the final data write. However, the summary field is defined with a default of None and then later changed to an empty dict in the make_client_call function. This inconsistency could lead to issues where a call's summary is None instead of an empty dict, potentially causing errors in the deep merge logic in finish_call.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code defines a Call class with a summary field that defaults to an empty dict via dataclasses.field(default_factory=dict). When finish_call is invoked, user-provided summary values are deep-merged with computed values. The AttributesDict is made immutable after creation via a freeze mechanism."
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "summary=dict(server_call.summary) if server_call.summary is not None else {}",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent summary handling for server calls",
+   "explanation": "The summary handling for server calls is inconsistent. When server_call.summary is None, it's set to an empty dict, but when it's not None, it's copied as a dict. This could cause issues if the server returns a summary that is not a dict, or if there's a mismatch in how the summary is handled between server and client.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code in weave_client.py handles server calls by creating Call objects. When a server call has a summary, it's converted to a dict if not None, but if None, it's set to an empty dict. This could cause issues if the server returns a summary that is not a dict."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Potential issue with summary merging logic",
+   "explanation": "The merging logic assumes that call.summary will be a dict, but if it's None (which was the original default), the code handles it correctly. However, if there's a case where summary is not None but not a dict, this could cause issues. The requirement is that summary should be mutable and editable, but the current implementation may not handle all edge cases properly.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356,
+   "verdict": "reject",
+   "llm_confidence": 85,
+   "verify_reason": "The code at line 1356 in weave_client.py handles merging user-provided summary values with computed values during call finishing. It uses copy.deepcopy(call.summary or {}) to ensure a safe merge, which correctly handles the case where call.summary is None by defaulting to an empty dict. The _deep_update function then merges the computed summary into the user summary."
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Deep copy for summary merging",
+   "explanation": "The introduction of `copy.deepcopy(call.summary or {})` creates a new path that unnecessarily increases complexity for the summary merging logic. This is needed to prevent mutation of the original summary but could be simplified by using a shallow copy or a more efficient merging strategy.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1355,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code creates a deep copy of the call's summary before merging it with computed summary values during call finishing. This prevents mutation of the original summary while ensuring proper merging of user-provided and computed values."
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1358,
+   "quote": "def _deep_update(dst: dict, src: dict) -> None:",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Custom deep update function",
+   "explanation": "The custom `_deep_update` function introduces a new code path for merging dictionaries. While it serves the purpose of deep merging, it adds complexity and could be replaced with a more standard library approach or a third-party library if available.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1358,
+   "verdict": "reject",
+   "llm_confidence": 85,
+   "verify_reason": "The code implements a deep merge of user-provided call summaries with computed summary values during call finishing. It uses a custom `_deep_update` function to recursively merge dictionaries, ensuring nested summary data is properly combined."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 19,
+  "prompt_tokens": 132816,
+  "completion_tokens": 3573,
+  "seconds": 21.123319586971775,
+  "parse_failures": 0
+ },
+ "seconds": 31.8
+}

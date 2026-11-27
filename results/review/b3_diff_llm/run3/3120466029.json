@@ -1,0 +1,60 @@
+{
+ "pr_id": 3120466029,
+ "repository": "thomascamminady/LeTourDataSet",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "partial",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "letourdataset/Downloader.py",
+   "line": 504,
+   "quote": "df_stages, df_rankings, df_all_rankings = await downloader.run()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect return order for women's data",
+   "explanation": "The PR claims to fix 'incorrect women's data assignment' but the change only reorders the return values from the downloader.run() call. The original code had df_rankings, df_stages, df_all_rankings = await downloader.run() and the new code has df_stages, df_rankings, df_all_rankings = await downloader.run(). This change breaks the expected assignment order where df_rankings should be assigned the first return value, not df_stages. This contradicts the stated requirement of fixing the women's data assignment and introduces a bug where the data is assigned to the wrong variables.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 504
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "letourdataset/Downloader.py",
+   "line": 504,
+   "quote": "df_stages, df_rankings, df_all_rankings = await downloader.run()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect return order for women's data",
+   "explanation": "The PR claims to fix 'incorrect women's data assignment' but the change only reorders the return values from the downloader.run() call. The original code had df_rankings, df_stages, df_all_rankings = await downloader.run() and the new code has df_stages, df_rankings, df_all_rankings = await downloader.run(). This change breaks the expected assignment order where df_rankings should be assigned the first return value, not df_stages. This contradicts the stated requirement of fixing the women's data assignment and introduces a bug where the data is assigned to the wrong variables.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 504
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 553,
+  "completion_tokens": 226,
+  "seconds": 0.9777722680009902,
+  "parse_failures": 0
+ },
+ "seconds": 1.0
+}

@@ -1,0 +1,113 @@
+{
+  "prs_seen": 20,
+  "prs_compared": 19,
+  "excluded_prs": [
+    3234052393
+  ],
+  "systems": {
+    "b1_static": {
+      "runs": 1,
+      "reviews_ok": 19,
+      "reviews_failed": 0,
+      "findings_per_pr": 0.11,
+      "by_type": {
+        "defect": 2
+      },
+      "evidence_verified_rate": 1.0,
+      "tokens_per_pr": 0,
+      "tool_calls_per_pr": 0.0,
+      "median_seconds": 0.3
+    },
+    "b3_diff_llm": {
+      "runs": 3,
+      "reviews_ok": 57,
+      "reviews_failed": 0,
+      "findings_per_pr": 2.11,
+      "by_type": {
+        "requirement_mismatch": 71,
+        "defect": 32,
+        "complexity": 17
+      },
+      "evidence_verified_rate": 0.908,
+      "tokens_per_pr": 3355,
+      "tool_calls_per_pr": 0.0,
+      "median_seconds": 1.6
+    },
+    "b4_context_llm": {
+      "runs": 3,
+      "reviews_ok": 57,
+      "reviews_failed": 0,
+      "findings_per_pr": 1.84,
+      "by_type": {
+        "requirement_mismatch": 58,
+        "complexity": 27,
+        "defect": 20
+      },
+      "evidence_verified_rate": 0.971,
+      "tokens_per_pr": 44430,
+      "tool_calls_per_pr": 6.3,
+      "median_seconds": 6.2
+    },
+    "full": {
+      "runs": 3,
+      "reviews_ok": 57,
+      "reviews_failed": 0,
+      "findings_per_pr": 1.11,
+      "by_type": {
+        "requirement_mismatch": 24,
+        "defect": 24,
+        "complexity": 15
+      },
+      "evidence_verified_rate": 1.0,
+      "tokens_per_pr": 67820,
+      "tool_calls_per_pr": 8.1,
+      "median_seconds": 16.4
+    },
+    "no_execution": {
+      "runs": 3,
+      "reviews_ok": 57,
+      "reviews_failed": 0,
+      "findings_per_pr": 0.63,
+      "by_type": {
+        "defect": 14,
+        "requirement_mismatch": 14,
+        "complexity": 8
+      },
+      "evidence_verified_rate": 1.0,
+      "tokens_per_pr": 58559,
+      "tool_calls_per_pr": 6.3,
+      "median_seconds": 11.5
+    },
+    "no_ranking": {
+      "runs": 3,
+      "reviews_ok": 57,
+      "reviews_failed": 0,
+      "findings_per_pr": 3.79,
+      "by_type": {
+        "requirement_mismatch": 67,
+        "defect": 52,
+        "complexity": 97
+      },
+      "evidence_verified_rate": 0.963,
+      "tokens_per_pr": 67820,
+      "tool_calls_per_pr": 8.1,
+      "median_seconds": 16.4
+    },
+    "no_requirements": {
+      "runs": 3,
+      "reviews_ok": 57,
+      "reviews_failed": 0,
+      "findings_per_pr": 0.88,
+      "by_type": {
+        "complexity": 10,
+        "defect": 23,
+        "requirement_mismatch": 17
+      },
+      "evidence_verified_rate": 1.0,
+      "tokens_per_pr": 60614,
+      "tool_calls_per_pr": 7.8,
+      "median_seconds": 14.0
+    }
+  },
+  "labels": null
+}

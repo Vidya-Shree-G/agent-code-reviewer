@@ -1,0 +1,164 @@
+{
+ "pr_id": 3219279897,
+ "repository": "docling-project/docling",
+ "split": "evaluation",
+ "agent": "Copilot",
+ "system": "b4_context_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docling/datamodel/pipeline_options.py",
+    "start": 210,
+    "end": 230
+   },
+   "result": "docling/datamodel/pipeline_options.py lines 210-230 of 331\n  210         return self.repo_id.replace(\"/\", \"--\")\n  211 \n  212 \n  213 # SmolVLM\n  214 smolvlm_picture_description = PictureDescriptionVlmOptions(\n  215     repo_id=\"HuggingFaceTB/SmolVLM-256M-Instruct\"\n  216 )\n  217 \n  218 # GraniteVision\n  219 granite_picture_description = PictureDescriptionVlmOptions(\n  220     repo_id=\"ibm-granite/granite-vision-3.3-2b\",\n  221     prompt=\"What is shown in this image?\",\n  222 )\n  223 \n  224 \n  225 # Define an enum for the backend options\n  226 class PdfBackend(str, Enum):\n  227     \"\"\"Enum of valid PDF backends.\"\"\"\n  228 \n  229     PYPDFIUM2 = \"pypdfium2\"\n  230     DLPARSE_V1 = \"dlparse_v1\""
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docs/examples/pictures_description_api.py",
+    "start": 110,
+    "end": 125
+   },
+   "result": "docs/examples/pictures_description_api.py lines 110-125 of 156\n  110     # One possibility is self-hosting model, e.g. via VLLM.\n  111     # $ vllm serve MODEL_NAME\n  112     # Then PictureDescriptionApiOptions can point to the localhost endpoint.\n  113 \n  114     # Example for the Granite Vision model:\n  115     # (uncomment the following lines)\n  116     # pipeline_options.picture_description_options = vllm_local_options(\n  117     #     model=\"ibm-granite/granite-vision-3.3-2b\"\n  118     # )\n  119 \n  120     # Example for the SmolVLM model:\n  121     # (uncomment the following lines)\n  122     # pipeline_options.picture_description_options = vllm_local_options(\n  123     #     model=\"HuggingFaceTB/SmolVLM-256M-Instruct\"\n  124     # )\n  125 "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "granite-vision-3.2-2b",
+    "code": "true"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "granite-vision-3.2-2b"
+   },
+   "result": "docling/datamodel/vlm_model_specs.py:48: repo_id=\"ibm-granite/granite-vision-3.2-2b\",\ndocs/examples/pictures_description_api.py:78: model_id=\"ibm/granite-vision-3-2-2b\",\ndocs/examples/vlm_pipeline_api_model.py:186: #     model=\"granite-vision-3.2-2b\",\ndocs/examples/vlm_pipeline_api_model.py:208: #     model=\"ibm/granite-vision-3-2-2b\", prompt=\"OCR the full page to markdown.\"\ndocs/usage/vision_models.md:53: | `vlm_model_specs.GRANITE_VISION_TRANSFORMERS` | [ibm-granite/granite-vision-3.2-2b](https://huggingface.co/ibm-granite/granite-vision-3.2-2b) | `Transformers/\ndocs/usage/vision_models.md:97: repo_id=\"ibm-granite/granite-vision-3.2-2b\","
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docling/datamodel/vlm_model_specs.py",
+    "start": 40,
+    "end": 60
+   },
+   "result": "docling/datamodel/vlm_model_specs.py lines 40-60 of 144\n   40         AcceleratorDevice.MPS,\n   41     ],\n   42     scale=2.0,\n   43     temperature=0.0,\n   44 )\n   45 \n   46 # GraniteVision\n   47 GRANITE_VISION_TRANSFORMERS = InlineVlmOptions(\n   48     repo_id=\"ibm-granite/granite-vision-3.2-2b\",\n   49     prompt=\"Convert this page to markdown. Do not miss any text and only output the bare markdown!\",\n   50     response_format=ResponseFormat.MARKDOWN,\n   51     inference_framework=InferenceFramework.TRANSFORMERS,\n   52     transformers_model_type=TransformersModelType.AUTOMODEL_VISION2SEQ,\n   53     supported_devices=[\n   54         AcceleratorDevice.CPU,\n   55         AcceleratorDevice.CUDA,\n   56         AcceleratorDevice.MPS,\n   57     ],\n   58     scale=2.0,\n   59     temperature=0.0,\n   60 )"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "ibm-granite/granite-vision-3.2-2b"
+   },
+   "result": "docling/datamodel/vlm_model_specs.py:48: repo_id=\"ibm-granite/granite-vision-3.2-2b\",\ndocs/usage/vision_models.md:53: | `vlm_model_specs.GRANITE_VISION_TRANSFORMERS` | [ibm-granite/granite-vision-3.2-2b](https://huggingface.co/ibm-granite/granite-vision-3.2-2b) | `Transformers/\ndocs/usage/vision_models.md:97: repo_id=\"ibm-granite/granite-vision-3.2-2b\","
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "granite-vision-3.2-2b-preview"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "preview"
+   },
+   "result": "README.md:38: * 👓 Support of several Visual Language Models ([SmolDocling](https://huggingface.co/ds4sd/SmolDocling-256M-preview))\nREADME.md:83: You can also use 🥚[SmolDocling](https://huggingface.co/ds4sd/SmolDocling-256M-preview) and other VLMs via Docling CLI:\ndocling/datamodel/vlm_model_specs.py:22: repo_id=\"ds4sd/SmolDocling-256M-preview-mlx-bf16\",\ndocling/datamodel/vlm_model_specs.py:32: repo_id=\"ds4sd/SmolDocling-256M-preview\",\ndocs/examples/vlm_pipeline_api_model.py:178: model=\"smoldocling-256m-preview-mlx-docling-snap\",\ndocs/examples/vlm_pipeline_api_model.py:194: #     model=\"hf.co/lmstudio-community/olmOCR-7B-0225-preview-GGUF\",\ndocs/index.md:30: * 👓 Support of several Visual Language Models ([SmolDocling](https://huggingface.co/ds4sd/SmolDocling-256M-preview))\ndocs/usage/enrichments.md:140: Model specs: see the [`ibm-granite/granite-vision-3.1-2b-preview` model card](https://huggingface.co/ibm-granite/granite-vision-3.1-2b-preview).\ndocs/usage/index.md:23: You can also use 🥚[SmolDocling](https://huggingface.co/ds4sd/SmolDocling-256M-preview) and other VLMs via Docling CLI:\ndocs/usage/vision_models.md:6: - DocTags (e.g. [SmolDocling](https://huggingface.co/ds4sd/SmolDocling-256M-preview)), the preferred choice\ndocs/usage/vision_models.md:48: | `vlm_model_specs.SMOLDOCLING_TRANSFORMERS` | [ds4sd/SmolDocling-256M-preview](https://huggingface.co/ds4sd/SmolDocling-256M-preview) | `Transformers/AutoModel\ndocs/usage/vision_models.md:49: | `vlm_model_specs.SMOLDOCLING_MLX"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docling/datamodel/pipeline_options.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "docling/datamodel/pipeline_options.py lines 1-50 of 331\n    1 import logging\n    2 from datetime import datetime\n    3 from enum import Enum\n    4 from pathlib import Path\n    5 from typing import Any, ClassVar, Dict, List, Literal, Optional, Union\n    6 \n    7 from pydantic import (\n    8     AnyUrl,\n    9     BaseModel,\n   10     ConfigDict,\n   11     Field,\n   12 )\n   13 from typing_extensions import deprecated\n   14 \n   15 from docling.datamodel import asr_model_specs\n   16 \n   17 # Import the following for backwards compatibility\n   18 from docling.datamodel.accelerator_options import AcceleratorDevice, AcceleratorOptions\n   19 from docling.datamodel.layout_model_specs import (\n   20     DOCLING_LAYOUT_EGRET_LARGE,\n   21     DOCLING_LAYOUT_EGRET_MEDIUM,\n   22     DOCLING_LAYOUT_EGRET_XLARGE,\n   23     DOCLING_LAYOUT_HERON,\n   24     DOCLING_LAYOUT_HERON_101,\n   25     DOCLING_LAYOUT_V2,\n   26     LayoutModelConfig,\n   27 )\n   28 from docling.datamodel.pipeline_options_asr_model import (\n   29     InlineAsrOptions,\n   30 )\n   31 from docling.datamodel.pipeline_options_vlm_model import (\n   32     ApiVlmOptions,\n   33     InferenceFramework,\n   34     InlineVlmOptions,\n   35     ResponseFormat,\n   36 )\n   37 from docling.datamodel.vlm_model_specs import (\n   38     GRANITE_VISION_OLLAMA as granite_vision_vlm_ollama_conversion_options,\n   39     GRANITE_VISION_TRANSFORMERS as granite_vision_vlm_conversion_options,\n   40     SMOLDOCLING_MLX as smoldocling_vlm_mlx_conversion_"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in pipeline options",
+   "explanation": "The PR claims to fix the URL from preview to stable version, but instead changes from 'ibm-granite/granite-vision-3.2-2b-preview' to 'ibm-granite/granite-vision-3.3-2b'. This is not the correct stable version mentioned in the issue description. The issue states the problem was with 'ibm-granite/granite-vision-3.2-2b-preview' (version 3.2) but the fix changes to version 3.3, which is a different version entirely. The correct fix should have been to change to 'ibm-granite/granite-vision-3.2-2b' (same version, no '-preview').",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/examples/pictures_description_api.py",
+   "line": 117,
+   "quote": "model=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in documentation example",
+   "explanation": "Similar to the pipeline options, this documentation example incorrectly changes from the preview version to version 3.3 instead of the stable 3.2 version. This creates inconsistency with the actual fix needed and the stated requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 117
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in pipeline options",
+   "explanation": "The PR claims to fix the URL from preview to stable version, but instead changes from 'ibm-granite/granite-vision-3.2-2b-preview' to 'ibm-granite/granite-vision-3.3-2b'. This is not the correct stable version mentioned in the issue description. The issue states the problem was with 'ibm-granite/granite-vision-3.2-2b-preview' (version 3.2) but the fix changes to version 3.3, which is a different version entirely. The correct fix should have been to change to 'ibm-granite/granite-vision-3.2-2b' (same version, no '-preview').",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/examples/pictures_description_api.py",
+   "line": 117,
+   "quote": "model=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in documentation example",
+   "explanation": "Similar to the pipeline options, this documentation example incorrectly changes from the preview version to version 3.3 instead of the stable 3.2 version. This creates inconsistency with the actual fix needed and the stated requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 117
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 11,
+  "prompt_tokens": 26819,
+  "completion_tokens": 2172,
+  "seconds": 10.233525386778638,
+  "parse_failures": 0
+ },
+ "seconds": 11.4
+}

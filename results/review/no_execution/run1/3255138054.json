@@ -1,0 +1,138 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_execution",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Update publish workflow to trigger on push instead of manual dispatch",
+    "source": "body",
+    "quote": "trigger publish workflow on push instead of manual dispatch"
+   },
+   {
+    "text": "Compute tag from setuptools_scm in workflow",
+    "source": "body",
+    "quote": "compute tag from `setuptools_scm` in workflow"
+   },
+   {
+    "text": "Document automated release process",
+    "source": "body",
+    "quote": "document automated release process"
+   },
+   {
+    "text": "Add regression test for workflow trigger",
+    "source": "body",
+    "quote": "add regression test for workflow trigger"
+   },
+   {
+    "text": "Require pyyaml for tests",
+    "source": "body",
+    "quote": "require `pyyaml` for tests"
+   }
+  ],
+  "repairs": 0,
+  "assessments": []
+ },
+ "complexity": {
+  "cc_head": 0,
+  "cc_base": 0,
+  "cc_delta": 0,
+  "functions": [],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "pkg/mod.py",
+    "start": 1,
+    "end": 120
+   },
+   "result": "error: no such file pkg/mod.py"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "."
+   },
+   "result": ".github/\n.gitignore\n.pylintrc\nLICENSE.txt\nMakefile\nREADME.md\nVERSION\ndocs/\npyproject.toml\nrequirements.txt\nsetup.py\nsrc/\ntests/"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "pyproject.toml",
+    "start": 1,
+    "end": 50
+   },
+   "result": "pyproject.toml lines 1-3 of 3\n    1 [tool.black]\n    2 line-length = 180\n    3 include = '\\.pyi?$'"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "setup.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "setup.py lines 1-30 of 48\n    1 import pathlib\n    2 \n    3 from setuptools import find_packages, setup\n    4 \n    5 HERE = pathlib.Path(__file__).parent.resolve()\n    6 \n    7 \n    8 def _get_dependencies():\n    9     with open(HERE / \"requirements.txt\") as f:\n   10         return f.read().splitlines()\n   11 \n   12 \n   13 setup(\n   14     name=\"dhapi\",\n   15     description=\"동행복권 비공식 API\",\n   16     version=(HERE / \"VERSION\").read_text(encoding=\"utf-8\"),\n   17 \n   18     long_description=(HERE / \"README.md\").read_text(encoding=\"utf-8\"),\n   19     long_description_content_type=\"text/markdown\",\n   20 \n   21     url=\"https://github.com/roeniss/dhlottery-api\",\n   22     project_urls={\n   23         \"Bug Reports\": \"https://github.com/roeniss/dhlottery-api/issues\",\n   24         \"Source\": \"https://github.com/roeniss/dhlottery-api/\",\n   25     },\n   26     author=\"Roeniss Moon\",\n   27     author_email=\"roeniss2@gmail.com\",\n   28 \n   29     classifiers=[\n   30         \"Development Status :: 5 - Production/Stable\","
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "setuptools_scm"
+   },
+   "result": ".github/workflows/tag-and-publish.yml:14: - name: Get version from setuptools_scm\n.github/workflows/tag-and-publish.yml:17: python -m pip install setuptools_scm\n.github/workflows/tag-and-publish.yml:18: echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "VERSION",
+    "start": 1,
+    "end": 10
+   },
+   "result": "VERSION lines 1-1 of 1\n    1 4.0.6"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "complexity",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Complex inline Python command in workflow",
+   "explanation": "The workflow uses a complex inline Python command to extract version from setuptools_scm. This makes the workflow harder to debug and maintain. The requirement only asks for computing tag from setuptools_scm, but this implementation introduces complexity by embedding Python code directly in shell commands. A simpler approach like using a dedicated action or script file would be more maintainable.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The workflow checks out code, installs setuptools_scm, then uses a one-liner Python command to get the version and output it. This is a simple inline Python call to setuptools_scm.get_version() that extracts the version string."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 11,
+  "prompt_tokens": 15934,
+  "completion_tokens": 1107,
+  "seconds": 5.1989535531029105,
+  "parse_failures": 0
+ },
+ "seconds": 5.2
+}

@@ -1,0 +1,90 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now uses setuptools_scm to compute the version, but the previous implementation relied on a VERSION file. This change may cause issues if the repository doesn't have proper git tags or if setuptools_scm cannot determine the version correctly. The requirement stated that the tag should be computed from setuptools_scm, but the implementation doesn't handle potential failures in version detection, which could prevent the workflow from running properly.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "complexity",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Unnecessary complexity in YAML parsing",
+   "explanation": "The test code uses a complex way to extract the trigger configuration from the YAML file by checking both 'on' key and boolean True key. This approach is unnecessarily complex and could be simplified to directly access the 'on' key, which is the standard way GitHub Actions workflows are structured. This increases maintenance burden without providing any real benefit.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now uses setuptools_scm to compute the version, but the previous implementation relied on a VERSION file. This change may cause issues if the repository doesn't have proper git tags or if setuptools_scm cannot determine the version correctly. The requirement stated that the tag should be computed from setuptools_scm, but the implementation doesn't handle potential failures in version detection, which could prevent the workflow from running properly.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "complexity",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Unnecessary complexity in YAML parsing",
+   "explanation": "The test code uses a complex way to extract the trigger configuration from the YAML file by checking both 'on' key and boolean True key. This approach is unnecessarily complex and could be simplified to directly access the 'on' key, which is the standard way GitHub Actions workflows are structured. This increases maintenance burden without providing any real benefit.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 1274,
+  "completion_tokens": 343,
+  "seconds": 1.5188656768295914,
+  "parse_failures": 0
+ },
+ "seconds": 1.5
+}

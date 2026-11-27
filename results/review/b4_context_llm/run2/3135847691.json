@@ -1,0 +1,198 @@
+{
+ "pr_id": 3135847691,
+ "repository": "AgentOps-AI/tokencost",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 1,
+    "end": 100
+   },
+   "result": "tokencost/constants.py lines 1-100 of 103\n    1 import os\n    2 import json\n    3 import aiohttp\n    4 import asyncio\n    5 import logging\n    6 \n    7 logger = logging.getLogger(__name__)\n    8 \n    9 \"\"\"\n   10 Prompt (aka context) tokens are based on number of words + other chars (eg spaces and punctuation) in input.\n   11 Completion tokens are similarly based on how long chatGPT's response is.\n   12 Prompt tokens + completion tokens = total tokens.\n   13 The max total limit is typically 1 more than the prompt token limit, so there's space for at least one completion token.\n   14 \n   15 You can use ChatGPT's webapp (which uses their tiktoken repo) to see how many tokens your phrase is:\n   16 https://platform.openai.com/tokenizer\n   17 \n   18 Note: When asking follow-up questions, everything above and including your follow-up question\n   19 is considered a prompt (for the purpose of context) and will thus cost prompt tokens.\n   20 \"\"\"\n   21 \n   22 # How to read TOKEN_COSTS:\n   23 # Each prompt token costs __ USD per token.\n   24 # Each completion token costs __ USD per token.\n   25 # Max prompt limit of each model is __ tokens.\n   26 \n   27 # Endpoint to fetch the latest model information from OpenRouter.\n   28 # ``OPENROUTER_API_KEY`` may optionally be set for authentication. The static\n   29 # ``model_prices.json`` data is used as a fallback when the request fails.\n   30 PRICES_URL = \"https://openrouter.ai/api/v1/models\"\n   31 \n   32 \n   33 async def fetch_costs():\n   34  "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 100,
+    "end": 103
+   },
+   "result": "tokencost/constants.py lines 100-103 of 103\n  100         asyncio.run(update_token_costs())\n  101         print(\"Token costs updated successfully\")\n  102     except Exception:\n  103         logger.error(\"Failed to update token costs. Using static costs.\")"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "fetch_costs|update_token_costs|TOKEN_COSTS",
+    "code": "tokencost/constants.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/model_prices.json",
+    "start": 1,
+    "end": 50
+   },
+   "result": "tokencost/model_prices.json lines 1-50 of 16007\n    1 {\n    2     \"gpt-4\": {\n    3         \"max_tokens\": 4096,\n    4         \"max_input_tokens\": 8192,\n    5         \"max_output_tokens\": 4096,\n    6         \"input_cost_per_token\": 3e-05,\n    7         \"output_cost_per_token\": 6e-05,\n    8         \"litellm_provider\": \"openai\",\n    9         \"mode\": \"chat\",\n   10         \"supports_function_calling\": true,\n   11         \"supports_prompt_caching\": true,\n   12         \"supports_system_messages\": true,\n   13         \"supports_tool_choice\": true\n   14     },\n   15     \"gpt-4o\": {\n   16         \"max_tokens\": 16384,\n   17         \"max_input_tokens\": 128000,\n   18         \"max_output_tokens\": 16384,\n   19         \"input_cost_per_token\": 2.5e-06,\n   20         \"output_cost_per_token\": 1e-05,\n   21         \"input_cost_per_token_batches\": 1.25e-06,\n   22         \"output_cost_per_token_batches\": 5e-06,\n   23         \"cache_read_input_token_cost\": 1.25e-06,\n   24         \"litellm_provider\": \"openai\",\n   25         \"mode\": \"chat\",\n   26         \"supports_pdf_input\": true,\n   27         \"supports_function_calling\": true,\n   28         \"supports_parallel_function_calling\": true,\n   29         \"supports_response_schema\": true,\n   30         \"supports_vision\": true,\n   31         \"supports_prompt_caching\": true,\n   32         \"supports_system_messages\": true,\n   33         \"supports_tool_choice\": true\n   34     },\n   35     \"gpt-4o-audio-preview\": {\n   36         \"max_tokens\": 16384,\n   37       "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model_prices.json"
+   },
+   "result": "README.md:122: Units denominated in USD. All prices can be located in `model_prices.json`.\npyproject.toml:9: tokencost = [\"model_prices.json\"]\ntokencost/constants.py:29: # ``model_prices.json`` data is used as a fallback when the request fails.\ntokencost/constants.py:71: \"\"\"Synchronous wrapper for update_token_costs that optionally writes to model_prices.json.\"\"\"\ntokencost/constants.py:78: file_path = os.path.join(os.path.dirname(__file__), \"model_prices.json\")\ntokencost/constants.py:90: with open(os.path.join(os.path.dirname(__file__), \"model_prices.json\"), \"r\") as f:\ntokencost.egg-info/SOURCES.txt:9: tokencost/model_prices.json\nupdate_prices.py:7: # Update model_prices.json with the latest costs from OpenRouter\nupdate_prices.py:34: with open(\"tokencost/model_prices.json\", \"r\") as f:\nupdate_prices.py:39: print(\"Updating model_prices.json\")\nupdate_prices.py:40: with open(\"tokencost/model_prices.json\", \"w\") as f:\nupdate_prices.py:44: with open(\"tokencost/model_prices.json\", \"r\") as f:\nupdate_prices.py:58: print(\"Adding 'openai/' pre-fixed models to model_prices.json\")\nupdate_prices.py:59: with open(\"tokencost/model_prices.json\", \"w\") as f:"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "update_prices.py",
+    "start": 1,
+    "end": 100
+   },
+   "result": "update_prices.py lines 1-100 of 140\n    1 import pandas as pd\n    2 import tokencost\n    3 from decimal import Decimal\n    4 import json\n    5 import re\n    6 \n    7 # Update model_prices.json with the latest costs from OpenRouter\n    8 print(\"Fetching latest prices...\")\n    9 tokencost.refresh_prices(write_file=False)\n   10 \n   11 \n   12 def diff_dicts(dict1, dict2):\n   13     # Filter out keys from dict1 that start with 'openai/'\n   14     dict1_filtered = {k: v for k, v in dict1.items() if not k.startswith('openai/')}\n   15     \n   16     diff_keys_initial = dict1_filtered.keys() ^ dict2.keys()\n   17     diff_keys = {k for k in diff_keys_initial if not k.startswith('openai/')}\n   18     differences = {k: (dict1_filtered.get(k), dict2.get(k)) for k in diff_keys}\n   19     differences.update(\n   20         {k: (dict1_filtered[k], dict2[k]) for k in dict1_filtered if k in dict2 and dict1_filtered[k] != dict2[k]}\n   21     )\n   22 \n   23     if differences:\n   24         print(\"Differences found:\")\n   25         for key, (val1, val2) in differences.items():\n   26             print(f\"{key}: {val1} != {val2}\")\n   27     else:\n   28         print(\"No differences found.\")\n   29 \n   30     return bool(differences)\n   31 \n   32 \n   33 # Load the current file for comparison\n   34 with open(\"tokencost/model_prices.json\", \"r\") as f:\n   35     model_prices = json.load(f)\n   36 \n   37 # Compare the refreshed TOKEN_COSTS with the file, ignoring \"openai/\" keys\n   38 if diff_dicts(model_pri"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 56,
+    "end": 68
+   },
+   "result": "tokencost/constants.py lines 56-68 of 103\n   56 async def update_token_costs():\n   57     \"\"\"Update :data:`TOKEN_COSTS` with the latest prices from OpenRouter.\"\"\"\n   58     global TOKEN_COSTS\n   59     try:\n   60         fetched_costs = await fetch_costs()\n   61         # Safely remove 'sample_spec' if it exists\n   62         TOKEN_COSTS.update(fetched_costs)\n   63         TOKEN_COSTS.pop(\"sample_spec\", None)\n   64         return TOKEN_COSTS\n   65     except Exception as e:\n   66         logger.error(f\"Failed to update TOKEN_COSTS: {e}\")\n   67         raise\n   68 "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "sample_spec"
+   },
+   "result": "tokencost/constants.py:61: # Safely remove 'sample_spec' if it exists\ntokencost/constants.py:63: TOKEN_COSTS.pop(\"sample_spec\", None)"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 27,
+    "end": 54
+   },
+   "result": "tokencost/constants.py lines 27-54 of 103\n   27 # Endpoint to fetch the latest model information from OpenRouter.\n   28 # ``OPENROUTER_API_KEY`` may optionally be set for authentication. The static\n   29 # ``model_prices.json`` data is used as a fallback when the request fails.\n   30 PRICES_URL = \"https://openrouter.ai/api/v1/models\"\n   31 \n   32 \n   33 async def fetch_costs():\n   34     \"\"\"Fetch the latest token costs from OpenRouter asynchronously.\n   35 \n   36     Returns:\n   37         dict: The token costs for each model.\n   38     Raises:\n   39         Exception: If the request fails.\n   40     \"\"\"\n   41     headers = {}\n   42     api_key = os.getenv(\"OPENROUTER_API_KEY\")\n   43     if api_key:\n   44         headers[\"Authorization\"] = f\"Bearer {api_key}\"\n   45 \n   46     async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:\n   47         async with session.get(PRICES_URL) as response:\n   48             if response.status == 200:\n   49                 return await response.json(content_type=None)\n   50             else:\n   51                 raise Exception(\n   52                     f\"Failed to fetch token costs, status code: {response.status}\"\n   53                 )\n   54 "
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 62,
+   "quote": "TOKEN_COSTS.update(fetched_costs)",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect data structure handling",
+   "explanation": "The code assumes that `fetched_costs` from OpenRouter's API is a flat dictionary that can be directly updated into `TOKEN_COSTS`. However, OpenRouter's API returns a structure with a 'data' field containing the actual model information. The current code will overwrite the entire TOKEN_COSTS dictionary with the API response structure instead of merging the model data properly. This will cause all token cost data to be lost and replaced with the API response structure.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 62
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect API endpoint for model data",
+   "explanation": "The PR states it's fetching pricing data from OpenRouter, but the endpoint used is `/api/v1/models` which returns model metadata including pricing information, not just pricing data. The code also doesn't extract the pricing fields properly from the response structure. The original LiteLLM endpoint was specifically for pricing data, and this change breaks that contract.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 60,
+   "quote": "fetched_costs = await fetch_costs()",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Missing error handling for API response structure",
+   "explanation": "The code doesn't validate that the API response has the expected structure before attempting to update TOKEN_COSTS. If the OpenRouter API changes its response format or returns an error response, the code will fail or silently corrupt the data. The fallback mechanism to static data is also not properly tested for this new API response format.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 62,
+   "quote": "TOKEN_COSTS.update(fetched_costs)",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect data structure handling",
+   "explanation": "The code assumes that `fetched_costs` from OpenRouter's API is a flat dictionary that can be directly updated into `TOKEN_COSTS`. However, OpenRouter's API returns a structure with a 'data' field containing the actual model information. The current code will overwrite the entire TOKEN_COSTS dictionary with the API response structure instead of merging the model data properly. This will cause all token cost data to be lost and replaced with the API response structure.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 62
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect API endpoint for model data",
+   "explanation": "The PR states it's fetching pricing data from OpenRouter, but the endpoint used is `/api/v1/models` which returns model metadata including pricing information, not just pricing data. The code also doesn't extract the pricing fields properly from the response structure. The original LiteLLM endpoint was specifically for pricing data, and this change breaks that contract.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 60,
+   "quote": "fetched_costs = await fetch_costs()",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Missing error handling for API response structure",
+   "explanation": "The code doesn't validate that the API response has the expected structure before attempting to update TOKEN_COSTS. If the OpenRouter API changes its response format or returns an error response, the code will fail or silently corrupt the data. The fallback mechanism to static data is also not properly tested for this new API response format.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 11,
+  "prompt_tokens": 45634,
+  "completion_tokens": 1779,
+  "seconds": 9.40710433665663,
+  "parse_failures": 0
+ },
+ "seconds": 9.4
+}

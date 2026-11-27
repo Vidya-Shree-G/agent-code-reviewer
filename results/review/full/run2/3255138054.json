@@ -1,0 +1,179 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "full",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Update publish workflow to trigger on push instead of manual dispatch",
+    "source": "body",
+    "quote": "trigger publish workflow on push instead of manual dispatch"
+   },
+   {
+    "text": "Compute tag from setuptools_scm in workflow",
+    "source": "body",
+    "quote": "compute tag from `setuptools_scm` in workflow"
+   },
+   {
+    "text": "Document automated release process",
+    "source": "body",
+    "quote": "document automated release process"
+   },
+   {
+    "text": "Add regression test for workflow trigger",
+    "source": "body",
+    "quote": "add regression test for workflow trigger"
+   },
+   {
+    "text": "Require pyyaml for tests",
+    "source": "body",
+    "quote": "require `pyyaml` for tests"
+   }
+  ],
+  "repairs": 0,
+  "assessments": []
+ },
+ "complexity": {
+  "cc_head": 0,
+  "cc_base": 0,
+  "cc_delta": 0,
+  "functions": [],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "pkg/mod.py",
+    "start": 1,
+    "end": 120
+   },
+   "result": "error: no such file pkg/mod.py"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "."
+   },
+   "result": ".github/\n.gitignore\n.pylintrc\nLICENSE.txt\nMakefile\nREADME.md\nVERSION\ndocs/\npyproject.toml\nrequirements.txt\nsetup.py\nsrc/\ntests/"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "setup.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "setup.py lines 1-48 of 48\n    1 import pathlib\n    2 \n    3 from setuptools import find_packages, setup\n    4 \n    5 HERE = pathlib.Path(__file__).parent.resolve()\n    6 \n    7 \n    8 def _get_dependencies():\n    9     with open(HERE / \"requirements.txt\") as f:\n   10         return f.read().splitlines()\n   11 \n   12 \n   13 setup(\n   14     name=\"dhapi\",\n   15     description=\"동행복권 비공식 API\",\n   16     version=(HERE / \"VERSION\").read_text(encoding=\"utf-8\"),\n   17 \n   18     long_description=(HERE / \"README.md\").read_text(encoding=\"utf-8\"),\n   19     long_description_content_type=\"text/markdown\",\n   20 \n   21     url=\"https://github.com/roeniss/dhlottery-api\",\n   22     project_urls={\n   23         \"Bug Reports\": \"https://github.com/roeniss/dhlottery-api/issues\",\n   24         \"Source\": \"https://github.com/roeniss/dhlottery-api/\",\n   25     },\n   26     author=\"Roeniss Moon\",\n   27     author_email=\"roeniss2@gmail.com\",\n   28 \n   29     classifiers=[\n   30         \"Development Status :: 5 - Production/Stable\",\n   31         \"Environment :: Console\",\n   32         \"License :: OSI Approved :: MIT License\",\n   33         \"Programming Language :: Python\",\n   34     ],\n   35     keywords=\"donghaeng,lottery,lotto645,api,korean\",\n   36 \n   37     package_dir={\"\": \"src\"},\n   38     packages=find_packages(where=\"src\"),\n   39     python_requires=\">=3.9, <4\",\n   40 \n   41     entry_points={\n   42         \"console_scripts\": [\n   43             \"dhapi=dhapi.main:main\",\n   44         ],\n   45"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "pyproject.toml",
+    "start": 1,
+    "end": 50
+   },
+   "result": "pyproject.toml lines 1-3 of 3\n    1 [tool.black]\n    2 line-length = 180\n    3 include = '\\.pyi?$'"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "setuptools_scm"
+   },
+   "result": ".github/workflows/tag-and-publish.yml:14: - name: Get version from setuptools_scm\n.github/workflows/tag-and-publish.yml:17: python -m pip install setuptools_scm\n.github/workflows/tag-and-publish.yml:18: echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "VERSION",
+    "start": 1,
+    "end": 10
+   },
+   "result": "VERSION lines 1-1 of 1\n    1 4.0.6"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "from pathlib import Path\nimport yaml\n\ndef test_tag_publish_workflow_trigger():\n    path = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"tag-and-publish.yml\"\n    with open(path, encoding=\"utf-8\") as f:\n        data = yaml.safe_load(f)\n\n    trigger = data.get(\"on\") or data.get(True)\n    assert trigger is not None\n    assert \"push\" in trigger\n    push = trigger[\"push\"]\n    assert \"tags\" in push\n    assert \"v*\" in push[\"tags\"]\n\nif __name__ == \"__main__\":\n    test_tag_publish_workflow_trigger()\n    print(\"Test passed!\")"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 0, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_tag_publish_workflow_trigger\nAssertionError: assert 'push' in {'workflow_dispatch': None}\ndef test_tag_publish_workflow_trigger():\n        path = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"tag-and-publish.yml\"\n        with open(path, encoding=\"utf-8\") as f:\n            data = yaml.safe_load(f)\n    \n        trigger = data.get(\"on\") or data.get(True)\n        assert trigger is not None\n>       assert \"push\" in trigger\nE       AssertionError: assert 'push' in {'workflow_dispatch': None}\n\n_acr_generated_tests/test_agent.py:11: AssertionError"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 1,
+    "end": 20
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 1-20 of 50\n    1 name: Add verion tag and Publish to PyPI\n    2 \n    3 on:\n    4   push:\n    5     branches: [ \"main\" ]\n    6     tags: [ \"v*\" ]\n    7 \n    8 jobs:\n    9   tag:\n   10     runs-on: ubuntu-latest\n   11     steps:\n   12       # set version\n   13       - uses: actions/checkout@v4\n   14       - name: Get version from setuptools_scm\n   15         id: version\n   16         run: |\n   17           python -m pip install setuptools_scm\n   18           echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT\n   19 \n   20       # tag"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import subprocess\nimport sys\n\ndef test_setuptools_scm_version_extraction():\n    # Test that setuptools_scm can extract version correctly\n    try:\n        result = subprocess.run([sys.executable, '-c', 'import setuptools_scm; print(setuptools_scm.get_version())'],\n                              capture_output=True, text=True, check=True)\n        version = result.stdout.strip()\n        print(f\"Version extracted: {version}\")\n        assert version != \"\", \"Version should not be empty\"\n        print(\"Setuptools_scm version extraction test passed!\")\n        return True\n    except subprocess.CalledProcessError as e:\n        print(f\"Error: {e}\")\n        return False\n    except Exception as e:\n        print(f\"Unexpected error: {e}\")\n        return False\n\nif __name__ == \"__main__\":\n    success = test_setuptools_scm_version_extraction()\n    if success:\n        print(\"All tests passed!\")\n    else:\n        print(\"Tests failed!\")\n        sys.exit(1)"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect workflow trigger detection logic",
+   "explanation": "The test logic for detecting workflow triggers is flawed. It assumes that the 'on' key will be present in the YAML data, but in the base state, the workflow had 'workflow_dispatch' as a top-level key, not 'on'. The logic `data.get(\"on\") or data.get(True)` will return None when 'on' is not found, causing the test to fail. This test was designed to work with the new workflow structure but fails when run against the base state, indicating that the test is not robust to different workflow configurations.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code tests that the GitHub workflow file 'tag-and-publish.yml' has 'push' trigger with tag filtering. It loads the YAML and checks if 'push' is in the trigger configuration. The base state had 'workflow_dispatch' instead of 'push', causing the test to fail."
+  },
+  {
+   "type": "complexity",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Complex inline Python command in workflow",
+   "explanation": "The workflow uses a complex inline Python command to extract version from setuptools_scm. This makes the workflow harder to debug and maintain. The requirement only needs to compute tag from setuptools_scm, but this implementation introduces unnecessary complexity by embedding Python code directly in shell commands. A simpler approach would be to use a dedicated action or script file.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The workflow on push to main branch triggers version tagging and publishing. It uses setuptools_scm to compute the version from git tags, then creates a new tag using a GitHub action. The version is extracted with a Python one-liner in the workflow file."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 15,
+  "prompt_tokens": 28243,
+  "completion_tokens": 2383,
+  "seconds": 11.535925028612837,
+  "parse_failures": 0
+ },
+ "seconds": 12.7
+}

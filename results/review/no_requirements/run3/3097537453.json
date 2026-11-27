@@ -1,0 +1,205 @@
+{
+ "pr_id": 3097537453,
+ "repository": "meilisearch/meilisearch-mcp",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_requirements",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "complexity": {
+  "cc_head": 18,
+  "cc_base": 15,
+  "cc_delta": 3,
+  "functions": [
+   {
+    "file": "src/meilisearch_mcp/documents.py",
+    "function": "DocumentManager.get_documents",
+    "line": 11,
+    "end_line": 30,
+    "complexity": 5,
+    "before": 2,
+    "delta": 3,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/documents.py",
+    "start": 1,
+    "end": 35
+   },
+   "result": "src/meilisearch_mcp/documents.py lines 1-35 of 91\n    1 from typing import Dict, Any, List, Optional, Union\n    2 from meilisearch import Client\n    3 \n    4 \n    5 class DocumentManager:\n    6     \"\"\"Manage documents within Meilisearch indexes\"\"\"\n    7 \n    8     def __init__(self, client: Client):\n    9         self.client = client\n   10 \n   11     async def get_documents(\n   12         self,\n   13         index_uid: str,\n   14         offset: Optional[int] = 0,\n   15         limit: Optional[int] = 20,\n   16         fields: Optional[List[str]] = None,\n   17     ) -> Dict[str, Any]:\n   18         \"\"\"Get documents from an index\"\"\"\n   19         try:\n   20             index = self.client.index(index_uid)\n   21             params = {\n   22                 \"offset\": offset if offset is not None else 0,\n   23                 \"limit\": limit if limit is not None else 20,\n   24             }\n   25             if fields is not None:\n   26                 params[\"fields\"] = fields\n   27 \n   28             return index.get_documents(params)\n   29         except Exception as e:\n   30             raise Exception(f\"Failed to get documents: {str(e)}\")\n   31 \n   32     async def get_document(\n   33         self, index_uid: str, document_id: Union[str, int]\n   34     ) -> Dict[str, Any]:\n   35         \"\"\"Get a single document\"\"\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_documents",
+    "start": 1,
+    "end": 100
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_documents"
+   },
+   "result": "src/meilisearch_mcp/documents.py:11: async def get_documents(\nsrc/meilisearch_mcp/documents.py:28: return index.get_documents(params)\nsrc/meilisearch_mcp/server.py:321: documents = await self.meili_client.documents.get_documents("
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/server.py",
+    "start": 315,
+    "end": 325
+   },
+   "result": "src/meilisearch_mcp/server.py lines 315-325 of 530\n  315                         types.TextContent(\n  316                             type=\"text\", text=f\"Indexes:\\n{formatted_json}\"\n  317                         )\n  318                     ]\n  319 \n  320                 elif name == \"get-documents\":\n  321                     documents = await self.meili_client.documents.get_documents(\n  322                         arguments[\"indexUid\"],\n  323                         arguments.get(\"offset\"),\n  324                         arguments.get(\"limit\"),\n  325                     )"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/server.py",
+    "start": 320,
+    "end": 330
+   },
+   "result": "src/meilisearch_mcp/server.py lines 320-330 of 530\n  320                 elif name == \"get-documents\":\n  321                     documents = await self.meili_client.documents.get_documents(\n  322                         arguments[\"indexUid\"],\n  323                         arguments.get(\"offset\"),\n  324                         arguments.get(\"limit\"),\n  325                     )\n  326                     return [\n  327                         types.TextContent(type=\"text\", text=f\"Documents: {documents}\")\n  328                     ]\n  329 \n  330                 elif name == \"add-documents\":"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "tests"
+   },
+   "result": "test_server.py"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_server.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "tests/test_server.py lines 1-9 of 9\n    1 import pytest\n    2 from src.meilisearch_mcp.server import create_server\n    3 \n    4 \n    5 def test_server_creation():\n    6     \"\"\"Test that we can create a server instance\"\"\"\n    7     server = create_server()\n    8     assert server is not None\n    9     assert server.meili_client is not None"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import sys\nsys.path.insert(0, 'src')\nfrom meilisearch_mcp.documents import DocumentManager\nfrom meilisearch import Client\nfrom unittest.mock import Mock\n\n# Test the new defaults\nmock_client = Mock()\nmock_index = Mock()\nmock_client.index.return_value = mock_index\nmock_index.get_documents.return_value = {'results': []}\n\n# Create DocumentManager\nmanager = DocumentManager(mock_client)\n\n# Test with no arguments - should use defaults\ntry:\n    result = manager.get_documents('test-index')\n    print('Test 1 passed: Default values work')\n    print(f'Result: {result}')\nexcept Exception as e:\n    print(f'Test 1 failed: {e}')\n\n# Test with explicit None values - should also work\ntry:\n    result = manager.get_documents('test-index', offset=None, limit=None)\n    print('Test 2 passed: Explicit None values work')\n    print(f'Result: {result}')\nexcept Exception as e:\n    print(f'Test 2 failed: {e}')\n\n# Test with explicit values\ntry:\n    result = manager.get_documents('test-index', offset=5, limit=10)\n    print('Test 3 passed: Explicit values work')\n    print(f'Result: {result}')\nexcept Exception as e:\n    print(f'Test 3 failed: {e}')\n\nprint('All tests completed')"
+   },
+   "result": "HEAD: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\n See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n_acr_generated_tests/test_agent.py:34\n  /home/sharish5/acr-work/3097537453/src/head/_acr_generated_tests/test_agent.py:34: RuntimeWarning: coroutine 'DocumentManager.get_documents' was never awaited\n    result = manager.get_documents('test-index', offset=5, limit=10)\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n- generated xml file: /home/sharish5/acr-work/3097537453/junit-agent-head.xml --\n2 warnings in 0.20s\n\nsys:1: RuntimeWarning: coroutine 'DocumentManager.get_documents' was never awaited\n\nBASE: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\n See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n_acr_generated_tests/test_agent.py:34\n  /home/sharish5/acr-work/3097537453/src/base/_acr_generated_tests/test_agent.py:34: RuntimeWarning: coroutine 'DocumentManager.get_documents' was never awaited\n    result = manager.get_documents('test-index', offset=5, limit=10)\n  Enable tracemalloc to get traceback where the object was allocated.\n  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.\n\n"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import asyncio\nimport sys\nsys.path.insert(0, 'src')\nfrom meilisearch_mcp.documents import DocumentManager\nfrom meilisearch import Client\nfrom unittest.mock import Mock\n\nclass MockClient:\n    def __init__(self):\n        self.index_mock = Mock()\n        self.index_mock.get_documents.return_value = {'results': []}\n        \n    def index(self, index_uid):\n        return self.index_mock\n\nasync def test_defaults():\n    # Test the new defaults\n    mock_client = MockClient()\n    manager = DocumentManager(mock_client)\n    \n    # Test with no arguments - should use defaults\n    try:\n        result = await manager.get_documents('test-index')\n        print('Test 1 passed: Default values work')\n        \n        # Check that the call was made with correct defaults\n        call_args = mock_client.index_mock.get_documents.call_args\n        print(f'Call args: {call_args}')\n        \n        # Verify defaults were used\n        params = call_args[0][0]  # First positional argument is params dict\n        print(f'Params passed: {params}')\n        \n        if params.get('limit') == 20 and params.get('offset') == 0:\n            print('SUCCESS: Defaults are correctly applied')\n        else:\n            print(f'FAIL: Expected limit=20, offset=0, got limit={params.get(\"limit\")}, offset={params.get(\"offset\")}')\n            \n    except Exception as e:\n        print(f'Error: {e}')\n        \nasync def test_explicit_args():\n    mock_client = MockClient()\n    manager = DocumentManager(mock_client)\n    \n    try:\n        result = await manager.get_documents('test-index', offset=5, limit=10)\n        print('Test 2 passed: Explicit values work')\n        \n        call_args = mock_client.index_mock.get_documents.call_args\n        params = call_args[0][0]\n        print(f'Params with explicit values: {params}')\n        \n        if params.get('limit') == 10 and params.get('offset') == 5:\n            print('SUCCESS: Explicit values are correctly passed')\n        else:\n            print(f'FAIL: Expected limit=10, offset=5, got limit={params.get(\"limit\")}, offset={params.get(\"offset\")}')\n            \n    except Exception as e:\n        print(f'Error: {e}')\n\n# Run the tests\nasyncio.run(test_defaults())\nasyncio.run(test_explicit_args())"
+   },
+   "result": "HEAD: completed {'passed': 0, 'failed': 2, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_defaults\nFailed: async def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\nasync def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\n  failed _acr_generated_tests.test_agent::test_explicit_args\nFailed: async def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\nasync def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\nBASE: completed {'passed': 0, 'failed': 2, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_defaults\nFailed: async def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\nasync def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/documents.py",
+    "start": 11,
+    "end": 31
+   },
+   "result": "src/meilisearch_mcp/documents.py lines 11-31 of 91\n   11     async def get_documents(\n   12         self,\n   13         index_uid: str,\n   14         offset: Optional[int] = 0,\n   15         limit: Optional[int] = 20,\n   16         fields: Optional[List[str]] = None,\n   17     ) -> Dict[str, Any]:\n   18         \"\"\"Get documents from an index\"\"\"\n   19         try:\n   20             index = self.client.index(index_uid)\n   21             params = {\n   22                 \"offset\": offset if offset is not None else 0,\n   23                 \"limit\": limit if limit is not None else 20,\n   24             }\n   25             if fields is not None:\n   26                 params[\"fields\"] = fields\n   27 \n   28             return index.get_documents(params)\n   29         except Exception as e:\n   30             raise Exception(f\"Failed to get documents: {str(e)}\")\n   31 "
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 14,
+   "quote": "offset: Optional[int] = 0",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Incorrect parameter type annotation",
+   "explanation": "The parameter annotation says 'Optional[int] = 0' but the implementation logic (lines 22-23) checks if the value is 'None' to determine default behavior. Since the default is now 0, the parameter should not be Optional[int] because it will never be None. This creates a mismatch between the type hint and actual usage, potentially confusing developers who might expect None to be a valid value.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 14,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code sets default values for offset=0 and limit=20 in the get_documents method signature. The implementation uses these defaults directly without checking for None values, as the parameters are no longer Optional. The type annotations incorrectly suggest the parameters can be None when they are actually required."
+  },
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 21,
+   "quote": "params = {\n                \"offset\": offset if offset is not None else 0,\n                \"limit\": limit if limit is not None else 20,\n            }",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "The code introduces conditional logic to handle None values for offset and limit, but since the function parameters now have default values of 0 and 20 respectively, this conditional logic is redundant. The function signature already ensures these values are never None, making the conditional checks unnecessary and adding complexity without benefit.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values of 0 and 20 for offset and limit parameters in the function signature. The conditional logic on lines 22-23 checks if these values are None and replaces them with defaults, but since they can never be None due to the defaults in the signature, this check is redundant."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 14,
+   "quote": "offset: Optional[int] = 0",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Incorrect parameter type annotation",
+   "explanation": "The parameter annotation says 'Optional[int] = 0' but the implementation logic (lines 22-23) checks if the value is 'None' to determine default behavior. Since the default is now 0, the parameter should not be Optional[int] because it will never be None. This creates a mismatch between the type hint and actual usage, potentially confusing developers who might expect None to be a valid value.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 14,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code sets default values for offset=0 and limit=20 in the get_documents method signature. The implementation uses these defaults directly without checking for None values, as the parameters are no longer Optional. The type annotations incorrectly suggest the parameters can be None when they are actually required."
+  },
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 21,
+   "quote": "params = {\n                \"offset\": offset if offset is not None else 0,\n                \"limit\": limit if limit is not None else 20,\n            }",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "The code introduces conditional logic to handle None values for offset and limit, but since the function parameters now have default values of 0 and 20 respectively, this conditional logic is redundant. The function signature already ensures these values are never None, making the conditional checks unnecessary and adding complexity without benefit.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values of 0 and 20 for offset and limit parameters in the function signature. The conditional logic on lines 22-23 checks if these values are None and replaces them with defaults, but since they can never be None due to the defaults in the signature, this check is redundant."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 14,
+  "prompt_tokens": 25034,
+  "completion_tokens": 2595,
+  "seconds": 12.52324180980213,
+  "parse_failures": 0
+ },
+ "seconds": 14.7
+}

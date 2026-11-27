@@ -1,0 +1,150 @@
+{
+ "pr_id": 3081213025,
+ "repository": "wandb/weave",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent default value for summary field",
+   "explanation": "The summary field is now defaulted to an empty dict instead of None, which contradicts the original behavior where it was None. This could break existing code that relies on checking for None values. The original requirement was to allow summary edits, not to change the default value.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "summary=dict(server_call.summary) if server_call.summary is not None else {}",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Potential None handling inconsistency",
+   "explanation": "When loading calls from the server, the summary is converted to an empty dict if None, but the original code used to pass None. This inconsistency could cause issues if downstream code expects None to be preserved, especially in edge cases where None and empty dict have different semantic meanings.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Unnecessary deepcopy operation",
+   "explanation": "The deepcopy operation is performed on the user's summary before merging, which is inefficient and unnecessary. Since we're going to overwrite the values anyway in the deep merge, we can start with an empty dict and merge into it directly, avoiding the deepcopy overhead.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 821,
+   "quote": "if self.__dict__.get(\"_frozen\", False):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent freeze detection",
+   "explanation": "The freeze check uses `self.__dict__.get(\"_frozen\", False)` which is not the standard way to check for frozen state. This could lead to issues if the object's __dict__ is modified in unexpected ways, potentially causing the freeze mechanism to fail silently.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 821
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent default value for summary field",
+   "explanation": "The summary field is now defaulted to an empty dict instead of None, which contradicts the original behavior where it was None. This could break existing code that relies on checking for None values. The original requirement was to allow summary edits, not to change the default value.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "summary=dict(server_call.summary) if server_call.summary is not None else {}",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Potential None handling inconsistency",
+   "explanation": "When loading calls from the server, the summary is converted to an empty dict if None, but the original code used to pass None. This inconsistency could cause issues if downstream code expects None to be preserved, especially in edge cases where None and empty dict have different semantic meanings.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Unnecessary deepcopy operation",
+   "explanation": "The deepcopy operation is performed on the user's summary before merging, which is inefficient and unnecessary. Since we're going to overwrite the values anyway in the deep merge, we can start with an empty dict and merge into it directly, avoiding the deepcopy overhead.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 821,
+   "quote": "if self.__dict__.get(\"_frozen\", False):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent freeze detection",
+   "explanation": "The freeze check uses `self.__dict__.get(\"_frozen\", False)` which is not the standard way to check for frozen state. This could lead to issues if the object's __dict__ is modified in unexpected ways, potentially causing the freeze mechanism to fail silently.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 821
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 6166,
+  "completion_tokens": 573,
+  "seconds": 3.579109871061519,
+  "parse_failures": 0
+ },
+ "seconds": 3.6
+}

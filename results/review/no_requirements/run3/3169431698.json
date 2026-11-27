@@ -1,0 +1,138 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_requirements",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "complexity": {
+  "cc_head": 46,
+  "cc_base": 46,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "statemachine/statemachine.py",
+    "function": "StateMachine.__init__",
+    "line": 69,
+    "end_line": 97,
+    "complexity": 4,
+    "before": 4,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 5
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 70,
+    "end": 85
+   },
+   "result": "statemachine/statemachine.py lines 70-85 of 315\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 490,
+    "end": 510
+   },
+   "result": "tests/test_statemachine.py lines 490-505 of 505\n  490                 add_job = producing.to.itself(internal=True)\n  491 \n  492 \n  493 def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n  494     class FalseyModel(MyModel):\n  495         def __bool__(self):\n  496             return False\n  497 \n  498     model = FalseyModel()\n  499     machine = campaign_machine(model)\n  500 \n  501     assert machine.model is model\n  502     assert model.state == \"draft\"\n  503 \n  504     machine.produce()\n  505     assert model.state == \"producing\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model.*if.*model.*else",
+    "code": "statemachine/statemachine.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "self.model = model if model else Model()"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model if model"
+   },
+   "result": "statemachine/statemachine.py:78: self.model = model if model is not None else Model()"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n    class FalseyModel(MyModel):\n        def __bool__(self):\n            return False\n\n    model = FalseyModel()\n    machine = campaign_machine(model)\n\n    assert machine.model is model\n    assert model.state == \"draft\"\n\n    machine.produce()\n    assert model.state == \"producing\""
+   },
+   "result": "HEAD: completed {'passed': 0, 'failed': 0, 'error': 1, 'skipped': 0}\n  error _acr_generated_tests.test_agent::test_model_with_custom_bool_is_not_replaced\ndjango_user_model, django_username_field, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, has_dot_installed, live_server, mailoutbox, mocker, module_mocker, monkeypatch, no_cover, package_mocker, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, requires_dot_installed, rf, session_mocker, settings, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, transactional_db, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory\n>       use 'pytest --fixtures [testpath]' for help on them.\n\n/home/sharish5/acr-work/3169431698/src/head/_acr_generated_tests/test_agent.py:1\nBASE: completed {'passed': 0, 'failed': 0, 'error': 1, 'skipped': 0}\n  error _acr_generated_tests.test_agent::test_model_with_custom_bool_is_not_replaced\ndjango_user_model, django_username_field, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, has_dot_installed, live_server, mailoutbox, mocker, module_mocker, monkeypatch, no_cover, package_mocker, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, requires_dot_installed, rf, session_mocker, settings, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, transactional_db, unused_tcp_port,"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "tests/test_statemachine.py lines 1-30 of 505\n    1 import pytest\n    2 \n    3 from statemachine import State\n    4 from statemachine import StateMachine\n    5 from statemachine import exceptions\n    6 from tests.models import MyModel\n    7 \n    8 \n    9 def test_machine_repr(campaign_machine):\n   10     model = MyModel()\n   11     machine = campaign_machine(model)\n   12     assert (\n   13         repr(machine) == \"CampaignMachine(model=MyModel({'state': 'draft'}), \"\n   14         \"state_field='state', current_state='draft')\"\n   15     )\n   16 \n   17 \n   18 def test_machine_should_be_at_start_state(campaign_machine):\n   19     model = MyModel()\n   20     machine = campaign_machine(model)\n   21 \n   22     assert [s.value for s in campaign_machine.states] == [\n   23         \"draft\",\n   24         \"producing\",\n   25         \"closed\",\n   26     ]\n   27     assert [t.name for t in campaign_machine.events] == [\n   28         \"add_job\",\n   29         \"produce\",\n   30         \"deliver\","
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self):\n        self.state = 'draft'\n\n    def __bool__(self):\n        return False\n\n\ndef test_model_with_custom_bool_is_not_replaced():\n    class FalseyModel(MyModel):\n        def __bool__(self):\n            return False\n\n    model = FalseyModel()\n    # Simulating the old behavior\n    old_behavior = model if model else MyModel()\n    # Simulating the new behavior\n    new_behavior = model if model is not None else MyModel()\n    \n    # With old behavior, model would be replaced with Model()\n    # With new behavior, model should be preserved\n    print(f'Old behavior result: {old_behavior is model}')\n    print(f'New behavior result: {new_behavior is model}')\n    \n    assert new_behavior is model, 'New behavior should preserve the model'\n    assert old_behavior is not model, 'Old behavior should replace the model'\n    \n    print('Test passed!')\n    "
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self, state='draft'):\n        self.state = state\n\n    def __bool__(self):\n        return False\n\n\ndef test_behavior_difference():\n    model = MyModel()\n    \n    # Old behavior (problematic)\n    old_result = model if model else MyModel()\n    \n    # New behavior (fixed)\n    new_result = model if model is not None else MyModel()\n    \n    # The issue: when model.__bool__() returns False, \n    # the old behavior replaces it with a new Model()\n    # The new behavior correctly preserves the model\n    \n    print(f'Old behavior result: {old_result}')\n    print(f'New behavior result: {new_result}')\n    print(f'Old result is model: {old_result is model}')\n    print(f'New result is model: {new_result is model}')\n    \n    # This demonstrates the problem\n    assert old_result is not model, 'Old behavior incorrectly replaced model with new instance'\n    assert new_result is model, 'New behavior correctly preserved model'\n    \n    print('Test passed - behavior difference demonstrated')\n"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "complexity",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary complexity in model assignment",
+   "explanation": "The change introduces a more explicit None check instead of relying on truthiness, but this is not needed for the stated requirement. The original code `model if model else Model()` would have worked correctly for the requirement because falsy models (like empty strings, 0, False) would be replaced with Model(), while None would be handled correctly. The new code adds complexity without improving correctness for the stated requirement.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code assigns a model to self.model, using a default Model() instance only when the provided model is None. The original code used 'model if model else Model()' which would replace any falsy value (including None) with Model(). The new code explicitly checks 'if model is not None' which is more precise but functionally equivalent for the stated requirement."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 13,
+  "prompt_tokens": 20318,
+  "completion_tokens": 2000,
+  "seconds": 9.50575759401545,
+  "parse_failures": 0
+ },
+ "seconds": 13.6
+}

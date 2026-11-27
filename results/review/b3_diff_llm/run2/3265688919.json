@@ -1,0 +1,120 @@
+{
+ "pr_id": 3265688919,
+ "repository": "lrzjason/T2ITrainer",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1094,
+   "quote": "if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect LoRA algorithm handling",
+   "explanation": "The code only applies Lycoris network for 'locon', 'loha', and 'lokr' algorithms, but the UI allows selecting 'lora' as an algorithm option. When 'lora' is selected, it falls through to the default LoraConfig which may not be compatible with the Lycoris network setup, potentially causing training to fail or behave incorrectly. The UI should either restrict algorithm selection to only valid Lycoris algorithms or ensure proper handling for 'lora' algorithm.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1094
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1177,
+   "quote": "if args.config_path:",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential config file copy failure",
+   "explanation": "The code attempts to copy the config file to the output directory but doesn't check if the output directory exists before copying. If the output directory doesn't exist, shutil.copy will fail with an error. This could prevent model saving even when the training completes successfully.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1177
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 614,
+   "quote": "for key, value in config_args.items():",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Insecure config argument handling",
+   "explanation": "The code blindly updates arguments from config file without proper validation. If a malicious config file contains unexpected arguments, they could potentially override critical system parameters. While the code checks for hasattr, it doesn't validate that the arguments are actually valid for the training script, which could lead to unexpected behavior or security issues.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 614
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1094,
+   "quote": "if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect LoRA algorithm handling",
+   "explanation": "The code only applies Lycoris network for 'locon', 'loha', and 'lokr' algorithms, but the UI allows selecting 'lora' as an algorithm option. When 'lora' is selected, it falls through to the default LoraConfig which may not be compatible with the Lycoris network setup, potentially causing training to fail or behave incorrectly. The UI should either restrict algorithm selection to only valid Lycoris algorithms or ensure proper handling for 'lora' algorithm.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1094
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1177,
+   "quote": "if args.config_path:",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential config file copy failure",
+   "explanation": "The code attempts to copy the config file to the output directory but doesn't check if the output directory exists before copying. If the output directory doesn't exist, shutil.copy will fail with an error. This could prevent model saving even when the training completes successfully.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1177
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 614,
+   "quote": "for key, value in config_args.items():",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Insecure config argument handling",
+   "explanation": "The code blindly updates arguments from config file without proper validation. If a malicious config file contains unexpected arguments, they could potentially override critical system parameters. While the code checks for hasattr, it doesn't validate that the arguments are actually valid for the training script, which could lead to unexpected behavior or security issues.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 614
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 4585,
+  "completion_tokens": 483,
+  "seconds": 2.4651846759952605,
+  "parse_failures": 0
+ },
+ "seconds": 2.5
+}

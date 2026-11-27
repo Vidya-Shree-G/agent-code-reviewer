@@ -1,0 +1,86 @@
+{
+ "pr_id": 3115134705,
+ "repository": "joshyattridge/smart-money-concepts",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/unit_tests.py",
+   "line": 16,
+   "quote": "df = pd.read_csv(os.path.join(BASE_PATH, \"test_data\", test_instrument, instrument_data))",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect path construction for test data",
+   "explanation": "The code uses `os.path.join(BASE_PATH, \"test_data\", test_instrument, instrument_data)` which constructs a path relative to the test file location. However, the requirement states that paths should be built relative to the test file so they can be run from repo root. This approach will work when run from the test directory but may fail when run from the repository root, contradicting the stated requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  },
+  {
+   "type": "complexity",
+   "file": "tests/unit_tests.py",
+   "line": 39,
+   "quote": "os.path.join(BASE_PATH, \"test_data\", test_instrument, \"fvg_consecutive_result_data.csv\")",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Duplicated path construction logic",
+   "explanation": "The same pattern of `os.path.join(BASE_PATH, \"test_data\", test_instrument, filename)` is repeated multiple times throughout the file. This duplication increases maintenance burden and reduces code clarity, even though the requirement only asks to fix path resolution.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/unit_tests.py",
+   "line": 16,
+   "quote": "df = pd.read_csv(os.path.join(BASE_PATH, \"test_data\", test_instrument, instrument_data))",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect path construction for test data",
+   "explanation": "The code uses `os.path.join(BASE_PATH, \"test_data\", test_instrument, instrument_data)` which constructs a path relative to the test file location. However, the requirement states that paths should be built relative to the test file so they can be run from repo root. This approach will work when run from the test directory but may fail when run from the repository root, contradicting the stated requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  },
+  {
+   "type": "complexity",
+   "file": "tests/unit_tests.py",
+   "line": 39,
+   "quote": "os.path.join(BASE_PATH, \"test_data\", test_instrument, \"fvg_consecutive_result_data.csv\")",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Duplicated path construction logic",
+   "explanation": "The same pattern of `os.path.join(BASE_PATH, \"test_data\", test_instrument, filename)` is repeated multiple times throughout the file. This duplication increases maintenance burden and reduces code clarity, even though the requirement only asks to fix path resolution.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 2456,
+  "completion_tokens": 328,
+  "seconds": 1.5364165138453245,
+  "parse_failures": 0
+ },
+ "seconds": 1.5
+}

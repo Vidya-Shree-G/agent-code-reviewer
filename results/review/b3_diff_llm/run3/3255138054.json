@@ -1,0 +1,90 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now retrieves version from setuptools_scm, but the documentation and previous implementation suggested using a VERSION file. This inconsistency could cause confusion and potential errors if the setuptools_scm approach fails or produces unexpected results. The workflow should either stick to the VERSION file approach or ensure setuptools_scm is properly configured and tested.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "defect",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Incomplete trigger detection logic",
+   "explanation": "The test logic for detecting workflow triggers is incomplete. It only checks for 'on' key or boolean True, but GitHub workflow syntax can be more complex. If the workflow uses a different structure (like nested objects or different key names), this test will pass incorrectly. The logic should properly parse the YAML structure to detect all possible trigger configurations.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now retrieves version from setuptools_scm, but the documentation and previous implementation suggested using a VERSION file. This inconsistency could cause confusion and potential errors if the setuptools_scm approach fails or produces unexpected results. The workflow should either stick to the VERSION file approach or ensure setuptools_scm is properly configured and tested.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "defect",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Incomplete trigger detection logic",
+   "explanation": "The test logic for detecting workflow triggers is incomplete. It only checks for 'on' key or boolean True, but GitHub workflow syntax can be more complex. If the workflow uses a different structure (like nested objects or different key names), this test will pass incorrectly. The logic should properly parse the YAML structure to detect all possible trigger configurations.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 1274,
+  "completion_tokens": 323,
+  "seconds": 1.4232699868734926,
+  "parse_failures": 0
+ },
+ "seconds": 1.4
+}

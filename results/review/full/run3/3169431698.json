@@ -1,0 +1,182 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "full",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Ensure state machine keeps a provided model even if it's falsy",
+    "source": "body",
+    "quote": "ensure state machine keeps a provided model even if it's falsy"
+   },
+   {
+    "text": "Test __bool__ domain model",
+    "source": "body",
+    "quote": "test `__bool__` domain model"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Ensure state machine keeps a provided model even if it's falsy",
+     "source": "body",
+     "quote": "ensure state machine keeps a provided model even if it's falsy"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The code ensures that the state machine keeps the provided model even if it's falsy by checking if the model is None before assigning a default Model() instance. This is evident in line 67 where 'self.model = model if model is not None else Model()' preserves any falsy model value.",
+    "evidence": {
+     "path": "statemachine/statemachine.py",
+     "line": 78,
+     "quote": "self.model = model if model is not None else Model()"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Test __bool__ domain model",
+     "source": "body",
+     "quote": "test `__bool__` domain model"
+    },
+    "id": 2,
+    "status": "unclear",
+    "reason": "There is no evidence in the provided code of any test for the __bool__ method of a domain model. The code shows the StateMachine class definition and initialization but does not contain any specific implementation or test related to the __bool__ method of domain models.",
+    "evidence": null
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 46,
+  "cc_base": 46,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "statemachine/statemachine.py",
+    "function": "StateMachine.__init__",
+    "line": 69,
+    "end_line": 97,
+    "complexity": 4,
+    "before": 4,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 5
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 70,
+    "end": 85
+   },
+   "result": "statemachine/statemachine.py lines 70-85 of 315\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 490,
+    "end": 510
+   },
+   "result": "tests/test_statemachine.py lines 490-505 of 505\n  490                 add_job = producing.to.itself(internal=True)\n  491 \n  492 \n  493 def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n  494     class FalseyModel(MyModel):\n  495         def __bool__(self):\n  496             return False\n  497 \n  498     model = FalseyModel()\n  499     machine = campaign_machine(model)\n  500 \n  501     assert machine.model is model\n  502     assert model.state == \"draft\"\n  503 \n  504     machine.produce()\n  505     assert model.state == \"producing\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "class MyModel",
+    "start": 1,
+    "end": 50
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "class MyModel"
+   },
+   "result": "tests/models.py:1: class MyModel:\ntests/test_copy.py:74: class MyModel:\ntests/test_mixins.py:19: class MyModelWithoutMachineName(MachineMixin):"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/models.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "tests/models.py lines 1-10 of 10\n    1 class MyModel:\n    2     \"A class that can be used to hold arbitrary key/value pairs as attributes.\"\n    3 \n    4     def __init__(self, **kwargs):\n    5         for k, v in kwargs.items():\n    6             setattr(self, k, v)\n    7         super().__init__()\n    8 \n    9     def __repr__(self):\n   10         return f\"{type(self).__name__}({self.__dict__!r})\""
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self, state='draft'):\n        self.state = state\n    \n    def __bool__(self):\n        return False\n\nclass Model:\n    def __init__(self, state='draft'):\n        self.state = state\n\n\ndef test_bool_check():\n    # Test the original problematic behavior\n    model = MyModel()\n    print(f\"Model bool value: {bool(model)}\")\n    print(f\"Model is None: {model is None}\")\n    \n    # This is what the old code did - would replace falsy model with default\n    old_behavior = model if model else Model()\n    print(f\"Old behavior result: {old_behavior is model}\")\n    \n    # This is what the new code does - preserves the model even if falsy\n    new_behavior = model if model is not None else Model()\n    print(f\"New behavior result: {new_behavior is model}\")\n    \n    assert old_behavior is not model  # This would be True with the old behavior\n    assert new_behavior is model     # This should be True with the new behavior\n    \n\ntest_bool_check()"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self, state='draft'):\n        self.state = state\n    \n    def __bool__(self):\n        return False\n\nclass Model:\n    def __init__(self, state='draft'):\n        self.state = state\n\n\ndef test_original_issue():\n    # Test the original problematic behavior\n    model = MyModel()\n    print(f\"Model bool value: {bool(model)}\")\n    print(f\"Model is None: {model is None}\")\n    \n    # This is what the old code did - would replace falsy model with default\n    old_behavior = model if model else Model()\n    print(f\"Old behavior result: {old_behavior}\")\n    print(f\"Old behavior is Model: {isinstance(old_behavior, Model)}\")\n    \n    # This is what the new code does - only replace if None\n    new_behavior = model if model is not None else Model()\n    print(f\"New behavior result: {new_behavior}\")\n    print(f\"New behavior is MyModel: {isinstance(new_behavior, MyModel)}\")\n    \n    # Test with None explicitly\n    none_model = None\n    old_with_none = none_model if none_model else Model()\n    new_with_none = none_model if none_model is not None else Model()\n    \n    print(f\"None case - old: {old_with_none}\")\n    print(f\"None case - new: {new_with_none}\")\n    \n    assert old_behavior is not model  # This would be the bug\n    assert new_behavior is model     # This is correct\n    \n    print(\"Test passed: new behavior correctly preserves falsy models\")\n    \n\ndef test_with_actual_statemachine():\n    # Simulate the statemachine behavior\n    class StateMachine:\n        def __init__(self, model=None):\n            # Old behavior (buggy)\n            # self.model = model if model else Model()\n            \n            # New behavior (fixed)\n            self.model = model if model is not None else Model()\n            \n    # Test with falsy model\n    falsy_model = MyModel()\n    machine = StateMachine(falsy_model)\n    \n    assert machine.model is falsy_model\n    print(\"StateMachine correctly preserves falsy model\")\n    \n    # Test with None\n    machine2 = StateMachine(None)\n    assert isinstance(machine2.model, Model)\n    print(\"StateMachine correctly uses default Model with None\")\n    \n\ntest_original_issue()\ntest_with_actual_statemachine()"
+   },
+   "result": "HEAD: completed {'passed': 2, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 2, 'failed': 0, 'error': 0, 'skipped': 0}"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self, state='draft'):\n        self.state = state\n    \n    def __bool__(self):\n        return False\n\nclass Model:\n    def __init__(self, state='draft'):\n        self.state = state\n\n\ndef test_model_preservation():\n    # Test that a falsy model (with __bool__ returning False) is preserved\n    model = MyModel()\n    print(f\"Model bool value: {bool(model)}\")\n    print(f\"Model is None: {model is None}\")\n    \n    # Simulate old behavior (problematic)\n    old_behavior = model if model else Model()\n    print(f\"Old behavior result type: {type(old_behavior)}\")\n    print(f\"Old behavior is same object: {old_behavior is model}\")\n    \n    # Simulate new behavior (fixed)\n    new_behavior = model if model is not None else Model()\n    print(f\"New behavior result type: {type(new_behavior)}\")\n    print(f\"New behavior is same object: {new_behavior is model}\")\n    \n    # Verify the fix\n    assert new_behavior is model, \"Model should be preserved even if falsy\"\n    assert old_behavior is not model, \"Old behavior would replace falsy model\"\n    \n    print(\"Test passed: Model is correctly preserved\")\n    \n\ndef test_none_model():\n    # Test that None model still gets replaced with default\n    model = None\n    new_behavior = model if model is not None else Model()\n    assert isinstance(new_behavior, Model), \"None model should be replaced with default\"\n    print(\"Test passed: None model correctly replaced\")\n    \n\ntest_model_preservation()\ntest_none_model()"
+   },
+   "result": "HEAD: completed {'passed': 2, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 2, 'failed': 0, 'error': 0, 'skipped': 0}"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self, state='draft'):\n        self.state = state\n    \n    def __bool__(self):\n        return False\n\nclass Model:\n    def __init__(self, state='draft'):\n        self.state = state\n\n\ndef test_fix_verification():\n    # Test 1: None model should be replaced with default\n    model = None\n    result = model if model is not None else Model()\n    assert isinstance(result, Model)\n    print(\"Test 1 passed: None model replaced with default\")\n    \n    # Test 2: Falsy model with __bool__ returning False should NOT be replaced\n    model = MyModel()\n    result = model if model is not None else Model()\n    assert result is model\n    assert isinstance(result, MyModel)\n    print(\"Test 2 passed: Falsy model preserved\")\n    \n    # Test 3: Truthy model should be preserved\n    model = MyModel(state='producing')\n    result = model if model is not None else Model()\n    assert result is model\n    print(\"Test 3 passed: Truthy model preserved\")\n    \n    # Test 4: Empty string should NOT be replaced\n    model = \"\"\n    result = model if model is not None else Model()\n    assert result is model\n    print(\"Test 4 passed: Empty string preserved\")\n    \n    print(\"All tests passed!\")\n"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "complexity",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary complexity in model assignment",
+   "explanation": "The change from `model if model else Model()` to `model if model is not None else Model()` introduces unnecessary complexity. The original code already handled falsy values correctly because `if model` would evaluate to False for falsy values including None, 0, empty strings, etc. The new code only checks for None specifically, which is more restrictive and potentially confusing. However, this change is actually needed to meet the requirement of keeping falsy models, since the original code would replace any falsy model with a default one, but the requirement is to preserve the provided model even if it's falsy (like a model with __bool__ returning False).",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code assigns a model to self.model, using a default Model() only when model is None. This preserves falsy models (like objects with __bool__ returning False) instead of replacing them with the default. The change from 'if model' to 'if model is not None' specifically allows falsy values to be kept as-is."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 15,
+  "prompt_tokens": 21751,
+  "completion_tokens": 3525,
+  "seconds": 16.09420918324031,
+  "parse_failures": 0
+ },
+ "seconds": 21.5
+}

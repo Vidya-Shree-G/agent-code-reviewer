@@ -1,0 +1,120 @@
+{
+ "pr_id": 3081213025,
+ "repository": "wandb/weave",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent default value for summary field",
+   "explanation": "The summary field is now defaulted to an empty dict instead of None, which contradicts the original requirement that summary should be None by default. This change affects the behavior of calls that don't explicitly set summary, potentially causing issues with backward compatibility and expected None checks.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "summary=dict(server_call.summary) if server_call.summary is not None else {}",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent summary handling for server-loaded calls",
+   "explanation": "When loading calls from the server, the code uses an empty dict instead of None for summary when server_call.summary is None. This inconsistency can cause different behavior between server-loaded calls and newly created calls, potentially leading to unexpected results in summary processing and merging logic.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Unnecessary deep copy operation",
+   "explanation": "The code performs a deep copy of the summary before merging, which is inefficient and unnecessary. Since the summary is already a dict that will be completely replaced, a simple shallow copy or direct assignment would be sufficient and more performant.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent default value for summary field",
+   "explanation": "The summary field is now defaulted to an empty dict instead of None, which contradicts the original requirement that summary should be None by default. This change affects the behavior of calls that don't explicitly set summary, potentially causing issues with backward compatibility and expected None checks.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "summary=dict(server_call.summary) if server_call.summary is not None else {}",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent summary handling for server-loaded calls",
+   "explanation": "When loading calls from the server, the code uses an empty dict instead of None for summary when server_call.summary is None. This inconsistency can cause different behavior between server-loaded calls and newly created calls, potentially leading to unexpected results in summary processing and merging logic.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Unnecessary deep copy operation",
+   "explanation": "The code performs a deep copy of the summary before merging, which is inefficient and unnecessary. Since the summary is already a dict that will be completely replaced, a simple shallow copy or direct assignment would be sufficient and more performant.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 6166,
+  "completion_tokens": 426,
+  "seconds": 2.29995765700005,
+  "parse_failures": 0
+ },
+ "seconds": 2.3
+}

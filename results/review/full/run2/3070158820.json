@@ -1,0 +1,144 @@
+{
+ "pr_id": 3070158820,
+ "repository": "Blaizzy/mlx-vlm",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "full",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "The revision argument must be passed from the load function to the get_model_path function.",
+    "source": "linked_issue",
+    "quote": "this doesn't work because the revision arg isn't passed to this function"
+   }
+  ],
+  "repairs": 1,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "The revision argument must be passed from the load function to the get_model_path function.",
+     "source": "linked_issue",
+     "quote": "this doesn't work because the revision arg isn't passed to this function"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The load function correctly passes the revision argument to the get_model_path function. In the after code, line 174 shows 'model_path = get_model_path(path_or_hf_repo, revision=revision)' which demonstrates that the revision parameter is properly forwarded.",
+    "evidence": {
+     "path": "mlx_vlm/utils.py",
+     "line": 317,
+     "quote": "model_path = get_model_path(path_or_hf_repo, revision=revision)"
+    }
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 176,
+  "cc_base": 176,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "mlx_vlm/utils.py",
+    "function": "load_model",
+    "line": 147,
+    "end_line": 237,
+    "complexity": 5,
+    "before": 5,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "mlx_vlm/utils.py",
+    "function": "load",
+    "line": 289,
+    "end_line": 335,
+    "complexity": 3,
+    "before": 3,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 5
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 290,
+    "end": 320
+   },
+   "result": "mlx_vlm/utils.py lines 290-320 of 1312\n  290     path_or_hf_repo: str,\n  291     adapter_path: Optional[str] = None,\n  292     lazy: bool = False,\n  293     revision: Optional[str] = None,\n  294     **kwargs,\n  295 ) -> Tuple[nn.Module, Union[PreTrainedTokenizer, PreTrainedTokenizerFast]]:\n  296     \"\"\"\n  297     Load the model and tokenizer from a given path or a huggingface repository.\n  298 \n  299     Args:\n  300         path_or_hf_repo (Path): The path or the huggingface repository to load the model from.\n  301         tokenizer_config (dict, optional): Configuration parameters specifically for the tokenizer.\n  302             Defaults to an empty dictionary.\n  303         adapter_path (str, optional): Path to the LoRA adapters. If provided, applies LoRA layers\n  304             to the model. Default: ``None``.\n  305         lazy (bool): If False eval the model parameters to make sure they are\n  306             loaded in memory before returning, otherwise they will be loaded\n  307             when needed. Default: ``False``\n  308         revision (str, optional): A revision id which can be a branch name,\n  309             a tag, or a commit hash. Default: ``None``.\n  310     Returns:\n  311         Tuple[nn.Module, TokenizerWrapper]: A tuple containing the loaded model and tokenizer.\n  312 \n  313     Raises:\n  314         FileNotFoundError: If config file or safetensors are not found.\n  315         ValueError: If model class or args class are not found.\n  316     \"\"\"\n  317"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 140,
+    "end": 170
+   },
+   "result": "mlx_vlm/utils.py lines 140-170 of 1312\n  140                 ],\n  141                 resume_download=True,\n  142             )\n  143         )\n  144     return model_path\n  145 \n  146 \n  147 def load_model(model_path: Path, lazy: bool = False, **kwargs) -> nn.Module:\n  148     \"\"\"\n  149     Load and initialize the model from a given path.\n  150 \n  151     Args:\n  152         model_path (Path): The path to load the model from.\n  153         lazy (bool): If False eval the model parameters to make sure they are\n  154             loaded in memory before returning, otherwise they will be loaded\n  155             when needed. Default: ``False``\n  156         revision (str, optional): A revision id which can be a branch name,\n  157             a tag, or a commit hash. Default: ``None``.\n  158 \n  159     Returns:\n  160         nn.Module: The loaded and initialized model.\n  161 \n  162     Raises:\n  163         FileNotFoundError: If the weight files (.safetensors) are not found.\n  164         ValueError: If the model class or args class are not found or cannot be instantiated.\n  165     \"\"\"\n  166     config = load_config(model_path, **kwargs)\n  167     quantization = config.get(\"quantization\", None)\n  168 \n  169     weight_files = glob.glob(str(model_path / \"*.safetensors\"))\n  170     if not weight_files:"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 270,
+    "end": 290
+   },
+   "result": "mlx_vlm/utils.py lines 270-290 of 1312\n  270 \n  271 def get_class_predicate(skip_vision, weights=None):\n  272     if skip_vision:\n  273         return lambda p, m: hasattr(m, \"to_quantized\") and not (\n  274             \"vision_model\" in p or \"vision_tower\" in p\n  275         )\n  276     else:\n  277         if weights:\n  278             return lambda p, m: (\n  279                 hasattr(m, \"to_quantized\")\n  280                 and m.weight.shape[-1] % 64 == 0\n  281                 and f\"{p}.scales\" in weights\n  282             )\n  283         else:\n  284             return (\n  285                 lambda _, m: hasattr(m, \"to_quantized\") and m.weight.shape[-1] % 64 == 0\n  286             )\n  287 \n  288 \n  289 def load(\n  290     path_or_hf_repo: str,"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/tests/test_utils.py",
+    "start": 244,
+    "end": 264
+   },
+   "result": "mlx_vlm/tests/test_utils.py lines 244-264 of 264\n  244 def test_load_passes_revision():\n  245     model_mock = MagicMock()\n  246     model_mock.config = MagicMock(eos_token_id=None)\n  247     processor_mock = MagicMock()\n  248 \n  249     with patch(\"mlx_vlm.utils.get_model_path\") as mock_get_model_path, patch(\n  250         \"mlx_vlm.utils.load_model\",\n  251         return_value=model_mock,\n  252     ) as mock_load_model, patch(\n  253         \"mlx_vlm.utils.load_processor\",\n  254         return_value=processor_mock,\n  255     ) as mock_load_processor, patch(\n  256         \"mlx_vlm.utils.load_image_processor\", return_value=None\n  257     ):\n  258         mock_get_model_path.return_value = Path(\"/tmp/model\")\n  259 \n  260         model, processor = load(\"repo\", revision=\"abc\")\n  261 \n  262         assert model is model_mock\n  263         assert processor is processor_mock\n  264         mock_get_model_path.assert_called_with(\"repo\", revision=\"abc\")"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_model_path.*revision",
+    "code": "mlx_vlm/utils.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "def get_model_path"
+   },
+   "result": "mlx_vlm/utils.py:115: def get_model_path(path_or_hf_repo: str, revision: Optional[str] = None) -> Path:"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_model_path\\("
+   },
+   "result": "mlx_vlm/generate.py:96: model_path = get_model_path(model_path)\nmlx_vlm/utils.py:115: def get_model_path(path_or_hf_repo: str, revision: Optional[str] = None) -> Path:\nmlx_vlm/utils.py:317: model_path = get_model_path(path_or_hf_repo, revision=revision)\nmlx_vlm/utils.py:352: model_path = get_model_path(model_path)\nmlx_vlm/utils.py:366: model_path = get_model_path(model_path)\nmlx_vlm/utils.py:717: model_path = get_model_path(hf_path, revision=revision)"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 13,
+  "prompt_tokens": 35894,
+  "completion_tokens": 1637,
+  "seconds": 8.235513831023127,
+  "parse_failures": 0
+ },
+ "seconds": 8.3
+}

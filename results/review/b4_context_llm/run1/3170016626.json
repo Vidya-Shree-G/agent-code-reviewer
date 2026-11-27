@@ -1,0 +1,172 @@
+{
+ "pr_id": 3170016626,
+ "repository": "Nativu5/Gemini-FastAPI",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "partial",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/pool.py"
+   },
+   "result": "app/services/pool.py lines 1-60 of 60\n    1 from collections import deque\n    2 from typing import Dict, List, Optional\n    3 \n    4 from ..utils import g_config\n    5 from ..utils.singleton import Singleton\n    6 from .client import GeminiClientWrapper\n    7 \n    8 \n    9 class GeminiClientPool(metaclass=Singleton):\n   10     \"\"\"Pool of GeminiClient instances identified by unique ids.\"\"\"\n   11 \n   12     def __init__(self) -> None:\n   13         self._clients: List[GeminiClientWrapper] = []\n   14         self._id_map: Dict[str, GeminiClientWrapper] = {}\n   15         self._round_robin: deque[GeminiClientWrapper] = deque()\n   16 \n   17         if len(g_config.gemini.clients) == 0:\n   18             raise ValueError(\"No Gemini clients configured\")\n   19 \n   20         for c in g_config.gemini.clients:\n   21             client = GeminiClientWrapper(\n   22                 client_id=c.id,\n   23                 secure_1psid=c.secure_1psid,\n   24                 secure_1psidts=c.secure_1psidts,\n   25             )\n   26             self._clients.append(client)\n   27             self._id_map[c.id] = client\n   28             self._round_robin.append(client)\n   29 \n   30     async def init(self) -> None:\n   31         \"\"\"Initialize all clients in the pool.\"\"\"\n   32         for client in self._clients:\n   33             if not client.running:\n   34                 await client.init(\n   35                     timeout=g_config.gemini.timeout,\n   36                     auto_refresh=g_conf"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/server/chat.py"
+   },
+   "result": "app/server/chat.py lines 1-120 of 231\n    1 import uuid\n    2 from datetime import datetime, timezone\n    3 from pathlib import Path\n    4 \n    5 import orjson\n    6 from fastapi import APIRouter, Depends, HTTPException, status\n    7 from fastapi.responses import StreamingResponse\n    8 from gemini_webapi.constants import Model\n    9 from loguru import logger\n   10 \n   11 from ..models import (\n   12     ChatCompletionRequest,\n   13     ConversationInStore,\n   14     Message,\n   15     ModelData,\n   16     ModelListResponse,\n   17 )\n   18 from ..services import (\n   19     GeminiClientPool,\n   20     GeminiClientWrapper,\n   21     LMDBConversationStore,\n   22 )\n   23 from ..utils.helper import estimate_tokens\n   24 from .middleware import get_temp_dir, verify_api_key\n   25 \n   26 router = APIRouter()\n   27 \n   28 \n   29 @router.get(\"/v1/models\", response_model=ModelListResponse)\n   30 async def list_models(api_key: str = Depends(verify_api_key)):\n   31     now = int(datetime.now(tz=timezone.utc).timestamp())\n   32 \n   33     models = []\n   34     for model in Model:\n   35         m_name = model.model_name\n   36         if not m_name or m_name == \"unspecified\":\n   37             continue\n   38 \n   39         models.append(\n   40             ModelData(\n   41                 id=m_name,\n   42                 created=now,\n   43                 owned_by=\"gemini-web\",\n   44             )\n   45         )\n   46 \n   47     return ModelListResponse(data=models)\n   48 \n   49 \n   50 @rout"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/lmdb.py"
+   },
+   "result": "app/services/lmdb.py lines 1-120 of 318\n    1 import hashlib\n    2 from contextlib import contextmanager\n    3 from datetime import datetime\n    4 from pathlib import Path\n    5 from typing import Any, Dict, List, Optional\n    6 \n    7 import lmdb\n    8 import orjson\n    9 from loguru import logger\n   10 \n   11 from ..models import ConversationInStore, Message\n   12 from ..utils import g_config\n   13 from ..utils.singleton import Singleton\n   14 \n   15 \n   16 def hash_message(message: Message) -> str:\n   17     \"\"\"Generate a hash for a single message.\"\"\"\n   18     # Convert message to dict and sort keys for consistent hashing\n   19     message_dict = message.model_dump(mode=\"json\")\n   20     message_bytes = orjson.dumps(message_dict, option=orjson.OPT_SORT_KEYS)\n   21     return hashlib.sha256(message_bytes).hexdigest()\n   22 \n   23 \n   24 def hash_conversation(client_id: str, model: str, messages: List[Message]) -> str:\n   25     \"\"\"Generate a hash for a list of messages and client id.\"\"\"\n   26     # Create a combined hash from all individual message hashes\n   27     combined_hash = hashlib.sha256()\n   28     combined_hash.update(client_id.encode(\"utf-8\"))\n   29     combined_hash.update(model.encode(\"utf-8\"))\n   30     for message in messages:\n   31         message_hash = hash_message(message)\n   32         combined_hash.update(message_hash.encode(\"utf-8\"))\n   33     return combined_hash.hexdigest()\n   34 \n   35 \n   36 class LMDBConversationStore(metaclass=Singleton):\n   37 "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/server/health.py"
+   },
+   "result": "app/server/health.py lines 1-33 of 33\n    1 from fastapi import APIRouter\n    2 from loguru import logger\n    3 \n    4 from ..models import HealthCheckResponse\n    5 from ..services import GeminiClientPool, LMDBConversationStore\n    6 \n    7 router = APIRouter()\n    8 \n    9 \n   10 @router.get(\"/health\", response_model=HealthCheckResponse)\n   11 async def health_check():\n   12     pool = GeminiClientPool()\n   13     db = LMDBConversationStore()\n   14 \n   15     try:\n   16         await pool.init()\n   17     except Exception as e:\n   18         logger.error(f\"Failed to initialize Gemini clients: {e}\")\n   19         return HealthCheckResponse(ok=False, error=str(e))\n   20 \n   21     client_status = pool.status()\n   22 \n   23     if not all(client_status.values()):\n   24         logger.warning(\"One or more Gemini clients not running\")\n   25 \n   26     stat = db.stats()\n   27     if not stat:\n   28         logger.error(\"Failed to retrieve LMDB conversation store stats\")\n   29         return HealthCheckResponse(\n   30             ok=False, error=\"LMDB conversation store unavailable\", clients=client_status\n   31         )\n   32 \n   33     return HealthCheckResponse(ok=all(client_status.values()), storage=stat, clients=client_status)"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "acquire.*client_id",
+    "code": "app/server/chat.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "pool\\.acquire"
+   },
+   "result": "app/server/chat.py:73: client = pool.acquire(old_conv.client_id)\napp/server/chat.py:88: client = pool.acquire()"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/models/models.py"
+   },
+   "result": "app/models/models.py lines 1-103 of 103\n    1 from datetime import datetime\n    2 from typing import Dict, List, Literal, Optional, Union\n    3 \n    4 from pydantic import BaseModel, Field\n    5 \n    6 \n    7 class ContentItem(BaseModel):\n    8     \"\"\"Content item model\"\"\"\n    9 \n   10     type: Literal[\"text\", \"image_url\", \"file\", \"input_audio\"]\n   11     text: Optional[str] = None\n   12     image_url: Optional[Dict[str, str]] = None\n   13     file: Optional[Dict[str, str]] = None\n   14 \n   15 \n   16 class Message(BaseModel):\n   17     \"\"\"Message model\"\"\"\n   18 \n   19     role: str\n   20     content: Union[str, List[ContentItem]]\n   21     name: Optional[str] = None\n   22 \n   23 \n   24 class Choice(BaseModel):\n   25     \"\"\"Choice model\"\"\"\n   26 \n   27     index: int\n   28     message: Message\n   29     finish_reason: str\n   30 \n   31 \n   32 class Usage(BaseModel):\n   33     \"\"\"Usage statistics model\"\"\"\n   34 \n   35     prompt_tokens: int\n   36     completion_tokens: int\n   37     total_tokens: int\n   38 \n   39 \n   40 class ModelData(BaseModel):\n   41     \"\"\"Model data model\"\"\"\n   42 \n   43     id: str\n   44     object: str = \"model\"\n   45     created: int\n   46     owned_by: str = \"google\"\n   47 \n   48 \n   49 class ChatCompletionRequest(BaseModel):\n   50     \"\"\"Chat completion request model\"\"\"\n   51 \n   52     model: str\n   53     messages: List[Message]\n   54     temperature: Optional[float] = 0.7\n   55     top_p: Optional[float] = 1.0\n   56     n: Optional[int] = 1\n   57  "
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "app/server/chat.py",
+   "line": 73,
+   "quote": "client = pool.acquire(old_conv.client_id)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect client acquisition for conversation reuse",
+   "explanation": "When reusing a conversation, the code attempts to acquire a client by the client_id stored in the old conversation. However, if that client is no longer configured (e.g., removed from config), this will raise a ValueError. The requirement states that client IDs must remain stable, but there's no validation that the client ID from the stored conversation actually exists in the current configuration.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 73
+  },
+  {
+   "type": "defect",
+   "file": "app/services/lmdb.py",
+   "line": 189,
+   "quote": "message_hash = hash_conversation(c.id, model, messages)",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Potential conversation reuse failure",
+   "explanation": "In the find method, the code iterates through all configured clients to find a matching conversation. However, if a conversation was stored with one client ID, but the current configuration has a different set of clients (including the same client with a different ID), the conversation won't be found. This breaks the conversation reuse functionality when client configurations change.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 189
+  },
+  {
+   "type": "complexity",
+   "file": "app/utils/config.py",
+   "line": 140,
+   "quote": "def extract_gemini_clients_env() -> dict[int, dict[str, str]]:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Overly complex environment variable parsing",
+   "explanation": "The environment variable parsing logic for Gemini clients is unnecessarily complex. It manually parses environment variables with a specific naming convention and removes them from os.environ. This could be simplified by using Pydantic's built-in support for nested structures with environment variables, or at least by using a more standard approach to nested configuration parsing.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 140
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "app/server/chat.py",
+   "line": 73,
+   "quote": "client = pool.acquire(old_conv.client_id)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect client acquisition for conversation reuse",
+   "explanation": "When reusing a conversation, the code attempts to acquire a client by the client_id stored in the old conversation. However, if that client is no longer configured (e.g., removed from config), this will raise a ValueError. The requirement states that client IDs must remain stable, but there's no validation that the client ID from the stored conversation actually exists in the current configuration.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 73
+  },
+  {
+   "type": "defect",
+   "file": "app/services/lmdb.py",
+   "line": 189,
+   "quote": "message_hash = hash_conversation(c.id, model, messages)",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Potential conversation reuse failure",
+   "explanation": "In the find method, the code iterates through all configured clients to find a matching conversation. However, if a conversation was stored with one client ID, but the current configuration has a different set of clients (including the same client with a different ID), the conversation won't be found. This breaks the conversation reuse functionality when client configurations change.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 189
+  },
+  {
+   "type": "complexity",
+   "file": "app/utils/config.py",
+   "line": 140,
+   "quote": "def extract_gemini_clients_env() -> dict[int, dict[str, str]]:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Overly complex environment variable parsing",
+   "explanation": "The environment variable parsing logic for Gemini clients is unnecessarily complex. It manually parses environment variables with a specific naming convention and removes them from os.environ. This could be simplified by using Pydantic's built-in support for nested structures with environment variables, or at least by using a more standard approach to nested configuration parsing.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 140
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 9,
+  "prompt_tokens": 117316,
+  "completion_tokens": 1110,
+  "seconds": 7.462534685153514,
+  "parse_failures": 0
+ },
+ "seconds": 7.5
+}

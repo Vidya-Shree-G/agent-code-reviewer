@@ -1,0 +1,133 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_execution",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Update publish workflow to trigger on push instead of manual dispatch",
+    "source": "body",
+    "quote": "trigger publish workflow on push instead of manual dispatch"
+   },
+   {
+    "text": "Compute tag from setuptools_scm in workflow",
+    "source": "body",
+    "quote": "compute tag from `setuptools_scm` in workflow"
+   },
+   {
+    "text": "Document automated release process",
+    "source": "body",
+    "quote": "document automated release process"
+   },
+   {
+    "text": "Add regression test for workflow trigger",
+    "source": "body",
+    "quote": "add regression test for workflow trigger"
+   },
+   {
+    "text": "Require pyyaml for tests",
+    "source": "body",
+    "quote": "require `pyyaml` for tests"
+   }
+  ],
+  "repairs": 0,
+  "assessments": []
+ },
+ "complexity": {
+  "cc_head": 0,
+  "cc_base": 0,
+  "cc_delta": 0,
+  "functions": [],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_workflow_trigger.py",
+    "start": 1,
+    "end": 17
+   },
+   "result": "tests/test_workflow_trigger.py lines 1-17 of 17\n    1 from pathlib import Path\n    2 import yaml\n    3 \n    4 \n    5 def test_tag_publish_workflow_trigger():\n    6     path = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"tag-and-publish.yml\"\n    7     with open(path, encoding=\"utf-8\") as f:\n    8         data = yaml.safe_load(f)\n    9 \n   10     trigger = data.get(\"on\") or data.get(True)\n   11     assert trigger is not None\n   12     assert \"push\" in trigger\n   13     push = trigger[\"push\"]\n   14     assert \"tags\" in push\n   15     assert \"v*\" in push[\"tags\"]\n   16 \n   17 "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 1,
+    "end": 30
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 1-30 of 50\n    1 name: Add verion tag and Publish to PyPI\n    2 \n    3 on:\n    4   push:\n    5     branches: [ \"main\" ]\n    6     tags: [ \"v*\" ]\n    7 \n    8 jobs:\n    9   tag:\n   10     runs-on: ubuntu-latest\n   11     steps:\n   12       # set version\n   13       - uses: actions/checkout@v4\n   14       - name: Get version from setuptools_scm\n   15         id: version\n   16         run: |\n   17           python -m pip install setuptools_scm\n   18           echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT\n   19 \n   20       # tag\n   21       - name: Bump version and push tag\n   22         id: tag_version\n   23         uses: mathieudutour/github-tag-action@v6.1\n   24         with:\n   25           github_token: ${{ secrets.GITHUB_TOKEN }}\n   26           custom_tag: ${{ steps.version.outputs.version }}\n   27 \n   28   build-and-publish:\n   29     needs: tag\n   30     runs-on: ubuntu-latest"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docs/CONTRIBUTING.md",
+    "start": 30,
+    "end": 40
+   },
+   "result": "docs/CONTRIBUTING.md lines 30-40 of 84\n   30 ### 배포\n   31 \n   32 이 작업은 메인테이너가 진행합니다.\n   33 \n   34 1. main 브랜치에서 새 버전을 `vX.Y.Z` 형식의 태그로 추가하고 push 합니다.\n   35 2. 태그가 push 되면 [tag-and-publish 워크플로우](https://github.com/roeniss/dhlottery-api/actions/workflows/tag-and-publish.yml)가 자동으로 실행되어 PyPI 에 배포합니다.\n   36 3. 배포가 완료되면 GitHub Release 를 작성합니다.\n   37 \n   38 ### 참고자료\n   39 \n   40 #### Request body for Lottery645 (3 tickets)"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 15,
+   "quote": "assert \"v*\" in push[\"tags\"]",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect tag pattern assertion",
+   "explanation": "The test expects the tag pattern to be 'v*' but the workflow actually uses 'v*' which is correct. However, the test is checking for a literal 'v*' string in the tags array, which would fail if the actual pattern is a regex-like pattern. The test should verify that the workflow is configured to trigger on tags matching the pattern 'v*'.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 15,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code tests that a GitHub Actions workflow file is configured to trigger on git pushes that match tag patterns. It loads the YAML workflow file, extracts the 'on' trigger configuration, and verifies that 'push' is a trigger, that 'tags' are specified under push, and that 'v*' is in the tags list. The workflow file is located at '.github/workflows/tag-and-publish.yml'."
+  },
+  {
+   "type": "complexity",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Complex inline Python command in workflow",
+   "explanation": "The workflow uses an inline Python command to extract version from setuptools_scm, which makes the workflow less readable and harder to debug. This approach is more complex than simply reading a VERSION file and could fail if setuptools_scm is not properly installed or if the version extraction logic changes. For the requirement of computing tag from setuptools_scm, this complexity is necessary but could be simplified by using a dedicated script or action.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The workflow on push to main branch triggers version tagging and publishing. It uses setuptools_scm to compute the version from git tags, then creates a new tag with that version. The version is extracted using a Python one-liner that calls setuptools_scm.get_version()."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 9,
+  "prompt_tokens": 11987,
+  "completion_tokens": 1164,
+  "seconds": 5.586722775595263,
+  "parse_failures": 0
+ },
+ "seconds": 5.6
+}

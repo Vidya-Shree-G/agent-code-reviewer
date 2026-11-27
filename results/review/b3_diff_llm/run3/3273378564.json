@@ -1,0 +1,28 @@
+{
+ "pr_id": 3273378564,
+ "repository": "bugsink/bugsink",
+ "split": "evaluation",
+ "agent": "Copilot",
+ "system": "b3_diff_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 4591,
+  "completion_tokens": 9,
+  "seconds": 0.14138537016697228,
+  "parse_failures": 0
+ },
+ "seconds": 0.1
+}

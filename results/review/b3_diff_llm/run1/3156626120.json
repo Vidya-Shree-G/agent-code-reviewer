@@ -1,0 +1,60 @@
+{
+ "pr_id": 3156626120,
+ "repository": "leonteale/pentestpackage",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/test_whois_perms.py",
+   "line": 24,
+   "quote": "def test_expand_cidr_single_ip():",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incomplete test coverage for expand_cidr function",
+   "explanation": "The requirement states to add pytest for expand_cidr utility, but the tests only cover single IP and CIDR range cases. The expand_cidr function likely handles various input formats including multiple CIDR blocks, ranges, and edge cases that are not tested. This incomplete test coverage means the function's behavior for valid inputs beyond the two basic cases is not verified, potentially missing bugs in handling complex CIDR notation or malformed inputs.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 24
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/test_whois_perms.py",
+   "line": 24,
+   "quote": "def test_expand_cidr_single_ip():",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incomplete test coverage for expand_cidr function",
+   "explanation": "The requirement states to add pytest for expand_cidr utility, but the tests only cover single IP and CIDR range cases. The expand_cidr function likely handles various input formats including multiple CIDR blocks, ranges, and edge cases that are not tested. This incomplete test coverage means the function's behavior for valid inputs beyond the two basic cases is not verified, potentially missing bugs in handling complex CIDR notation or malformed inputs.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 24
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 736,
+  "completion_tokens": 181,
+  "seconds": 0.8667058849241585,
+  "parse_failures": 0
+ },
+ "seconds": 0.9
+}

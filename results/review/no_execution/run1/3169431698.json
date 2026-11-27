@@ -1,0 +1,162 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_execution",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Ensure state machine keeps a provided model even if it's falsy",
+    "source": "body",
+    "quote": "ensure state machine keeps a provided model even if it's falsy"
+   },
+   {
+    "text": "Test __bool__ domain model",
+    "source": "body",
+    "quote": "test `__bool__` domain model"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Ensure state machine keeps a provided model even if it's falsy",
+     "source": "body",
+     "quote": "ensure state machine keeps a provided model even if it's falsy"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The code ensures that the state machine keeps the provided model even if it's falsy by setting self.model = model if model is not None else Model(). This means that if a falsy model (like None, False, 0, or an empty string) is passed, it will still be assigned to self.model, satisfying the requirement.",
+    "evidence": {
+     "path": "statemachine/statemachine.py",
+     "line": 78,
+     "quote": "self.model = model if model is not None else Model()"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Test __bool__ domain model",
+     "source": "body",
+     "quote": "test `__bool__` domain model"
+    },
+    "id": 2,
+    "status": "unclear",
+    "reason": "There is no evidence in the provided code of a test for the __bool__ method of a domain model. The code shows the StateMachine class definition and initialization, but does not contain any test code or explicit __bool__ method implementation for domain models.",
+    "evidence": null
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 46,
+  "cc_base": 46,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "statemachine/statemachine.py",
+    "function": "StateMachine.__init__",
+    "line": 69,
+    "end_line": 97,
+    "complexity": 4,
+    "before": 4,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 5
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 70,
+    "end": 85
+   },
+   "result": "statemachine/statemachine.py lines 70-85 of 315\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 490,
+    "end": 510
+   },
+   "result": "tests/test_statemachine.py lines 490-505 of 505\n  490                 add_job = producing.to.itself(internal=True)\n  491 \n  492 \n  493 def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n  494     class FalseyModel(MyModel):\n  495         def __bool__(self):\n  496             return False\n  497 \n  498     model = FalseyModel()\n  499     machine = campaign_machine(model)\n  500 \n  501     assert machine.model is model\n  502     assert model.state == \"draft\"\n  503 \n  504     machine.produce()\n  505     assert model.state == \"producing\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model.*if.*else.*Model",
+    "code": "statemachine/statemachine.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "self.model = model if model"
+   },
+   "result": "statemachine/statemachine.py:78: self.model = model if model is not None else Model()"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect null check for model parameter",
+   "explanation": "The change from `model if model else Model()` to `model if model is not None else Model()` is actually correct and addresses the issue described in the PR. However, the original code was checking for falsy values (including 0, False, empty collections, etc.) and would replace them with a default Model(), which could be problematic if a user intentionally passes a falsy model. The new code correctly only replaces None with the default Model(), which aligns with the stated requirement to 'ensure state machine keeps a provided model even if it's falsy'. This is actually a fix, not a problem, but the change is subtle and the requirement description is confusing.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78,
+   "verdict": "reject",
+   "llm_confidence": 100,
+   "verify_reason": "The code at line 78 checks if 'model is not None' before using it, otherwise creating a default Model(). This ensures that falsy values (0, False, empty collections) are preserved as models, while only None is replaced with default. The original code would have incorrectly replaced any falsy value with Model()."
+  },
+  {
+   "type": "complexity",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "low",
+   "confidence": 95,
+   "title": "Unnecessary complexity in model assignment",
+   "explanation": "The change from `model if model else Model()` to `model if model is not None else Model()` introduces a subtle but unnecessary complexity. The original code already handled falsy values correctly because `if model` would evaluate to False for falsy values like empty strings, 0, None, etc. The new code specifically checks for None, which is redundant since the original check would already catch None values. This makes the code less readable and introduces a potential inconsistency in behavior for other falsy values.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code assigns a model to self.model, using a default Model() instance only when the provided model is None. The original code used 'if model' which would also catch falsy values like empty strings or 0, but the change specifically checks for None to avoid replacing valid falsy models with a default. This ensures that a provided falsy model (like an empty string) is preserved rather than replaced."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 12,
+  "prompt_tokens": 12199,
+  "completion_tokens": 1654,
+  "seconds": 7.5654284274205565,
+  "parse_failures": 0
+ },
+ "seconds": 7.6
+}

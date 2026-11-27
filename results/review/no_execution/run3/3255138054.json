@@ -1,0 +1,183 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_execution",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Update publish workflow to trigger on push instead of manual dispatch",
+    "source": "body",
+    "quote": "trigger publish workflow on push instead of manual dispatch"
+   },
+   {
+    "text": "Compute tag from setuptools_scm in workflow",
+    "source": "body",
+    "quote": "compute tag from `setuptools_scm` in workflow"
+   },
+   {
+    "text": "Document automated release process",
+    "source": "body",
+    "quote": "document automated release process"
+   },
+   {
+    "text": "Add regression test for workflow trigger",
+    "source": "body",
+    "quote": "add regression test for workflow trigger"
+   },
+   {
+    "text": "Require pyyaml for tests",
+    "source": "body",
+    "quote": "require `pyyaml` for tests"
+   }
+  ],
+  "repairs": 0,
+  "assessments": []
+ },
+ "complexity": {
+  "cc_head": 0,
+  "cc_base": 0,
+  "cc_delta": 0,
+  "functions": [],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "."
+   },
+   "result": ".github/\n.gitignore\n.pylintrc\nLICENSE.txt\nMakefile\nREADME.md\nVERSION\ndocs/\npyproject.toml\nrequirements.txt\nsetup.py\nsrc/\ntests/"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "pyproject.toml",
+    "start": 1,
+    "end": 50
+   },
+   "result": "pyproject.toml lines 1-3 of 3\n    1 [tool.black]\n    2 line-length = 180\n    3 include = '\\.pyi?$'"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "setup.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "setup.py lines 1-30 of 48\n    1 import pathlib\n    2 \n    3 from setuptools import find_packages, setup\n    4 \n    5 HERE = pathlib.Path(__file__).parent.resolve()\n    6 \n    7 \n    8 def _get_dependencies():\n    9     with open(HERE / \"requirements.txt\") as f:\n   10         return f.read().splitlines()\n   11 \n   12 \n   13 setup(\n   14     name=\"dhapi\",\n   15     description=\"동행복권 비공식 API\",\n   16     version=(HERE / \"VERSION\").read_text(encoding=\"utf-8\"),\n   17 \n   18     long_description=(HERE / \"README.md\").read_text(encoding=\"utf-8\"),\n   19     long_description_content_type=\"text/markdown\",\n   20 \n   21     url=\"https://github.com/roeniss/dhlottery-api\",\n   22     project_urls={\n   23         \"Bug Reports\": \"https://github.com/roeniss/dhlottery-api/issues\",\n   24         \"Source\": \"https://github.com/roeniss/dhlottery-api/\",\n   25     },\n   26     author=\"Roeniss Moon\",\n   27     author_email=\"roeniss2@gmail.com\",\n   28 \n   29     classifiers=[\n   30         \"Development Status :: 5 - Production/Stable\","
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "VERSION",
+    "start": 1,
+    "end": 10
+   },
+   "result": "VERSION lines 1-1 of 1\n    1 4.0.6"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "setuptools_scm"
+   },
+   "result": ".github/workflows/tag-and-publish.yml:14: - name: Get version from setuptools_scm\n.github/workflows/tag-and-publish.yml:17: python -m pip install setuptools_scm\n.github/workflows/tag-and-publish.yml:18: echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "setuptools_scm",
+    "start": 1,
+    "end": 50
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 1,
+    "end": 30
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 1-30 of 50\n    1 name: Add verion tag and Publish to PyPI\n    2 \n    3 on:\n    4   push:\n    5     branches: [ \"main\" ]\n    6     tags: [ \"v*\" ]\n    7 \n    8 jobs:\n    9   tag:\n   10     runs-on: ubuntu-latest\n   11     steps:\n   12       # set version\n   13       - uses: actions/checkout@v4\n   14       - name: Get version from setuptools_scm\n   15         id: version\n   16         run: |\n   17           python -m pip install setuptools_scm\n   18           echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT\n   19 \n   20       # tag\n   21       - name: Bump version and push tag\n   22         id: tag_version\n   23         uses: mathieudutour/github-tag-action@v6.1\n   24         with:\n   25           github_token: ${{ secrets.GITHUB_TOKEN }}\n   26           custom_tag: ${{ steps.version.outputs.version }}\n   27 \n   28   build-and-publish:\n   29     needs: tag\n   30     runs-on: ubuntu-latest"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now uses setuptools_scm to get the version, but the VERSION file still exists and is referenced in setup.py. This creates inconsistency where the version can be determined in two different ways. If the git repository doesn't have proper tags or the setuptools_scm configuration is incorrect, it may not produce the expected version. The workflow should ensure that the version is properly derived from the git tag or setuptools_scm configuration to avoid discrepancies.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The workflow uses setuptools_scm to compute the version from git tags during the tagging step, then builds and publishes using that same version. The VERSION file is not referenced in the workflow itself, and setup.py is expected to use setuptools_scm for versioning. The workflow correctly derives version from git tags, not from a separate VERSION file."
+  },
+  {
+   "type": "complexity",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unclear workflow trigger parsing logic",
+   "explanation": "The test uses a complex and unclear way to extract the trigger configuration from the YAML file. The logic `data.get(\"on\") or data.get(True)` is fragile and not easily maintainable. It assumes a specific YAML structure that may not be robust. A simpler approach would be to directly access the 'on' key and validate its structure.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10,
+   "verdict": "reject",
+   "llm_confidence": 80,
+   "verify_reason": "The code loads a GitHub Actions workflow YAML file and attempts to extract the trigger configuration. It first tries to get the 'on' key directly, and if that fails (returns None), it falls back to checking if the YAML data itself has a truthy value as a key (which would be the case for 'on' when it's a top-level key). It then validates that 'push' is in the trigger and that tags are configured with 'v*' pattern."
+  },
+  {
+   "type": "complexity",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Complex inline Python command in workflow",
+   "explanation": "The workflow uses an inline Python command to extract version from setuptools_scm which makes the workflow harder to debug and maintain. The command is complex enough that it could fail silently or behave unexpectedly if setuptools_scm changes its API or if there are import issues. This complexity is not needed for the stated requirement of computing tag from setuptools_scm - a simpler approach like using a dedicated action or pre-installed tool would be more maintainable.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The workflow checks out code, installs setuptools_scm, then uses a Python one-liner to call setuptools_scm.get_version() and outputs the version. This is a straightforward way to extract version information from git tags using setuptools_scm's API."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 14,
+  "prompt_tokens": 20498,
+  "completion_tokens": 1782,
+  "seconds": 8.472186735831201,
+  "parse_failures": 0
+ },
+ "seconds": 8.5
+}

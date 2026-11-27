@@ -1,0 +1,48 @@
+{
+ "pr_id": 3070158820,
+ "repository": "Blaizzy/mlx-vlm",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 280,
+    "end": 330
+   },
+   "result": "mlx_vlm/utils.py lines 280-330 of 1312\n  280                 and m.weight.shape[-1] % 64 == 0\n  281                 and f\"{p}.scales\" in weights\n  282             )\n  283         else:\n  284             return (\n  285                 lambda _, m: hasattr(m, \"to_quantized\") and m.weight.shape[-1] % 64 == 0\n  286             )\n  287 \n  288 \n  289 def load(\n  290     path_or_hf_repo: str,\n  291     adapter_path: Optional[str] = None,\n  292     lazy: bool = False,\n  293     revision: Optional[str] = None,\n  294     **kwargs,\n  295 ) -> Tuple[nn.Module, Union[PreTrainedTokenizer, PreTrainedTokenizerFast]]:\n  296     \"\"\"\n  297     Load the model and tokenizer from a given path or a huggingface repository.\n  298 \n  299     Args:\n  300         path_or_hf_repo (Path): The path or the huggingface repository to load the model from.\n  301         tokenizer_config (dict, optional): Configuration parameters specifically for the tokenizer.\n  302             Defaults to an empty dictionary.\n  303         adapter_path (str, optional): Path to the LoRA adapters. If provided, applies LoRA layers\n  304             to the model. Default: ``None``.\n  305         lazy (bool): If False eval the model parameters to make sure they are\n  306             loaded in memory before returning, otherwise they will be loaded\n  307             when needed. Default: ``False``\n  308         revision (str, optional): A revision id which can be a branch name,\n  309             a tag, or a commit hash. Default: ``No"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 120,
+    "end": 170
+   },
+   "result": "mlx_vlm/utils.py lines 120-170 of 1312\n  120     Args:\n  121         path_or_hf_repo (str): The local path or Hugging Face repository ID of the model.\n  122         revision (str, optional): A revision id which can be a branch name, a tag, or a commit hash.\n  123 \n  124     Returns:\n  125         Path: The path to the model.\n  126     \"\"\"\n  127     model_path = Path(path_or_hf_repo)\n  128     if not model_path.exists():\n  129         model_path = Path(\n  130             snapshot_download(\n  131                 repo_id=path_or_hf_repo,\n  132                 revision=revision,\n  133                 allow_patterns=[\n  134                     \"*.json\",\n  135                     \"*.safetensors\",\n  136                     \"*.py\",\n  137                     \"*.model\",\n  138                     \"*.tiktoken\",\n  139                     \"*.txt\",\n  140                 ],\n  141                 resume_download=True,\n  142             )\n  143         )\n  144     return model_path\n  145 \n  146 \n  147 def load_model(model_path: Path, lazy: bool = False, **kwargs) -> nn.Module:\n  148     \"\"\"\n  149     Load and initialize the model from a given path.\n  150 \n  151     Args:\n  152         model_path (Path): The path to load the model from.\n  153         lazy (bool): If False eval the model parameters to make sure they are\n  154             loaded in memory before returning, otherwise they will be loaded\n  155             when needed. Default: ``False``\n  156         revision (str, optional): A rev"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 10297,
+  "completion_tokens": 384,
+  "seconds": 2.0194244815502316,
+  "parse_failures": 0
+ },
+ "seconds": 2.0
+}

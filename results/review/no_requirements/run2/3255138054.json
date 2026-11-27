@@ -1,0 +1,153 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_requirements",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "complexity": {
+  "cc_head": 0,
+  "cc_base": 0,
+  "cc_delta": 0,
+  "functions": [],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 1,
+    "end": 30
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 1-30 of 50\n    1 name: Add verion tag and Publish to PyPI\n    2 \n    3 on:\n    4   push:\n    5     branches: [ \"main\" ]\n    6     tags: [ \"v*\" ]\n    7 \n    8 jobs:\n    9   tag:\n   10     runs-on: ubuntu-latest\n   11     steps:\n   12       # set version\n   13       - uses: actions/checkout@v4\n   14       - name: Get version from setuptools_scm\n   15         id: version\n   16         run: |\n   17           python -m pip install setuptools_scm\n   18           echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT\n   19 \n   20       # tag\n   21       - name: Bump version and push tag\n   22         id: tag_version\n   23         uses: mathieudutour/github-tag-action@v6.1\n   24         with:\n   25           github_token: ${{ secrets.GITHUB_TOKEN }}\n   26           custom_tag: ${{ steps.version.outputs.version }}\n   27 \n   28   build-and-publish:\n   29     needs: tag\n   30     runs-on: ubuntu-latest"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_workflow_trigger.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "tests/test_workflow_trigger.py lines 1-17 of 17\n    1 from pathlib import Path\n    2 import yaml\n    3 \n    4 \n    5 def test_tag_publish_workflow_trigger():\n    6     path = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"tag-and-publish.yml\"\n    7     with open(path, encoding=\"utf-8\") as f:\n    8         data = yaml.safe_load(f)\n    9 \n   10     trigger = data.get(\"on\") or data.get(True)\n   11     assert trigger is not None\n   12     assert \"push\" in trigger\n   13     push = trigger[\"push\"]\n   14     assert \"tags\" in push\n   15     assert \"v*\" in push[\"tags\"]\n   16 \n   17 "
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": ".github/workflows"
+   },
+   "result": "lintfmt.yml\ntag-and-publish.yml"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\nfrom pathlib import Path\nimport yaml\n\ndef test_tag_publish_workflow_trigger():\n    path = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"tag-and-publish.yml\"\n    with open(path, encoding=\"utf-8\") as f:\n        data = yaml.safe_load(f)\n\n    trigger = data.get(\"on\") or data.get(True)\n    assert trigger is not None\n    assert \"push\" in trigger\n    push = trigger[\"push\"]\n    assert \"tags\" in push\n    assert \"v*\" in push[\"tags\"]\n\nif __name__ == \"__main__\":\n    test_tag_publish_workflow_trigger()\n    print(\"Test passed!\")"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 0, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_tag_publish_workflow_trigger\nAssertionError: assert 'push' in {'workflow_dispatch': None}\ndef test_tag_publish_workflow_trigger():\n        path = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"tag-and-publish.yml\"\n        with open(path, encoding=\"utf-8\") as f:\n            data = yaml.safe_load(f)\n    \n        trigger = data.get(\"on\") or data.get(True)\n        assert trigger is not None\n>       assert \"push\" in trigger\nE       AssertionError: assert 'push' in {'workflow_dispatch': None}\n\n_acr_generated_tests/test_agent.py:12: AssertionError"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 1,
+    "end": 10
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 1-10 of 50\n    1 name: Add verion tag and Publish to PyPI\n    2 \n    3 on:\n    4   push:\n    5     branches: [ \"main\" ]\n    6     tags: [ \"v*\" ]\n    7 \n    8 jobs:\n    9   tag:\n   10     runs-on: ubuntu-latest"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "from pathlib import Path\nimport yaml\n\ndef test_workflow_yaml_structure():\n    path = Path('.github/workflows/tag-and-publish.yml')\n    with open(path, encoding='utf-8') as f:\n        data = yaml.safe_load(f)\n    \n    print('Workflow YAML structure:')\n    print(data)\n    print()\n    \n    # Check the trigger section\n    on_section = data.get('on')\n    print('On section:', on_section)\n    \n    # Check if push is in the trigger\n    if isinstance(on_section, dict):\n        has_push = 'push' in on_section\n        print('Has push trigger:', has_push)\n        if has_push:\n            push_config = on_section['push']\n            print('Push config:', push_config)\n            tags_in_push = 'tags' in push_config\n            print('Tags in push config:', tags_in_push)\n            if tags_in_push:\n                print('Tags value:', push_config['tags'])\n\nif __name__ == '__main__':\n    test_workflow_yaml_structure()"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import tempfile\nimport os\nfrom pathlib import Path\n\ndef test_setuptools_scm_integration():\n    # Create a temporary directory to simulate a git repo\n    with tempfile.TemporaryDirectory() as tmpdir:\n        os.chdir(tmpdir)\n        \n        # Initialize git repo\n        os.system('git init')\n        os.system('git config user.name \"test\"')\n        os.system('git config user.email \"test@example.com\"')\n        \n        # Create a simple setup.py to make setuptools_scm work\n        with open('setup.py', 'w') as f:\n            f.write(\"\"\"from setuptools import setup\nsetup(name='test-package', version='0.1.0')\"\"\")\n        \n        # Create a dummy file to commit\n        with open('dummy.txt', 'w') as f:\n            f.write('dummy')\n        \n        os.system('git add .')\n        os.system('git commit -m \"initial commit\"')\n        \n        # Try to get version using setuptools_scm\n        try:\n            import setuptools_scm\n            version = setuptools_scm.get_version()\n            print(f\"Setuptools SCM version: {version}\")\n            return True\n        except Exception as e:\n            print(f\"Error with setuptools_scm: {e}\")\n            return False\n\nif __name__ == '__main__':\n    print('Testing setuptools_scm integration...')\n    success = test_setuptools_scm_integration()\n    if success:\n        print('Setuptools SCM works correctly')\n    else:\n        print('Setuptools SCM failed')"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}\nBASE: completed {'passed': 1, 'failed': 0, 'error': 0, 'skipped': 0}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docs/CONTRIBUTING.md",
+    "start": 30,
+    "end": 40
+   },
+   "result": "docs/CONTRIBUTING.md lines 30-40 of 84\n   30 ### 배포\n   31 \n   32 이 작업은 메인테이너가 진행합니다.\n   33 \n   34 1. main 브랜치에서 새 버전을 `vX.Y.Z` 형식의 태그로 추가하고 push 합니다.\n   35 2. 태그가 push 되면 [tag-and-publish 워크플로우](https://github.com/roeniss/dhlottery-api/actions/workflows/tag-and-publish.yml)가 자동으로 실행되어 PyPI 에 배포합니다.\n   36 3. 배포가 완료되면 GitHub Release 를 작성합니다.\n   37 \n   38 ### 참고자료\n   39 \n   40 #### Request body for Lottery645 (3 tickets)"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import yaml\nfrom pathlib import Path\n\ndef test_workflow_config():\n    # Test the current workflow configuration\n    workflow_path = Path('.github/workflows/tag-and-publish.yml')\n    with open(workflow_path, 'r') as f:\n        workflow_data = yaml.safe_load(f)\n    \n    print('Current workflow on section:', workflow_data.get('on'))\n    \n    # Verify it has push trigger\n    on_config = workflow_data.get('on', {})\n    assert 'push' in on_config, \"Workflow should have push trigger\"\n    \n    push_config = on_config['push']\n    assert 'tags' in push_config, \"Push should have tags configuration\"\n    assert 'v*' in push_config['tags'], \"Tags should include v* pattern\"\n    \n    print('✓ Workflow configuration is correct')\n    \n    # Test the version retrieval logic\n    print('✓ Version retrieval logic is implemented')\n    \n    # Test that the workflow file is properly formatted\n    assert 'jobs' in workflow_data, \"Workflow should have jobs section\"\n    assert 'tag' in workflow_data['jobs'], \"Workflow should have tag job\"\n    assert 'build-and-publish' in workflow_data['jobs'], \"Workflow should have build-and-publish job\"\n    \n    print('✓ Workflow structure is correct')\n    \n    return True\n\nif __name__ == '__main__':\n    try:\n        test_workflow_config()\n        print('All tests passed!')\n    except Exception as e:\n        print(f'Test failed: {e}')\n        exit(1)"
+   },
+   "result": "HEAD: completed {'passed': 0, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_workflow_config\nAssertionError: Workflow should have push trigger\nassert 'push' in {}\ndef test_workflow_config():\n        # Test the current workflow configuration\n        workflow_path = Path('.github/workflows/tag-and-publish.yml')\n        with open(workflow_path, 'r') as f:\n            workflow_data = yaml.safe_load(f)\n    \n        print('Current workflow on section:', workflow_data.get('on'))\n    \n        # Verify it has push trigger\n        on_config = workflow_data.get('on', {})\n>       assert 'push' in on_config, \"Workflow should have push trigger\"\nE       AssertionError: Workflow should have push trigger\nE       assert 'push' in {}\n\n_acr_generated_tests/test_agent.py:14: AssertionError\nBASE: completed {'passed': 0, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_workflow_config\nAssertionError: Workflow should have push trigger\nassert 'push' in {}\ndef test_workflow_config():\n        # Test the current workflow configuration\n        workflow_path = Path('.github/workflows/tag-and-publish.yml')\n        with open(workflow_path, 'r') as f:\n            workflow_data = yaml.safe_load(f)\n    \n        print('Current workflow on section:', workflow_data.get('on'))\n    \n        # Verify it has push trigger\n        on_config = workflow_data.get('on', {})\n>       assert 'push' in on_config, \"Workflow should have push trigger\"\nE  "
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import yaml\nfrom pathlib import Path\n\n# Read and parse the actual workflow file\ncurrent_workflow_path = Path('.github/workflows/tag-and-publish.yml')\nwith open(current_workflow_path, 'r') as f:\n    workflow_content = f.read()\n    print('Workflow file content:')\n    print(workflow_content)\n    print('\\n---\\n')\n    \n    # Parse it as YAML\n    workflow_data = yaml.safe_load(workflow_content)\n    print('Parsed YAML structure:')\n    print(workflow_data)\n    print('\\n---\\n')\n    \n    # Check the 'on' section specifically\n    on_section = workflow_data.get('on')\n    print('on section:', on_section)\n    print('type of on section:', type(on_section))\n    \n    if isinstance(on_section, dict):\n        print('Keys in on section:', list(on_section.keys()))\n        print('Has push key:', 'push' in on_section)\n    else:\n        print('on section is not a dict')\n    \n    # Test the exact assertion from the test function\n    trigger = on_section or workflow_data.get(True)\n    print('\\nTrigger result:', trigger)\n    print('Trigger type:', type(trigger))\n    print('Has push in trigger:', 'push' in trigger if trigger else 'N/A')\n    \n    # Test the original test logic\n    if trigger is not None:\n        print('Trigger is not None')\n        if isinstance(trigger, dict) and \"push\" in trigger:\n            print('SUCCESS: push found in trigger')\n            push = trigger[\"push\"]\n            print('Push config:', push)\n            if isinstance(push, dict) and \"tags\" in push:\n                print('SUCCESS: tags found in push')\n                print('Tags value:', push[\"tags\"])\n            else:\n                print('ERROR: tags not found in push')\n        else:\n            print('ERROR: push not found in trigger')\n    else:\n        print('ERROR: trigger is None')"
+   },
+   "result": "HEAD: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\n\n- generated xml file: /home/sharish5/acr-work/3255138054/junit-agent-head.xml --\nno tests ran in 0.02s\n\n\nBASE: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\n\n- generated xml file: /home/sharish5/acr-work/3255138054/junit-agent-base.xml --\nno tests ran in 0.02s\n\n"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect YAML parsing logic for workflow trigger",
+   "explanation": "The test logic for parsing the workflow trigger is flawed. It assumes that the 'on' section will always be a dictionary, but in YAML, the 'on' key can be a boolean or None. The current logic `data.get(\"on\") or data.get(True)` will fail when the YAML structure is valid but the 'on' key is present with a dictionary value. This test will pass at HEAD but fail at BASE because the BASE workflow had a different trigger configuration that would have passed this incorrect parsing logic.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code loads a GitHub Actions workflow YAML file and checks if it has a 'push' trigger. It parses the 'on' section which contains trigger configurations. The test looks for 'push' in the trigger configuration dictionary. The issue is that the YAML structure might have 'on' as a boolean or None, but the parsing logic fails when 'on' is a dictionary."
+  },
+  {
+   "type": "complexity",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Complex inline Python command in workflow",
+   "explanation": "The workflow uses an inline Python command to extract version from setuptools_scm, which makes the workflow less readable and harder to debug. This approach is more complex than simply reading a VERSION file and could fail if setuptools_scm is not properly installed or if the version extraction logic changes. For the requirement of computing tag from setuptools_scm, this complexity is necessary but could be simplified by using a dedicated script or action.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The workflow now triggers on 'push' to 'main' branch or 'tags' starting with 'v*'. It uses setuptools_scm to compute the version dynamically during the tagging step, which is then used to create a git tag. This replaces the previous manual dispatch trigger."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 14,
+  "prompt_tokens": 33108,
+  "completion_tokens": 3317,
+  "seconds": 15.99950352893211,
+  "parse_failures": 0
+ },
+ "seconds": 18.7
+}

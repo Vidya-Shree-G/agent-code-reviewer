@@ -1,0 +1,169 @@
+{
+ "pr_id": 3150091151,
+ "repository": "github/issue-metrics",
+ "split": "evaluation",
+ "agent": "Copilot",
+ "system": "b4_context_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": true,
+ "omitted_files": [
+  "README.md"
+ ],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "classes.py",
+    "start": 1,
+    "end": 60
+   },
+   "result": "classes.py lines 1-57 of 57\n    1 \"\"\"A module containing classes for representing GitHub issues and their metrics.\n    2 \n    3 Classes:\n    4     IssueWithMetrics: A class to represent a GitHub issue with metrics.\n    5 \n    6 \"\"\"\n    7 \n    8 \n    9 class IssueWithMetrics:\n   10     \"\"\"A class to represent a GitHub issue with metrics.\n   11 \n   12     Attributes:\n   13         title (str): The title of the issue.\n   14         html_url (str): The URL of the issue on GitHub.\n   15         author (str): The author of the issue.\n   16         assignee (str, optional): The primary assignee of the issue.\n   17         assignees (list, optional): All assignees of the issue.\n   18         time_to_first_response (timedelta, optional): The time it took to\n   19             get the first response to the issue.\n   20         time_to_close (timedelta, optional): The time it took to close the issue.\n   21         time_to_answer (timedelta, optional): The time it took to answer the\n   22             discussions in the issue.\n   23         time_in_draft (timedelta, optional): The time the PR was in draft state.\n   24         label_metrics (dict, optional): A dictionary containing the label metrics\n   25         mentor_activity (dict, optional): A dictionary containing active mentors\n   26         created_at (datetime, optional): The time the issue was created.\n   27     \"\"\"\n   28 \n   29     # pylint: disable=too-many-instance-attributes\n   30 \n   31     def __init__(\n   32         self,\n "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "issue_metrics.py",
+    "start": 120,
+    "end": 145
+   },
+   "result": "issue_metrics.py lines 120-145 of 403\n  120                 title=issue.title,  # type: ignore\n  121                 html_url=issue.html_url,  # type: ignore\n  122                 author=issue.user[\"login\"],  # type: ignore\n  123             )\n  124 \n  125             # Extract assignee information from the issue\n  126             issue_dict = issue.issue.as_dict()  # type: ignore\n  127             assignee = None\n  128             assignees = []\n  129 \n  130             if issue_dict.get(\"assignee\"):\n  131                 assignee = issue_dict[\"assignee\"][\"login\"]\n  132 \n  133             if issue_dict.get(\"assignees\"):\n  134                 assignees = [a[\"login\"] for a in issue_dict[\"assignees\"]]\n  135 \n  136             issue_with_metrics.assignee = assignee\n  137             issue_with_metrics.assignees = assignees\n  138 \n  139             # Check if issue is actually a pull request\n  140             pull_request, ready_for_review_at = None, None\n  141             if issue.issue.pull_request_urls:  # type: ignore\n  142                 pull_request = issue.issue.pull_request()  # type: ignore\n  143                 ready_for_review_at = get_time_to_ready_for_review(issue, pull_request)\n  144                 if env_vars.draft_pr_tracking:\n  145                     issue_with_metrics.time_in_draft = measure_time_in_draft("
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "config.py",
+    "start": 30,
+    "end": 70
+   },
+   "result": "config.py lines 30-70 of 274\n   30             authentication\n   31         gh_token (str | None): GitHub personal access token (PAT) for API authentication\n   32         ghe (str): The GitHub Enterprise URL to use for authentication\n   33         hide_assignee (bool): If true, the assignee's information is hidden in the output\n   34         hide_author (bool): If true, the author's information is hidden in the output\n   35         hide_items_closed_count (bool): If true, the number of items closed metric is hidden\n   36             in the output\n   37         hide_label_metrics (bool): If true, the label metrics are hidden in the output\n   38         hide_time_to_answer (bool): If true, the time to answer discussions is hidden in the output\n   39         hide_time_to_close (bool): If true, the time to close metric is hidden in the output\n   40         hide_time_to_first_response (bool): If true, the time to first response metric is hidden\n   41             in the output\n   42         ignore_users (List[str]): List of usernames to ignore when calculating metrics\n   43         labels_to_measure (List[str]): List of labels to measure how much time the label is applied\n   44         enable_mentor_count (bool): If set to TRUE, compute number of mentors\n   45         min_mentor_comments (str): If set, defines the minimum number of comments for mentors\n   46         max_comments_eval (str): If set, defines the maximum number of comments to look\n   47             at for mentor evalu"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 55,
+    "end": 70
+   },
+   "result": "markdown_writer.py lines 55-70 of 337\n   55     env_vars = get_env_vars()\n   56 \n   57     # Find the number of columns and which are to be hidden\n   58     hide_assignee = env_vars.hide_assignee\n   59     if not hide_assignee:\n   60         columns.append(\"Assignee\")\n   61 \n   62     hide_author = env_vars.hide_author\n   63     if not hide_author:\n   64         columns.append(\"Author\")\n   65 \n   66     hide_time_to_first_response = env_vars.hide_time_to_first_response\n   67     if not hide_time_to_first_response:\n   68         columns.append(\"Time to first response\")\n   69 \n   70     hide_time_to_close = env_vars.hide_time_to_close"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 200,
+    "end": 225
+   },
+   "result": "markdown_writer.py lines 200-225 of 337\n  200             if non_mentioning_links:\n  201                 file.write(\n  202                     f\"| {issue.title} | \"\n  203                     f\"{issue.html_url}\".replace(\n  204                         f\"https://{endpoint}\", f\"https://www.{endpoint}\"\n  205                     )\n  206                     + \" |\"\n  207                 )\n  208             else:\n  209                 file.write(f\"| {issue.title} | {issue.html_url} |\")\n  210             if \"Assignee\" in columns:\n  211                 if issue.assignees:\n  212                     assignee_links = [\n  213                         f\"[{assignee}](https://{endpoint}/{assignee})\"\n  214                         for assignee in issue.assignees\n  215                     ]\n  216                     file.write(f\" {', '.join(assignee_links)} |\")\n  217                 else:\n  218                     file.write(\" None |\")\n  219             if \"Author\" in columns:\n  220                 file.write(f\" [{issue.author}](https://{endpoint}/{issue.author}) |\")\n  221             if \"Time to first response\" in columns:\n  222                 file.write(f\" {issue.time_to_first_response} |\")\n  223             if \"Time to close\" in columns:\n  224                 file.write(f\" {issue.time_to_close} |\")\n  225             if \"Time to answer\" in columns:"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"):",
+   "severity": "medium",
+   "confidence": 90,
+   "title": "Missing handling of assignee field in GitHub API response",
+   "explanation": "The code assumes that if 'assignee' exists in the issue_dict, it will have a 'login' field. However, according to GitHub API documentation, the assignee field can be null. If the assignee is explicitly set to null in the API response, this code will not handle it correctly and could potentially cause issues when trying to access the 'login' attribute of a None value. The code should check for None explicitly before accessing the 'login' field.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 130
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 133,
+   "quote": "if issue_dict.get(\"assignees\"):",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential null value in assignees list",
+   "explanation": "Similar to the assignee field, the assignees field in GitHub API responses can contain null values. The current code doesn't handle cases where individual assignees in the assignees list might be None, which could cause errors when trying to access the 'login' field of a None value in the list comprehension.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 133
+  },
+  {
+   "type": "complexity",
+   "file": "markdown_writer.py",
+   "line": 210,
+   "quote": "if \"Assignee\" in columns:",
+   "severity": "low",
+   "confidence": 70,
+   "title": "Duplicated logic for assignee rendering",
+   "explanation": "The logic for rendering assignee information is duplicated in the markdown writer. The same check for 'Assignee' in columns is performed twice (once for assignee rendering and once for author rendering) which could be simplified by extracting the assignee rendering logic into a separate function or by using a more structured approach to column rendering.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 210
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"):",
+   "severity": "medium",
+   "confidence": 90,
+   "title": "Missing handling of assignee field in GitHub API response",
+   "explanation": "The code assumes that if 'assignee' exists in the issue_dict, it will have a 'login' field. However, according to GitHub API documentation, the assignee field can be null. If the assignee is explicitly set to null in the API response, this code will not handle it correctly and could potentially cause issues when trying to access the 'login' attribute of a None value. The code should check for None explicitly before accessing the 'login' field.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 130
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 133,
+   "quote": "if issue_dict.get(\"assignees\"):",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential null value in assignees list",
+   "explanation": "Similar to the assignee field, the assignees field in GitHub API responses can contain null values. The current code doesn't handle cases where individual assignees in the assignees list might be None, which could cause errors when trying to access the 'login' field of a None value in the list comprehension.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 133
+  },
+  {
+   "type": "complexity",
+   "file": "markdown_writer.py",
+   "line": 210,
+   "quote": "if \"Assignee\" in columns:",
+   "severity": "low",
+   "confidence": 70,
+   "title": "Duplicated logic for assignee rendering",
+   "explanation": "The logic for rendering assignee information is duplicated in the markdown writer. The same check for 'Assignee' in columns is performed twice (once for assignee rendering and once for author rendering) which could be simplified by extracting the assignee rendering logic into a separate function or by using a more structured approach to column rendering.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 210
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 93929,
+  "completion_tokens": 1159,
+  "seconds": 7.121266988804564,
+  "parse_failures": 0
+ },
+ "seconds": 7.1
+}

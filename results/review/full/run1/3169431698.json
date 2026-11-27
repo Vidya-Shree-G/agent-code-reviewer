@@ -1,0 +1,187 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "full",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Ensure state machine keeps a provided model even if it's falsy",
+    "source": "body",
+    "quote": "ensure state machine keeps a provided model even if it's falsy"
+   },
+   {
+    "text": "Test __bool__ domain model",
+    "source": "body",
+    "quote": "test `__bool__` domain model"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Ensure state machine keeps a provided model even if it's falsy",
+     "source": "body",
+     "quote": "ensure state machine keeps a provided model even if it's falsy"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The code ensures that the state machine keeps the provided model even if it's falsy by explicitly checking if the model is None before assigning a default Model() instance. This allows falsy values like 0, False, or empty strings to be preserved as the model.",
+    "evidence": {
+     "path": "statemachine/statemachine.py",
+     "line": 78,
+     "quote": "self.model = model if model is not None else Model()"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Test __bool__ domain model",
+     "source": "body",
+     "quote": "test `__bool__` domain model"
+    },
+    "id": 2,
+    "status": "unclear",
+    "reason": "There is no evidence of a `__bool__` method implementation or test in the provided code. The code shows the StateMachine class definition but does not include any domain model with a `__bool__` method or related tests.",
+    "evidence": null
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 46,
+  "cc_base": 46,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "statemachine/statemachine.py",
+    "function": "StateMachine.__init__",
+    "line": 69,
+    "end_line": 97,
+    "complexity": 4,
+    "before": 4,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 5
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 70,
+    "end": 85
+   },
+   "result": "statemachine/statemachine.py lines 70-85 of 315\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 490,
+    "end": 510
+   },
+   "result": "tests/test_statemachine.py lines 490-505 of 505\n  490                 add_job = producing.to.itself(internal=True)\n  491 \n  492 \n  493 def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n  494     class FalseyModel(MyModel):\n  495         def __bool__(self):\n  496             return False\n  497 \n  498     model = FalseyModel()\n  499     machine = campaign_machine(model)\n  500 \n  501     assert machine.model is model\n  502     assert model.state == \"draft\"\n  503 \n  504     machine.produce()\n  505     assert model.state == \"producing\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "class MyModel"
+   },
+   "result": "tests/models.py:1: class MyModel:\ntests/test_copy.py:74: class MyModel:\ntests/test_mixins.py:19: class MyModelWithoutMachineName(MachineMixin):"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/models.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "tests/models.py lines 1-10 of 10\n    1 class MyModel:\n    2     \"A class that can be used to hold arbitrary key/value pairs as attributes.\"\n    3 \n    4     def __init__(self, **kwargs):\n    5         for k, v in kwargs.items():\n    6             setattr(self, k, v)\n    7         super().__init__()\n    8 \n    9     def __repr__(self):\n   10         return f\"{type(self).__name__}({self.__dict__!r})\""
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self, **kwargs):\n        for k, v in kwargs.items():\n            setattr(self, k, v)\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.__dict__!r})\"\n\nclass Model:\n    def __init__(self):\n        self.state = \"draft\"\n\n\nclass StateMachine:\n    def __init__(self, model=None):\n        # This is the original problematic code\n        self.model = model if model else Model()\n        # self.model = model if model is not None else Model()  # This is the fixed version\n\n\nclass FalseyModel(MyModel):\n    def __bool__(self):\n        return False\n\n\ndef test_original_behavior():\n    # Test with a falsy model (should be replaced with default in original code)\n    model = FalseyModel()\n    machine = StateMachine(model)\n    \n    # In original code, this would be True (model replaced with default)\n    # In fixed code, this should be False (model preserved)\n    print(f\"Original behavior - model is model: {machine.model is model}\")\n    print(f\"Original behavior - model state: {machine.model.state}\")\n\n\ndef test_fixed_behavior():\n    # Test with a falsy model (should be preserved in fixed code)\n    class StateMachineFixed:\n        def __init__(self, model=None):\n            self.model = model if model is not None else Model()\n    \n    model = FalseyModel()\n    machine = StateMachineFixed(model)\n    \n    # In fixed code, this should be True (model preserved)\n    print(f\"Fixed behavior - model is model: {machine.model is model}\")\n    print(f\"Fixed behavior - model state: {machine.model.state}\")\n\nif __name__ == \"__main__\":\n    print(\"Testing original behavior:\")\n    test_original_behavior()\n    print(\"\\nTesting fixed behavior:\")\n    test_fixed_behavior()"
+   },
+   "result": "HEAD: completed {'passed': 1, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_fixed_behavior\n\n        # Test with a falsy model (should be preserved in fixed code)\n        class StateMachineFixed:\n            def __init__(self, model=None):\n                self.model = model if model is not None else Model()\n    \n        model = FalseyModel()\n        machine = StateMachineFixed(model)\n    \n        # In fixed code, this should be True (model preserved)\n        print(f\"Fixed behavior - model is model: {machine.model is model}\")\n>       print(f\"Fixed behavior - model state: {machine.model.state}\")\n                                               ^^^^^^^^^^^^^^^^^^^\nE       AttributeError: 'FalseyModel' object has no attribute 'state'\n\n_acr_generated_tests/test_agent.py:50: AttributeError\nBASE: completed {'passed': 1, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_fixed_behavior\n\n        # Test with a falsy model (should be preserved in fixed code)\n        class StateMachineFixed:\n            def __init__(self, model=None):\n                self.model = model if model is not None else Model()\n    \n        model = FalseyModel()\n        machine = StateMachineFixed(model)\n    \n        # In fixed code, this should be True (model preserved)\n        print(f\"Fixed behavior - model is model: {machine.model is model}\")\n>       print(f\"Fixed behavior - model state: {machine.model.state}\")\n                            "
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "class MyModel:\n    def __init__(self, **kwargs):\n        for k, v in kwargs.items():\n            setattr(self, k, v)\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.__dict__!r})\"\n\n\nclass Model:\n    def __init__(self):\n        self.state = \"draft\"\n\n\nclass StateMachineOriginal:\n    def __init__(self, model=None):\n        self.model = model if model else Model()\n\nclass StateMachineFixed:\n    def __init__(self, model=None):\n        self.model = model if model is not None else Model()\n\n\nclass FalseyModel(MyModel):\n    def __bool__(self):\n        return False\n\n# Test the original behavior\nprint(\"=== Testing Original Code ===\")\nmodel = FalseyModel()\nprint(f\"Original model: {model}\")\nprint(f\"bool(model): {bool(model)}\")\n\nmachine_orig = StateMachineOriginal(model)\nprint(f\"Original machine.model is model: {machine_orig.model is model}\")\nprint(f\"Original machine.model type: {type(machine_orig.model)}\")\n\n# Test the fixed behavior\nprint(\"\\n=== Testing Fixed Code ===\")\nmodel = FalseyModel()\nprint(f\"Fixed model: {model}\")\nprint(f\"bool(model): {bool(model)}\")\n\nmachine_fixed = StateMachineFixed(model)\nprint(f\"Fixed machine.model is model: {machine_fixed.model is model}\")\nprint(f\"Fixed machine.model type: {type(machine_fixed.model)}\")\n\n# Test with None\nprint(\"\\n=== Testing with None ===\")\nmachine_none = StateMachineOriginal(None)\nprint(f\"Original with None - machine.model is Model: {isinstance(machine_none.model, Model)}\")\n\nmachine_none_fixed = StateMachineFixed(None)\nprint(f\"Fixed with None - machine.model is Model: {isinstance(machine_none_fixed.model, Model)}\")\n"
+   },
+   "result": "HEAD: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data was collected.\", slug=\"no-data-collected\")\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/pytest_benchmark/logger.py:39: PytestBenchmarkWarning: Not saving anything, no benchmarks have been run!\n  warner(PytestBenchmarkWarning(text))\n\nBASE: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "class MyModel:\n    def __init__(self, **kwargs):\n        for k, v in kwargs.items():\n            setattr(self, k, v)\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.__dict__!r})\"\n\n\nclass Model:\n    def __init__(self):\n        self.state = \"draft\"\n\n\nclass StateMachineOriginal:\n    def __init__(self, model=None):\n        self.model = model if model else Model()\n\nclass StateMachineFixed:\n    def __init__(self, model=None):\n        self.model = model if model is not None else Model()\n\n\nclass FalseyModel(MyModel):\n    def __bool__(self):\n        return False\n\n# Test the original behavior\nprint(\"Testing original behavior:\")\nmodel = FalseyModel()\nprint(f\"model.__bool__(): {model.__bool__()}\")\nprint(f\"bool(model): {bool(model)}\")\n\nmachine_orig = StateMachineOriginal(model)\nprint(f\"Original - machine.model is model: {machine_orig.model is model}\")\n\n# Test the fixed behavior\nprint(\"\\nTesting fixed behavior:\")\nmachine_fixed = StateMachineFixed(model)\nprint(f\"Fixed - machine.model is model: {machine_fixed.model is model}\")\nprint(f\"Fixed - model has state attr: {hasattr(machine_fixed.model, 'state')}\")\n\n# Test with None explicitly\nprint(\"\\nTesting with None:\")\nmachine_none = StateMachineOriginal(None)\nprint(f\"Original with None - machine.model is Model(): {machine_none.model is Model()}\")\nmachine_none_fixed = StateMachineFixed(None)\nprint(f\"Fixed with None - machine.model is Model(): {machine_none_fixed.model is Model()}\")\n"
+   },
+   "result": "HEAD: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data was collected.\", slug=\"no-data-collected\")\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/pytest_benchmark/logger.py:39: PytestBenchmarkWarning: Not saving anything, no benchmarks have been run!\n  warner(PytestBenchmarkWarning(text))\n\nBASE: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "class MyModel:\n    def __init__(self, **kwargs):\n        for k, v in kwargs.items():\n            setattr(self, k, v)\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.__dict__!r})\"\n\nclass Model:\n    def __init__(self):\n        self.state = \"draft\"\n\nclass StateMachineOriginal:\n    def __init__(self, model=None):\n        self.model = model if model else Model()\n\nclass StateMachineFixed:\n    def __init__(self, model=None):\n        self.model = model if model is not None else Model()\n\nclass FalseyModel(MyModel):\n    def __bool__(self):\n        return False\n\n# Test the original behavior\nprint(\"=== Testing Original Behavior ===\")\nmodel = FalseyModel()\nprint(f\"FalseyModel __bool__ returns: {bool(model)}\")\n\nmachine_orig = StateMachineOriginal(model)\nprint(f\"Original - model is model: {machine_orig.model is model}\")\nprint(f\"Original - model type: {type(machine_orig.model)}\")\n\n# Test the fixed behavior\nprint(\"\\n=== Testing Fixed Behavior ===\")\nmachine_fixed = StateMachineFixed(model)\nprint(f\"Fixed - model is model: {machine_fixed.model is model}\")\nprint(f\"Fixed - model type: {type(machine_fixed.model)}\")\n\n# Test with None (should create default Model)\nprint(\"\\n=== Testing with None ===\")\nmachine_none_orig = StateMachineOriginal(None)\nprint(f\"Original with None - model is Model: {isinstance(machine_none_orig.model, Model)}\")\n\nmachine_none_fixed = StateMachineFixed(None)\nprint(f\"Fixed with None - model is Model: {isinstance(machine_none_fixed.model, Model)}\")\n"
+   },
+   "result": "HEAD: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data was collected.\", slug=\"no-data-collected\")\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/pytest_benchmark/logger.py:39: PytestBenchmarkWarning: Not saving anything, no benchmarks have been run!\n  warner(PytestBenchmarkWarning(text))\n\nBASE: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import pytest\n\nclass MyModel:\n    def __init__(self, **kwargs):\n        for k, v in kwargs.items():\n            setattr(self, k, v)\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.__dict__!r})\"\n\nclass Model:\n    def __init__(self):\n        self.state = \"draft\"\n\nclass StateMachineOriginal:\n    def __init__(self, model=None):\n        self.model = model if model else Model()\n\nclass StateMachineFixed:\n    def __init__(self, model=None):\n        self.model = model if model is not None else Model()\n\nclass FalseyModel(MyModel):\n    def __bool__(self):\n        return False\n\n# Test the original behavior\nprint(\"=== Testing Original Behavior ===\")\nmodel = FalseyModel()\nprint(f\"Model truthiness: {bool(model)}\")\n\nmachine_orig = StateMachineOriginal(model)\nprint(f\"Original - model is model: {machine_orig.model is model}\")\nprint(f\"Original - model type: {type(machine_orig.model)}\")\n\n# Test the fixed behavior\nprint(\"\\n=== Testing Fixed Behavior ===\")\nmachine_fixed = StateMachineFixed(model)\nprint(f\"Fixed - model is model: {machine_fixed.model is model}\")\nprint(f\"Fixed - model type: {type(machine_fixed.model)}\")\n\n# Test with None\nprint(\"\\n=== Testing with None ===\")\nmachine_none_orig = StateMachineOriginal(None)\nmachine_none_fixed = StateMachineFixed(None)\nprint(f\"Original with None - model is Model: {isinstance(machine_none_orig.model, Model)}\")\nprint(f\"Fixed with None - model is Model: {isinstance(machine_none_fixed.model, Model)}\")"
+   },
+   "result": "HEAD: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data was collected.\", slug=\"no-data-collected\")\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/pytest_benchmark/logger.py:39: PytestBenchmarkWarning: Not saving anything, no benchmarks have been run!\n  warner(PytestBenchmarkWarning(text))\n\nBASE: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\nn.py            55     55     0%   1-147\nstatemachine/transition_list.py       43     43     0%   1-124\nstatemachine/transition_mixin.py      18     18     0%   1-82\nstatemachine/utils.py                 21     21     0%   1-39\n----------------------------------------------------------------\nTOTAL                               1638   1638     0%\n1 warning in 0.08s\n\n/home/sharish5/acr-work/3169431698/venv/lib/python3.12/site-packages/coverage/control.py:915: CoverageWarning: No data was collected. (no-data-collected)\n  self._warn(\"No data"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "tests"
+   },
+   "result": "__init__.py\nconftest.py\ndjango_project/\nexamples/\nhelpers.py\nmodels.py\nscrape_images.py\ntest_actions.py\ntest_async.py\ntest_callbacks.py\ntest_callbacks_isolation.py\ntest_conditions_algebra.py\ntest_contrib_diagram.py\ntest_copy.py\ntest_dispatcher.py\ntest_events.py\ntest_examples.py\ntest_listener.py\ntest_mixins.py\ntest_mock_compatibility.py\ntest_multiple_destinations.py\ntest_profiling.py\ntest_registry.py\ntest_rtc.py\ntest_signature.py\ntest_signature_positional_only.py\ntest_spec_parser.py\ntest_state.py\ntest_state_callbacks.py\ntest_statemachine.py\ntest_statemachine_bounded_transitions.py\ntest_statemachine_inheritance.py\ntest_threading.py\ntest_transition_list.py\ntest_transitions.py\ntestcases/"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "complexity",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "low",
+   "confidence": 95,
+   "title": "Unnecessary complexity in model assignment",
+   "explanation": "The change from `model if model else Model()` to `model if model is not None else Model()` introduces a subtle but unnecessary complexity. The original code already handled falsy values correctly (including None) because `if model` would evaluate to False for None, and the assignment would use Model(). The new check is redundant and makes the code less readable without adding value.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code assigns a model to self.model, using a default Model() instance only when model is None. The change from 'model if model else Model()' to 'model if model is not None else Model()' explicitly checks for None instead of truthiness. This ensures that falsy values like 0, False, or empty containers are preserved as models rather than being replaced with Model()."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 15,
+  "prompt_tokens": 33139,
+  "completion_tokens": 4056,
+  "seconds": 19.473268922651187,
+  "parse_failures": 0
+ },
+ "seconds": 25.7
+}

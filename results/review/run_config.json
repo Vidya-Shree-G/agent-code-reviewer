@@ -1,0 +1,60 @@
+{
+  "frozen_at": "2026-11-24T13:57:22-07:00",
+  "git_base": "639a922c1734119ef03e8d5e78bafaa7017fa89a",
+  "uncommitted_source": true,
+  "source_sha256_16": {
+    "src/agent_code_reviewer/__init__.py": "89140c7f1ae66057",
+    "src/agent_code_reviewer/__main__.py": "4ba15da101940e0d",
+    "src/agent_code_reviewer/cli.py": "115ea92b2c9a9d3a",
+    "src/agent_code_reviewer/dataset/__init__.py": "5f96694564ae0ceb",
+    "src/agent_code_reviewer/dataset/aidev.py": "05ab100cf56dfb4d",
+    "src/agent_code_reviewer/dataset/clean.py": "696c13f5cd75f848",
+    "src/agent_code_reviewer/dataset/github.py": "1a6eef26597fad59",
+    "src/agent_code_reviewer/dataset/pipeline.py": "f70dca8d17eabfde",
+    "src/agent_code_reviewer/dataset/stats.py": "2012f02676905574",
+    "src/agent_code_reviewer/defects/__init__.py": "753c992682ff3733",
+    "src/agent_code_reviewer/defects/detector.py": "8590ca3c412effcb",
+    "src/agent_code_reviewer/defects/diff.py": "e2c107baa0a9ce86",
+    "src/agent_code_reviewer/defects/models.py": "b5e1e0840b4b8229",
+    "src/agent_code_reviewer/defects/report.py": "92f8abbfef014a98",
+    "src/agent_code_reviewer/defects/runner.py": "e9ae769043d7051d",
+    "src/agent_code_reviewer/defects/sandbox.py": "59844ff68d8aa83a",
+    "src/agent_code_reviewer/defects/static_analysis.py": "4b4eda6d84344a76",
+    "src/agent_code_reviewer/defects/test_runner.py": "ec2e44c69f5bb8aa",
+    "src/agent_code_reviewer/defects/workspace.py": "5e3d6b8fdf41961c",
+    "src/agent_code_reviewer/requirement_input.py": "b15605d5e782e806",
+    "src/agent_code_reviewer/requirements.py": "278b66d2576b21c3",
+    "src/agent_code_reviewer/review/__init__.py": "b5c44c8149b03934",
+    "src/agent_code_reviewer/review/complexity.py": "5050eb846b843cda",
+    "src/agent_code_reviewer/review/context.py": "dc2ba27f9f7e0078",
+    "src/agent_code_reviewer/review/evaluate.py": "c85e4f01a73cf41d",
+    "src/agent_code_reviewer/review/findings.py": "e2091df09904fa92",
+    "src/agent_code_reviewer/review/llm.py": "f0de25097555d195",
+    "src/agent_code_reviewer/review/reqcheck.py": "442617e9d9660872",
+    "src/agent_code_reviewer/review/runner.py": "f4e86db87fd4b118",
+    "src/agent_code_reviewer/review/systems.py": "82ffcdb2bb40110c",
+    "src/agent_code_reviewer/review/tools.py": "2f049560764f1401"
+  },
+  "model": "Qwen3-Coder-30B-A3B-Instruct, Q4_K_M GGUF (unsloth)",
+  "model_provenance": "repo=unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF rev=b17cb02dd882d5b6ab62fc777ad2995f19668350 sha256=fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad",
+  "server": "llama.cpp b1b770d90d94cad9e9ea5b993bdbc383a522fb28",
+  "context_tokens": 32768,
+  "temperature": 0.3,
+  "seeds": [
+    573,
+    574,
+    575
+  ],
+  "split": "evaluation",
+  "runs": 3,
+  "tuning": "3 development PRs + scripts/probe_verifier.py (synthetic). No evaluation PR was used for tuning.",
+  "amendments": [
+    {
+      "date": "2026-11-26",
+      "file": "src/agent_code_reviewer/review/runner.py",
+      "change": "catch subprocess.TimeoutExpired from git fetch and record checkout_failed instead of crashing",
+      "affects": "axinc-ai/ailia-models only (its 900 s fetch timed out, as in results/defects); no review prompt, model setting or scoring code changed",
+      "resumed": "The run was interrupted twice by the model server stopping; the one review it was running (full run1 of 3156626120) was retried by the resumable runner with the same seed"
+    }
+  ]
+}

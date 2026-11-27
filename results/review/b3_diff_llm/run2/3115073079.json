@@ -1,0 +1,60 @@
+{
+ "pr_id": 3115073079,
+ "repository": "static-frame/static-frame",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 136,
+   "quote": "return default_constructor(",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect loc_is_iloc handling for IndexDefaultConstructorFactory",
+   "explanation": "The PR claims to fix 'loc_is_iloc for IndexAutoFactory' but introduces a bug. When an IndexDefaultConstructorFactory is detected, it calls default_constructor with loc_is_iloc=True, but the default_constructor itself might not be designed to handle this parameter properly. The original code path (line 142) correctly passes loc_is_iloc=True to explicit_constructor, but the new code path (lines 136-141) bypasses the explicit constructor entirely and uses default_constructor directly, potentially causing inconsistent behavior. The fix should ensure that IndexDefaultConstructorFactory instances properly inherit the loc_is_iloc=True behavior rather than replacing it with a different constructor call.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 136,
+   "quote": "return default_constructor(",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect loc_is_iloc handling for IndexDefaultConstructorFactory",
+   "explanation": "The PR claims to fix 'loc_is_iloc for IndexAutoFactory' but introduces a bug. When an IndexDefaultConstructorFactory is detected, it calls default_constructor with loc_is_iloc=True, but the default_constructor itself might not be designed to handle this parameter properly. The original code path (line 142) correctly passes loc_is_iloc=True to explicit_constructor, but the new code path (lines 136-141) bypasses the explicit constructor entirely and uses default_constructor directly, potentially causing inconsistent behavior. The fix should ensure that IndexDefaultConstructorFactory instances properly inherit the loc_is_iloc=True behavior rather than replacing it with a different constructor call.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 941,
+  "completion_tokens": 234,
+  "seconds": 1.0442232498899102,
+  "parse_failures": 0
+ },
+ "seconds": 1.0
+}

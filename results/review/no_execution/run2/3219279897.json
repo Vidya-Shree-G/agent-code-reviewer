@@ -1,0 +1,202 @@
+{
+ "pr_id": 3219279897,
+ "repository": "docling-project/docling",
+ "split": "evaluation",
+ "agent": "Copilot",
+ "system": "no_execution",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "The granite vision model download should succeed without throwing a 401 Unauthorized error when users run `docling-tools models download --all`",
+    "source": "linked_issue",
+    "quote": "Issue #1924: Unable to download the Granite Vision model\n### Bug\n\ncommand : **docling-tools models download --all**\n\nrequests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/api/models/ibm-granite/granite-vision-3.2-2b-preview/revision/main"
+   },
+   {
+    "text": "The model downloader must use the stable URL instead of the preview URL for the granite vision model",
+    "source": "body",
+    "quote": "This was because the model downloader was using the old preview URL `ibm-granite/granite-vision-3.2-2b-preview` instead of the stable URL `ibm-granite/granite-vision-3.2-2b`."
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "The granite vision model download should succeed without throwing a 401 Unauthorized error when users run `docling-tools models download --all`",
+     "source": "linked_issue",
+     "quote": "Issue #1924: Unable to download the Granite Vision model\n### Bug\n\ncommand : **docling-tools models download --all**\n\nrequests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/api/models/ibm-granite/granite-vision-3.2-2b-preview/revision/main"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The requirement states that the granite vision model download should succeed without throwing a 401 Unauthorized error. In the after code, the model downloader uses the stable URL 'ibm-granite/granite-vision-3.3-2b' instead of the preview URL, which resolves the authorization issue.",
+    "evidence": {
+     "path": "docling/datamodel/pipeline_options.py",
+     "line": 219,
+     "quote": "granite_picture_description = PictureDescriptionVlmOptions("
+    }
+   },
+   {
+    "requirement": {
+     "text": "The model downloader must use the stable URL instead of the preview URL for the granite vision model",
+     "source": "body",
+     "quote": "This was because the model downloader was using the old preview URL `ibm-granite/granite-vision-3.2-2b-preview` instead of the stable URL `ibm-granite/granite-vision-3.2-2b`."
+    },
+    "id": 2,
+    "status": "satisfied",
+    "reason": "The requirement specifies that the model downloader must use the stable URL instead of the preview URL. In the after code, the repo_id is set to 'ibm-granite/granite-vision-3.3-2b' which is the stable URL, as opposed to the preview URL 'ibm-granite/granite-vision-3.2-2b-preview'.",
+    "evidence": {
+     "path": "docling/datamodel/pipeline_options.py",
+     "line": 219,
+     "quote": "granite_picture_description = PictureDescriptionVlmOptions("
+    }
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 7,
+  "cc_base": 7,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "docs/examples/pictures_description_api.py",
+    "function": "main",
+    "line": 96,
+    "end_line": 151,
+    "complexity": 3,
+    "before": 3,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docling/datamodel/pipeline_options.py",
+    "start": 215,
+    "end": 225
+   },
+   "result": "docling/datamodel/pipeline_options.py lines 215-225 of 331\n  215     repo_id=\"HuggingFaceTB/SmolVLM-256M-Instruct\"\n  216 )\n  217 \n  218 # GraniteVision\n  219 granite_picture_description = PictureDescriptionVlmOptions(\n  220     repo_id=\"ibm-granite/granite-vision-3.3-2b\",\n  221     prompt=\"What is shown in this image?\",\n  222 )\n  223 \n  224 \n  225 # Define an enum for the backend options"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docs/examples/pictures_description_api.py",
+    "start": 110,
+    "end": 120
+   },
+   "result": "docs/examples/pictures_description_api.py lines 110-120 of 156\n  110     # One possibility is self-hosting model, e.g. via VLLM.\n  111     # $ vllm serve MODEL_NAME\n  112     # Then PictureDescriptionApiOptions can point to the localhost endpoint.\n  113 \n  114     # Example for the Granite Vision model:\n  115     # (uncomment the following lines)\n  116     # pipeline_options.picture_description_options = vllm_local_options(\n  117     #     model=\"ibm-granite/granite-vision-3.3-2b\"\n  118     # )\n  119 \n  120     # Example for the SmolVLM model:"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "ibm-granite/granite-vision-3.2-2b-preview",
+    "start": 1,
+    "end": 100
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "ibm-granite/granite-vision-3.2-2b-preview"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "granite-vision-3.2-2b"
+   },
+   "result": "docling/datamodel/vlm_model_specs.py:48: repo_id=\"ibm-granite/granite-vision-3.2-2b\",\ndocs/examples/pictures_description_api.py:78: model_id=\"ibm/granite-vision-3-2-2b\",\ndocs/examples/vlm_pipeline_api_model.py:186: #     model=\"granite-vision-3.2-2b\",\ndocs/examples/vlm_pipeline_api_model.py:208: #     model=\"ibm/granite-vision-3-2-2b\", prompt=\"OCR the full page to markdown.\"\ndocs/usage/vision_models.md:53: | `vlm_model_specs.GRANITE_VISION_TRANSFORMERS` | [ibm-granite/granite-vision-3.2-2b](https://huggingface.co/ibm-granite/granite-vision-3.2-2b) | `Transformers/\ndocs/usage/vision_models.md:97: repo_id=\"ibm-granite/granite-vision-3.2-2b\","
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docling/datamodel/vlm_model_specs.py",
+    "start": 40,
+    "end": 55
+   },
+   "result": "docling/datamodel/vlm_model_specs.py lines 40-55 of 144\n   40         AcceleratorDevice.MPS,\n   41     ],\n   42     scale=2.0,\n   43     temperature=0.0,\n   44 )\n   45 \n   46 # GraniteVision\n   47 GRANITE_VISION_TRANSFORMERS = InlineVlmOptions(\n   48     repo_id=\"ibm-granite/granite-vision-3.2-2b\",\n   49     prompt=\"Convert this page to markdown. Do not miss any text and only output the bare markdown!\",\n   50     response_format=ResponseFormat.MARKDOWN,\n   51     inference_framework=InferenceFramework.TRANSFORMERS,\n   52     transformers_model_type=TransformersModelType.AUTOMODEL_VISION2SEQ,\n   53     supported_devices=[\n   54         AcceleratorDevice.CPU,\n   55         AcceleratorDevice.CUDA,"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in pipeline options",
+   "explanation": "The PR claims to fix the URL from preview to stable version, but instead changes from 'ibm-granite/granite-vision-3.2-2b-preview' to 'ibm-granite/granite-vision-3.3-2b'. This is a mismatch with the stated requirement which was to change from preview to stable version of the same model (3.2-2b), not to upgrade to a different model version (3.3-2b). The issue description specifically mentions the model name should be 'ibm-granite/granite-vision-3.2-2b' (stable) rather than 'ibm-granite/granite-vision-3.2-2b-preview' (preview).",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code changes the granite vision model from 'ibm-granite/granite-vision-3.2-2b-preview' to 'ibm-granite/granite-vision-3.3-2b'. However, according to the requirement, it should change to 'ibm-granite/granite-vision-3.2-2b' (stable version of the same model). The current change actually upgrades the model version from 3.2 to 3.3, which is not what was requested."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in pipeline options",
+   "explanation": "The PR claims to fix the URL from preview to stable version, but instead changes from 'ibm-granite/granite-vision-3.2-2b-preview' to 'ibm-granite/granite-vision-3.3-2b'. This is a mismatch with the stated requirement which was to change from preview to stable version of the same model (3.2-2b), not to upgrade to a different model version (3.3-2b). The issue description specifically mentions the model name should be 'ibm-granite/granite-vision-3.2-2b' (stable) rather than 'ibm-granite/granite-vision-3.2-2b-preview' (preview).",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code changes the granite vision model from 'ibm-granite/granite-vision-3.2-2b-preview' to 'ibm-granite/granite-vision-3.3-2b'. However, according to the requirement, it should change to 'ibm-granite/granite-vision-3.2-2b' (stable version of the same model). The current change actually upgrades the model version from 3.2 to 3.3, which is not what was requested."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/examples/pictures_description_api.py",
+   "line": 117,
+   "quote": "model=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Documentation example uses incorrect model version",
+   "explanation": "Similar to the pipeline options, the documentation example is updated to use 'ibm-granite/granite-vision-3.3-2b' instead of the correct stable version 'ibm-granite/granite-vision-3.2-2b'. This contradicts the stated requirement of changing from preview to stable version of the same model, not upgrading to a new model version.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 117,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code change updates the granite vision model URL from 'ibm-granite/granite-vision-3.2-2b-preview' to 'ibm-granite/granite-vision-3.2-2b' in pipeline options and fixes a documentation example that was using 'ibm-granite/granite-vision-3.3-2b' instead of the correct stable version."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 14,
+  "prompt_tokens": 25825,
+  "completion_tokens": 2923,
+  "seconds": 13.464959775097668,
+  "parse_failures": 0
+ },
+ "seconds": 14.1
+}

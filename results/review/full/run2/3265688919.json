@@ -1,0 +1,390 @@
+{
+ "pr_id": 3265688919,
+ "repository": "lrzjason/T2ITrainer",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "full",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [],
+  "repairs": 0,
+  "assessments": []
+ },
+ "complexity": {
+  "cc_head": 145,
+  "cc_base": 129,
+  "cc_delta": 16,
+  "functions": [
+   {
+    "file": "train_flux_lora_ui_with_mask.py",
+    "function": "parse_args",
+    "line": 206,
+    "end_line": 657,
+    "complexity": 12,
+    "before": 2,
+    "delta": 10,
+    "flagged": true
+   },
+   {
+    "file": "train_flux_lora_ui_with_mask.py",
+    "function": "main",
+    "line": 659,
+    "end_line": 2233,
+    "complexity": 115,
+    "before": 109,
+    "delta": 6,
+    "flagged": true
+   },
+   {
+    "file": "ui_flux_fill.py",
+    "function": "save_config",
+    "line": 244,
+    "end_line": 352,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "ui_flux_fill.py",
+    "function": "load_config",
+    "line": 355,
+    "end_line": 396,
+    "complexity": 6,
+    "before": 6,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "ui_flux_fill.py",
+    "function": "run",
+    "line": 403,
+    "end_line": 498,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "ui_flux_fill.py",
+    "function": "update_language_interface",
+    "line": 669,
+    "end_line": 740,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [
+   {
+    "file": "ui_flux_fill.py",
+    "line": 265,
+    "also_at": [
+     423,
+     467,
+     638
+    ]
+   }
+  ],
+  "maintainability": 3
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "train_flux_lora_ui_with_mask.py",
+    "start": 569,
+    "end": 640
+   },
+   "result": "train_flux_lora_ui_with_mask.py lines 569-640 of 2238\n  569         default=900,\n  570         help=\"As regularization of objective transfer learning. You could try different value.\",\n  571     )\n  572     parser.add_argument(\n  573         \"--algo\",\n  574         type=str,\n  575         default=\"locon\",\n  576         help=\"LoRA algorithm to use (locon, loha, lokr, lora)\",\n  577     )\n  578     parser.add_argument(\n  579         \"--conv_dim\",\n  580         type=int,\n  581         default=16,\n  582         help=\"Convolutional LoRA dimension\",\n  583     )\n  584     parser.add_argument(\n  585         \"--conv_alpha\",\n  586         type=float,\n  587         default=0.5,\n  588         help=\"Convolutional LoRA alpha\",\n  589     )\n  590     parser.add_argument(\n  591         \"--config_path\",\n  592         type=str,\n  593         default=\"config.json\",\n  594         help=\"Path to the config file.\",\n  595     )\n  596     parser.add_argument(\n  597         \"--dry-run\",\n  598         action=\"store_true\",\n  599         help=\"Run a couple of iterations then exit\",\n  600     )\n  601     \n  602     \n  603     if input_args is not None:\n  604         args = parser.parse_args(input_args)\n  605     else:\n  606         args = parser.parse_args()\n  607 \n  608     # Load config file if provided\n  609     if args.config_path and os.path.exists(args.config_path):\n  610         try:\n  611             with open(args.config_path, 'r', encoding='utf-8') as f:\n  612                 config_args = json.loa"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "train_flux_lora_ui_with_mask.py",
+    "start": 1090,
+    "end": 1120
+   },
+   "result": "train_flux_lora_ui_with_mask.py lines 1090-1120 of 2238\n 1090     if args.gradient_checkpointing:\n 1091         transformer.enable_gradient_checkpointing()\n 1092 \n 1093     # now we will add new LoRA weights to the attention layers\n 1094     if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:\n 1095         import lycoris.kohya as lyco\n 1096 \n 1097         lyco_network = lyco.create_network(\n 1098             1.0,\n 1099             args.rank,\n 1100             args.rank,\n 1101             None,\n 1102             None,\n 1103             transformer,\n 1104             algo=args.algo,\n 1105             conv_dim=args.conv_dim,\n 1106             conv_alpha=args.conv_alpha,\n 1107         )\n 1108         lyco_network.apply_to()\n 1109     else:\n 1110         transformer_lora_config = LoraConfig(\n 1111             r=args.rank,\n 1112             lora_alpha=args.rank,\n 1113             init_lora_weights=\"gaussian\",\n 1114             target_modules=target_modules,\n 1115         )\n 1116         transformer.add_adapter(transformer_lora_config)\n 1117     layer_names = []\n 1118     freezed_layers = []\n 1119     if args.freeze_transformer_layers is not None and args.freeze_transformer_layers != '':\n 1120         splited_layers = args.freeze_transformer_layers.split()"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "ui_flux_fill.py",
+    "start": 190,
+    "end": 210
+   },
+   "result": "ui_flux_fill.py lines 190-210 of 768\n  190                        ],\n  191     \"output_dir\":\"F:/models/flux\",\n  192     \"save_name\":\"flux-lora\",\n  193     \"pretrained_model_name_or_path\":\"F:/T2ITrainer/flux_models/kontext\", # or local folder F:\\Kolors\n  194     \"train_data_dir\":\"F:/ImageSet/kontext\", \n  195     # \"vae_path\":None, # or local file\n  196     \"resume_from_checkpoint\":None,\n  197     \"model_path\":None, \n  198     # \"logging_dir\":\"logs\",\n  199     \"report_to\":\"all\",\n  200     \"rank\":16,\n  201     \"algo\":\"locon\",\n  202     \"conv_dim\":16,\n  203     \"conv_alpha\":0.5,\n  204     \"train_batch_size\":1,\n  205     \"repeats\":1,\n  206     \"gradient_accumulation_steps\":1,\n  207     \"mixed_precision\":\"bf16\",\n  208     \"gradient_checkpointing\":True,\n  209     \"optimizer\":\"adamw\",\n  210     \"lr_scheduler\":\"constant\", "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "lycoris|lyco",
+    "code": "train_flux_lora_ui_with_mask.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "lycoris|lyco",
+    "code": ""
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "train_flux_lora_ui_with_mask.py",
+    "start": 1094,
+    "end": 1116
+   },
+   "result": "train_flux_lora_ui_with_mask.py lines 1094-1116 of 2238\n 1094     if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:\n 1095         import lycoris.kohya as lyco\n 1096 \n 1097         lyco_network = lyco.create_network(\n 1098             1.0,\n 1099             args.rank,\n 1100             args.rank,\n 1101             None,\n 1102             None,\n 1103             transformer,\n 1104             algo=args.algo,\n 1105             conv_dim=args.conv_dim,\n 1106             conv_alpha=args.conv_alpha,\n 1107         )\n 1108         lyco_network.apply_to()\n 1109     else:\n 1110         transformer_lora_config = LoraConfig(\n 1111             r=args.rank,\n 1112             lora_alpha=args.rank,\n 1113             init_lora_weights=\"gaussian\",\n 1114             target_modules=target_modules,\n 1115         )\n 1116         transformer.add_adapter(transformer_lora_config)"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "train_flux_lora_ui_with_mask.py",
+    "start": 1230,
+    "end": 1240
+   },
+   "result": "train_flux_lora_ui_with_mask.py lines 1230-1240 of 2238\n 1230 \n 1231 \n 1232     if args.algo.lower() not in [\"locon\", \"loha\", \"lokr\"]:\n 1233         accelerator.register_save_state_pre_hook(save_model_hook)\n 1234         accelerator.register_load_state_pre_hook(load_model_hook)\n 1235 \n 1236     # Enable TF32 for faster training on Ampere GPUs,\n 1237     # cf https://pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-devices\n 1238     if args.allow_tf32 and torch.cuda.is_available():\n 1239         torch.backends.cuda.matmul.allow_tf32 = True\n 1240 "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "import.*lycoris|from.*lycoris"
+   },
+   "result": "train_flux_lora_ui_with_mask.py:1095: import lycoris.kohya as lyco"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "train_flux_lora_ui_with_mask.py",
+    "start": 1094,
+    "end": 1108
+   },
+   "result": "train_flux_lora_ui_with_mask.py lines 1094-1108 of 2238\n 1094     if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:\n 1095         import lycoris.kohya as lyco\n 1096 \n 1097         lyco_network = lyco.create_network(\n 1098             1.0,\n 1099             args.rank,\n 1100             args.rank,\n 1101             None,\n 1102             None,\n 1103             transformer,\n 1104             algo=args.algo,\n 1105             conv_dim=args.conv_dim,\n 1106             conv_alpha=args.conv_alpha,\n 1107         )\n 1108         lyco_network.apply_to()"
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import argparse\nimport json\nimport os\n\nclass MockArgs:\n    def __init__(self):\n        self.algo = 'locon'\n        self.rank = 16\n        self.conv_dim = 16\n        self.conv_alpha = 0.5\n        self.config_path = None\n        self.dry_run = False\n        self.gradient_checkpointing = True\n        self.allow_tf32 = True\n        self.use_dora = False\n        self.freeze_transformer_layers = ''\n        self.train_data_dir = 'test_data'\n        self.output_dir = 'test_output'\n        self.save_name = 'test_lora'\n        self.pretrained_model_name_or_path = 'test_model'\n        self.model_path = None\n        self.resume_from_checkpoint = None\n        self.recreate_cache = False\n        self.resolution = 512\n        self.resolution_md = 512\n        self.caption_dropout = 0.0\n        self.max_time_steps = 1000\n        self.mask_dropout = 0.0\n        self.reg_ratio = 0.0\n        self.reg_timestep = 900\n        self.train_batch_size = 1\n        self.repeats = 1\n        self.gradient_accumulation_steps = 1\n        self.mixed_precision = 'bf16'\n        self.optimizer = 'adamw'\n        self.lr_scheduler = 'constant'\n        self.cosine_restarts = 0\n        self.learning_rate = 1e-4\n        self.lr_warmup_steps = 0\n        self.seed = 42\n        self.blocks_to_swap = 0\n        self.num_train_epochs = 1\n        self.save_model_epochs = 1\n        self.validation_epochs = 1\n        self.skip_epoch = 0\n        self.skip_step = 0\n        self.validation_ratio = 0.0\n        self.use_two_captions = False\n        self.slider_positive_scale = 1.0\n        self.slider_negative_scale = 1.0\n        self.report_to = 'all'\n\n# Test that the argument parsing works correctly\ntry:\n    # Test basic argument parsing\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--algo', type=str, default='locon')\n    parser.add_argument('--conv_dim', type=int, default=16)\n    parser.add_argument('--conv_alpha', type=float, default=0.5)\n    parser.add_argument('--config_path', type=str, default='config.json')\n    parser.add_argument('--dry-run', action='store_true')\n    \n    args = parser.parse_args(['--algo', 'loha', '--conv_dim', '32', '--conv_alpha', '0.7'])\n    print(f'Parsed args - algo: {args.algo}, conv_dim: {args.conv_dim}, conv_alpha: {args.conv_alpha}')\n    \n    # Test config loading functionality\n    config_data = {'algo': 'lokr', 'conv_dim': 8, 'conv_alpha': 0.25}\n    with open('test_config.json', 'w') as f:\n        json.dump(config_data, f)\n    \n    args2 = parser.parse_args(['--config_path', 'test_config.json'])\n    print(f'Config-loaded args - algo: {args2.algo}, conv_dim: {args2.conv_dim}, conv_alpha: {args2.conv_alpha}')\n    \n    # Clean up\n    os.remove('test_config.json')\n    print('All tests passed!')\nexcept Exception as e:\n    print(f'Test failed with error: {e}')\n"
+   },
+   "result": "HEAD: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\n\n- generated xml file: /home/sharish5/acr-work/3265688919/junit-agent-head.xml --\nno tests ran in 0.00s\n\n\nBASE: no_tests_collected {'passed': 0, 'failed': 0, 'error': 0, 'skipped': 0}\n\n- generated xml file: /home/sharish5/acr-work/3265688919/junit-agent-base.xml --\nno tests ran in 0.00s\n\n"
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1097,
+   "quote": "lyco_network = lyco.create_network(",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Potential runtime error with lycoris library import",
+   "explanation": "The code imports lycoris.kohya as lyco only when args.algo is in ['locon', 'loha', 'lokr']. However, if the lycoris library is not installed or not available in the environment, this will cause an ImportError at runtime when the code path is taken. The error handling in the config loading section (lines 608-640) doesn't cover the case where the import itself fails, which could happen even if the config file is valid.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1097,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "When args.algo is 'locon', 'loha', or 'lokr', the code imports lycoris.kohya as lyco and creates a LoRA network using lyco.create_network(). If lycoris is not installed, this will raise an ImportError at runtime when that code path is executed."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1232,
+   "quote": "if args.algo.lower() not in [\"locon\", \"loha\", \"lokr\"]:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect save/load state hooks for LoRA algorithms",
+   "explanation": "The code registers save/load state hooks only when the algorithm is NOT one of 'locon', 'loha', or 'lokr'. This is backwards - these lycoris algorithms should have their own specific save/load handling, while standard LoRA should use the default hooks. This will cause issues with saving/loading for LoRA algorithms like 'locon', 'loha', and 'lokr'.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1232,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code registers save/load state hooks via 'accelerator.register_save_state_pre_hook' and 'accelerator.register_load_state_pre_hook' only when the algorithm is NOT one of 'locon', 'loha', or 'lokr'. This means LoRA algorithms get the default hooks while 'locon', 'loha', and 'lokr' do not get any special handling."
+  },
+  {
+   "type": "complexity",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 609,
+   "quote": "if args.config_path and os.path.exists(args.config_path):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Complex config loading logic",
+   "explanation": "The config loading logic introduces significant complexity with manual type conversion and error handling for arguments. This creates a new code path that's difficult to maintain and test, especially with the custom boolean conversion logic that could fail silently or behave unexpectedly with edge cases.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 608,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code loads configuration arguments from a JSON file and merges them with command-line arguments. It manually handles type conversion, including special boolean parsing logic that converts string representations like 'true'/'false' to actual booleans, with fallback error handling."
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1104,
+   "quote": "algo=args.algo,",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Inconsistent parameter passing to lycoris.create_network",
+   "explanation": "The lycoris.create_network function is called with args.rank twice (lines 1099-1100) for both rank and alpha parameters, but the conv_dim and conv_alpha are passed correctly. This could lead to incorrect network configuration when using LoRA algorithms that support these parameters, as the alpha parameter might not be set to the intended value.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1104,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "The code creates a LoRA network using lycoris.create_network for LoCon/LoHa/LoKr algorithms. It passes args.rank as both the rank and alpha parameters (lines 1099-1100), while conv_dim and conv_alpha are passed correctly. This means the alpha parameter gets the same value as rank, which may be incorrect for the intended network configuration."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1097,
+   "quote": "lyco_network = lyco.create_network(",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Potential runtime error with lycoris library import",
+   "explanation": "The code imports lycoris.kohya as lyco only when args.algo is in ['locon', 'loha', 'lokr']. However, if the lycoris library is not installed or not available in the environment, this will cause an ImportError at runtime when the code path is taken. The error handling in the config loading section (lines 608-640) doesn't cover the case where the import itself fails, which could happen even if the config file is valid.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1097,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "When args.algo is 'locon', 'loha', or 'lokr', the code imports lycoris.kohya as lyco and creates a LoRA network using lyco.create_network(). If lycoris is not installed, this will raise an ImportError at runtime when that code path is executed."
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1104,
+   "quote": "algo=args.algo,",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Inconsistent parameter passing to lycoris.create_network",
+   "explanation": "The lycoris.create_network function is called with args.rank twice (lines 1099-1100) for both rank and alpha parameters, but the conv_dim and conv_alpha are passed correctly. This could lead to incorrect network configuration when using LoRA algorithms that support these parameters, as the alpha parameter might not be set to the intended value.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1104,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "The code creates a LoRA network using lycoris.create_network for LoCon/LoHa/LoKr algorithms. It passes args.rank as both the rank and alpha parameters (lines 1099-1100), while conv_dim and conv_alpha are passed correctly. This means the alpha parameter gets the same value as rank, which may be incorrect for the intended network configuration."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1232,
+   "quote": "if args.algo.lower() not in [\"locon\", \"loha\", \"lokr\"]:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect save/load state hooks for LoRA algorithms",
+   "explanation": "The code registers save/load state hooks only when the algorithm is NOT one of 'locon', 'loha', or 'lokr'. This is backwards - these lycoris algorithms should have their own specific save/load handling, while standard LoRA should use the default hooks. This will cause issues with saving/loading for LoRA algorithms like 'locon', 'loha', and 'lokr'.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1232,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code registers save/load state hooks via 'accelerator.register_save_state_pre_hook' and 'accelerator.register_load_state_pre_hook' only when the algorithm is NOT one of 'locon', 'loha', or 'lokr'. This means LoRA algorithms get the default hooks while 'locon', 'loha', and 'lokr' do not get any special handling."
+  },
+  {
+   "type": "complexity",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 609,
+   "quote": "if args.config_path and os.path.exists(args.config_path):",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Complex config loading logic",
+   "explanation": "The config loading logic (lines 608-640) is overly complex with nested conditionals and type conversion handling. The code attempts to handle boolean conversion from strings and type conversion errors, but this is unnecessarily complex. The logic could be simplified to use more robust config loading patterns.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 608,
+   "verdict": "reject",
+   "llm_confidence": 80,
+   "verify_reason": "The code loads configuration arguments from a JSON file and merges them with command-line arguments. It handles type conversion including special boolean parsing from strings, with error handling for invalid conversions."
+  },
+  {
+   "type": "complexity",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 609,
+   "quote": "if args.config_path and os.path.exists(args.config_path):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Complex config loading logic",
+   "explanation": "The config loading logic introduces significant complexity with manual type conversion and error handling for arguments. This creates a new code path that's difficult to maintain and test, especially with the custom boolean conversion logic that could fail silently or behave unexpectedly with edge cases.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 608,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code loads configuration arguments from a JSON file and merges them with command-line arguments. It manually handles type conversion, including special boolean parsing logic that converts string representations like 'true'/'false' to actual booleans, with fallback error handling."
+  },
+  {
+   "type": "complexity",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1094,
+   "quote": "if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]: ... else:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Conditional LoRA algorithm handling",
+   "explanation": "The conditional logic for handling different LoRA algorithms (locon, loha, lokr vs lora) creates a complex branching path that duplicates the LoRA configuration setup and adds complexity to the model initialization flow. This makes the code harder to follow and maintain.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": false
+  },
+  {
+   "type": "complexity",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1232,
+   "quote": "if args.algo.lower() not in [\"locon\", \"loha\", \"lokr\"]: ...",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Conditional hook registration",
+   "explanation": "The conditional registration of save/load state hooks based on algorithm type introduces a new execution path that's difficult to test and maintain. This creates inconsistency in how model states are handled depending on the LoRA algorithm used.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": false
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 18,
+  "prompt_tokens": 83381,
+  "completion_tokens": 3854,
+  "seconds": 21.096666500438005,
+  "parse_failures": 0
+ },
+ "seconds": 21.9
+}

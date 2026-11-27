@@ -1,0 +1,90 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now retrieves version from setuptools_scm, but the documentation and previous implementation suggested using a VERSION file. This creates inconsistency in how version is determined and could lead to confusion or errors if the setuptools_scm approach fails or behaves differently than expected. The workflow should either stick to the VERSION file approach or ensure the setuptools_scm method is properly tested and documented.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "complexity",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Unnecessary complexity in YAML parsing logic",
+   "explanation": "The test uses a complex logic to extract the trigger configuration from the YAML file by checking both 'on' key and boolean True key. This is unnecessarily complex and fragile. The YAML structure is predictable and should be parsed more directly without fallback logic that could mask actual configuration issues.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now retrieves version from setuptools_scm, but the documentation and previous implementation suggested using a VERSION file. This creates inconsistency in how version is determined and could lead to confusion or errors if the setuptools_scm approach fails or behaves differently than expected. The workflow should either stick to the VERSION file approach or ensure the setuptools_scm method is properly tested and documented.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "complexity",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Unnecessary complexity in YAML parsing logic",
+   "explanation": "The test uses a complex logic to extract the trigger configuration from the YAML file by checking both 'on' key and boolean True key. This is unnecessarily complex and fragile. The YAML structure is predictable and should be parsed more directly without fallback logic that could mask actual configuration issues.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 1274,
+  "completion_tokens": 323,
+  "seconds": 1.6192719610407948,
+  "parse_failures": 0
+ },
+ "seconds": 1.6
+}

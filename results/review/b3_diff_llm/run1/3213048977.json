@@ -1,0 +1,120 @@
+{
+ "pr_id": 3213048977,
+ "repository": "spack/spack",
+ "split": "evaluation",
+ "agent": "Copilot",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "lib/spack/docs/conf.py",
+   "line": 404,
+   "quote": "epub_title = \"Spack Documentation\"",
+   "severity": "medium",
+   "confidence": 90,
+   "title": "Inaccurate ePub title",
+   "explanation": "The ePub title is set to 'Spack Documentation' which is generic and doesn't reflect the actual documentation content or version. This could lead to confusion for users who download the ePub file as they won't know which specific version they're getting. The title should ideally be more descriptive and version-specific.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 404
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "lib/spack/docs/conf.py",
+   "line": 418,
+   "quote": "epub_identifier = \"https://spack.readthedocs.io/\"",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Inappropriate ePub identifier",
+   "explanation": "The ePub identifier is set to the ReadTheDocs URL, which is not a proper unique identifier for the ePub file. According to ePub standards, the identifier should be a unique string that identifies the publication, not a URL. This could cause issues with ePub readers that strictly enforce standards.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 418
+  },
+  {
+   "type": "complexity",
+   "file": "lib/spack/docs/conf.py",
+   "line": 438,
+   "quote": "epub_exclude_files = [\"search.html\"]",
+   "severity": "low",
+   "confidence": 70,
+   "title": "Overly simplistic exclusion rule",
+   "explanation": "The exclusion rule only excludes 'search.html' but doesn't consider other potentially problematic files that might not be suitable for ePub format. A more comprehensive approach would be to exclude files that are specifically designed for web browsing rather than offline reading, such as those containing JavaScript or dynamic content.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 438
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "lib/spack/docs/conf.py",
+   "line": 404,
+   "quote": "epub_title = \"Spack Documentation\"",
+   "severity": "medium",
+   "confidence": 90,
+   "title": "Inaccurate ePub title",
+   "explanation": "The ePub title is set to 'Spack Documentation' which is generic and doesn't reflect the actual documentation content or version. This could lead to confusion for users who download the ePub file as they won't know which specific version they're getting. The title should ideally be more descriptive and version-specific.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 404
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "lib/spack/docs/conf.py",
+   "line": 418,
+   "quote": "epub_identifier = \"https://spack.readthedocs.io/\"",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Inappropriate ePub identifier",
+   "explanation": "The ePub identifier is set to the ReadTheDocs URL, which is not a proper unique identifier for the ePub file. According to ePub standards, the identifier should be a unique string that identifies the publication, not a URL. This could cause issues with ePub readers that strictly enforce standards.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 418
+  },
+  {
+   "type": "complexity",
+   "file": "lib/spack/docs/conf.py",
+   "line": 438,
+   "quote": "epub_exclude_files = [\"search.html\"]",
+   "severity": "low",
+   "confidence": 70,
+   "title": "Overly simplistic exclusion rule",
+   "explanation": "The exclusion rule only excludes 'search.html' but doesn't consider other potentially problematic files that might not be suitable for ePub format. A more comprehensive approach would be to exclude files that are specifically designed for web browsing rather than offline reading, such as those containing JavaScript or dynamic content.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 438
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 2125,
+  "completion_tokens": 433,
+  "seconds": 2.0979638469871134,
+  "parse_failures": 0
+ },
+ "seconds": 2.1
+}

@@ -1,0 +1,208 @@
+{
+ "pr_id": 3135847691,
+ "repository": "AgentOps-AI/tokencost",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_requirements",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "complexity": {
+  "cc_head": 22,
+  "cc_base": 21,
+  "cc_delta": 1,
+  "functions": [
+   {
+    "file": "tokencost/constants.py",
+    "function": "fetch_costs",
+    "line": 33,
+    "end_line": 52,
+    "complexity": 3,
+    "before": 2,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "tokencost/constants.py",
+    "function": "update_token_costs",
+    "line": 56,
+    "end_line": 67,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 1,
+    "end": 70
+   },
+   "result": "tokencost/constants.py lines 1-70 of 103\n    1 import os\n    2 import json\n    3 import aiohttp\n    4 import asyncio\n    5 import logging\n    6 \n    7 logger = logging.getLogger(__name__)\n    8 \n    9 \"\"\"\n   10 Prompt (aka context) tokens are based on number of words + other chars (eg spaces and punctuation) in input.\n   11 Completion tokens are similarly based on how long chatGPT's response is.\n   12 Prompt tokens + completion tokens = total tokens.\n   13 The max total limit is typically 1 more than the prompt token limit, so there's space for at least one completion token.\n   14 \n   15 You can use ChatGPT's webapp (which uses their tiktoken repo) to see how many tokens your phrase is:\n   16 https://platform.openai.com/tokenizer\n   17 \n   18 Note: When asking follow-up questions, everything above and including your follow-up question\n   19 is considered a prompt (for the purpose of context) and will thus cost prompt tokens.\n   20 \"\"\"\n   21 \n   22 # How to read TOKEN_COSTS:\n   23 # Each prompt token costs __ USD per token.\n   24 # Each completion token costs __ USD per token.\n   25 # Max prompt limit of each model is __ tokens.\n   26 \n   27 # Endpoint to fetch the latest model information from OpenRouter.\n   28 # ``OPENROUTER_API_KEY`` may optionally be set for authentication. The static\n   29 # ``model_prices.json`` data is used as a fallback when the request fails.\n   30 PRICES_URL = \"https://openrouter.ai/api/v1/models\"\n   31 \n   32 \n   33 async def fetch_costs():\n   34   "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 70,
+    "end": 103
+   },
+   "result": "tokencost/constants.py lines 70-103 of 103\n   70 def refresh_prices(write_file=True):\n   71     \"\"\"Synchronous wrapper for update_token_costs that optionally writes to model_prices.json.\"\"\"\n   72     try:\n   73         # Run the async function in a new event loop\n   74         updated_costs = asyncio.run(update_token_costs())\n   75         \n   76         # Write to file if requested\n   77         if write_file:\n   78             file_path = os.path.join(os.path.dirname(__file__), \"model_prices.json\")\n   79             with open(file_path, \"w\") as f:\n   80                 json.dump(TOKEN_COSTS, f, indent=4)\n   81             logger.info(f\"Updated prices written to {file_path}\")\n   82             \n   83         return updated_costs\n   84     except Exception as e:\n   85         logger.error(f\"Failed to refresh prices: {e}\")\n   86         # Return the static prices as fallback\n   87         return TOKEN_COSTS\n   88 \n   89 \n   90 with open(os.path.join(os.path.dirname(__file__), \"model_prices.json\"), \"r\") as f:\n   91     TOKEN_COSTS_STATIC = json.load(f)\n   92 \n   93 \n   94 # Set initial TOKEN_COSTS to the static values\n   95 TOKEN_COSTS = TOKEN_COSTS_STATIC.copy()\n   96 \n   97 # Only run in a non-async context\n   98 if __name__ == \"__main__\":\n   99     try:\n  100         asyncio.run(update_token_costs())\n  101         print(\"Token costs updated successfully\")\n  102     except Exception:\n  103         logger.error(\"Failed to update token costs. Using static costs.\")"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "TOKEN_COSTS.*update",
+    "code": "tokencost/constants.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "TOKEN_COSTS.*update|update.*TOKEN_COSTS",
+    "code": ""
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "update_token_costs"
+   },
+   "result": "tokencost/__init__.py:9: from .constants import TOKEN_COSTS_STATIC, TOKEN_COSTS, update_token_costs, refresh_prices\ntokencost/constants.py:56: async def update_token_costs():\ntokencost/constants.py:71: \"\"\"Synchronous wrapper for update_token_costs that optionally writes to model_prices.json.\"\"\"\ntokencost/constants.py:74: updated_costs = asyncio.run(update_token_costs())\ntokencost/constants.py:100: asyncio.run(update_token_costs())"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/model_prices.json",
+    "start": 1,
+    "end": 50
+   },
+   "result": "tokencost/model_prices.json lines 1-50 of 16007\n    1 {\n    2     \"gpt-4\": {\n    3         \"max_tokens\": 4096,\n    4         \"max_input_tokens\": 8192,\n    5         \"max_output_tokens\": 4096,\n    6         \"input_cost_per_token\": 3e-05,\n    7         \"output_cost_per_token\": 6e-05,\n    8         \"litellm_provider\": \"openai\",\n    9         \"mode\": \"chat\",\n   10         \"supports_function_calling\": true,\n   11         \"supports_prompt_caching\": true,\n   12         \"supports_system_messages\": true,\n   13         \"supports_tool_choice\": true\n   14     },\n   15     \"gpt-4o\": {\n   16         \"max_tokens\": 16384,\n   17         \"max_input_tokens\": 128000,\n   18         \"max_output_tokens\": 16384,\n   19         \"input_cost_per_token\": 2.5e-06,\n   20         \"output_cost_per_token\": 1e-05,\n   21         \"input_cost_per_token_batches\": 1.25e-06,\n   22         \"output_cost_per_token_batches\": 5e-06,\n   23         \"cache_read_input_token_cost\": 1.25e-06,\n   24         \"litellm_provider\": \"openai\",\n   25         \"mode\": \"chat\",\n   26         \"supports_pdf_input\": true,\n   27         \"supports_function_calling\": true,\n   28         \"supports_parallel_function_calling\": true,\n   29         \"supports_response_schema\": true,\n   30         \"supports_vision\": true,\n   31         \"supports_prompt_caching\": true,\n   32         \"supports_system_messages\": true,\n   33         \"supports_tool_choice\": true\n   34     },\n   35     \"gpt-4o-audio-preview\": {\n   36         \"max_tokens\": 16384,\n   37       "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 56,
+    "end": 68
+   },
+   "result": "tokencost/constants.py lines 56-68 of 103\n   56 async def update_token_costs():\n   57     \"\"\"Update :data:`TOKEN_COSTS` with the latest prices from OpenRouter.\"\"\"\n   58     global TOKEN_COSTS\n   59     try:\n   60         fetched_costs = await fetch_costs()\n   61         # Safely remove 'sample_spec' if it exists\n   62         TOKEN_COSTS.update(fetched_costs)\n   63         TOKEN_COSTS.pop(\"sample_spec\", None)\n   64         return TOKEN_COSTS\n   65     except Exception as e:\n   66         logger.error(f\"Failed to update TOKEN_COSTS: {e}\")\n   67         raise\n   68 "
+  },
+  {
+   "tool": "run_test",
+   "args": {
+    "code": "import os\nimport json\nimport asyncio\nfrom unittest.mock import patch, MagicMock\n\n# Mock the fetch_costs function to simulate OpenRouter response\nasync def mock_fetch_costs():\n    # Simulate OpenRouter API response structure\n    return {\n        \"data\": [\n            {\n                \"id\": \"openai/gpt-4\",\n                \"name\": \"GPT-4\",\n                \"pricing\": {\n                    \"prompt\": 0.00003,\n                    \"completion\": 0.00006\n                }\n            }\n        ]\n    }\n\n# Mock the update_token_costs function to test the logic\nasync def test_update_logic():\n    # This simulates what happens in update_token_costs\n    try:\n        # Simulate the current fetch_costs returning OpenRouter data\n        fetched_costs = await mock_fetch_costs()\n        print(\"Fetched costs structure:\", fetched_costs)\n        \n        # This is what the current code does\n        test_dict = {}\n        test_dict.update(fetched_costs)\n        print(\"After update, test_dict keys:\", list(test_dict.keys()))\n        \n        # This would be the expected structure\n        expected_structure = {\n            \"openai/gpt-4\": {\n                \"input_cost_per_token\": 0.00003,\n                \"output_cost_per_token\": 0.00006\n            }\n        }\n        print(\"Expected structure:\", expected_structure)\n        \n    except Exception as e:\n        print(f\"Error: {e}\")\n\n# Run the test\nasyncio.run(test_update_logic())"
+   },
+   "result": "HEAD: completed {'passed': 0, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_update_logic\nFailed: async def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\nasync def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\nBASE: completed {'passed': 0, 'failed': 1, 'error': 0, 'skipped': 0}\n  failed _acr_generated_tests.test_agent::test_update_logic\nFailed: async def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted\nasync def functions are not natively supported.\nYou need to install a suitable plugin for your async framework, for example:\n  - anyio\n  - pytest-asyncio\n  - pytest-tornasync\n  - pytest-trio\n  - pytest-twisted"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/__init__.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "tokencost/__init__.py lines 1-9 of 9\n    1 from .costs import (\n    2     count_message_tokens,\n    3     count_string_tokens,\n    4     calculate_completion_cost,\n    5     calculate_prompt_cost,\n    6     calculate_all_costs_and_tokens,\n    7     calculate_cost_by_tokens,\n    8 )\n    9 from .constants import TOKEN_COSTS_STATIC, TOKEN_COSTS, update_token_costs, refresh_prices"
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 62,
+   "quote": "TOKEN_COSTS.update(fetched_costs)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect data structure handling for OpenRouter API response",
+   "explanation": "The code assumes that the OpenRouter API response (`fetched_costs`) is a flat dictionary that can be directly updated into `TOKEN_COSTS`. However, the OpenRouter API returns a structure with a 'data' field containing model information, not a direct mapping. This will cause a runtime error when trying to update TOKEN_COSTS with the nested structure, as the code doesn't extract the actual model data from the API response.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 62,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code fetches pricing data from OpenRouter API and attempts to update TOKEN_COSTS with the entire response. However, the OpenRouter API returns data nested under a 'data' key, not as a flat dictionary. The current code tries to directly update TOKEN_COSTS with the nested structure, which would cause a TypeError when the API response contains nested data instead of a flat model mapping."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 62,
+   "quote": "TOKEN_COSTS.update(fetched_costs)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect data structure handling for OpenRouter API response",
+   "explanation": "The code assumes that the OpenRouter API response (`fetched_costs`) is a flat dictionary that can be directly updated into `TOKEN_COSTS`. However, the OpenRouter API returns a structure with a 'data' field containing model information, not a direct mapping. This will cause a runtime error when trying to update TOKEN_COSTS with the nested structure, as the code doesn't extract the actual model data from the API response.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 62,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code fetches pricing data from OpenRouter API and attempts to update TOKEN_COSTS with the entire response. However, the OpenRouter API returns data nested under a 'data' key, not as a flat dictionary. The current code tries to directly update TOKEN_COSTS with the nested structure, which would cause a TypeError when the API response contains nested data instead of a flat model mapping."
+  },
+  {
+   "type": "complexity",
+   "file": "tokencost/constants.py",
+   "line": 41,
+   "quote": "headers = {}",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary variable initialization",
+   "explanation": "The headers dictionary is initialized as empty and then conditionally populated. This can be simplified by directly initializing it with the API key if present, avoiding the need for an explicit empty initialization.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 41,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code initializes an empty headers dictionary on line 41, then conditionally adds an Authorization header with the API key if the OPENROUTER_API_KEY environment variable is set. The claim suggests this can be simplified by directly initializing the dictionary with the API key, but this would require a different approach that isn't shown in the current code."
+  },
+  {
+   "type": "complexity",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Header handling complexity",
+   "explanation": "The header handling logic adds complexity by requiring explicit handling of the optional API key. This could be simplified by using a more direct approach to setting headers, such as passing a dictionary directly to the ClientSession constructor.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46,
+   "verdict": "reject",
+   "llm_confidence": 85,
+   "verify_reason": "The code fetches latest pricing data from OpenRouter API. It handles optional API key by checking if OPENROUTER_API_KEY environment variable exists, and only adds Authorization header if it does. The header handling is straightforward - it builds a headers dict and passes it to aiohttp ClientSession."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 15,
+  "prompt_tokens": 42347,
+  "completion_tokens": 2149,
+  "seconds": 10.86705890018493,
+  "parse_failures": 0
+ },
+ "seconds": 11.5
+}

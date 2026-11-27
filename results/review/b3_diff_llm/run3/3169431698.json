@@ -1,0 +1,60 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect handling of falsy model values",
+   "explanation": "The requirement states that the state machine should keep a provided model even if it's falsy, but the fix only checks for None explicitly. This means that falsy values like empty strings, zero, empty lists, etc. will still be replaced with Model(), which contradicts the stated requirement. The fix should check for None specifically but allow any other falsy value to be preserved as the model.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect handling of falsy model values",
+   "explanation": "The requirement states that the state machine should keep a provided model even if it's falsy, but the fix only checks for None explicitly. This means that falsy values like empty strings, zero, empty lists, etc. will still be replaced with Model(), which contradicts the stated requirement. The fix should check for None specifically but allow any other falsy value to be preserved as the model.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 663,
+  "completion_tokens": 177,
+  "seconds": 0.7821206499356776,
+  "parse_failures": 0
+ },
+ "seconds": 0.8
+}

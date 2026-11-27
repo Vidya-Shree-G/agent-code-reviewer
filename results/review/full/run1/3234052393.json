@@ -1,0 +1,8 @@
+{
+ "pr_id": 3234052393,
+ "system": "full",
+ "run": 1,
+ "status": "checkout_failed",
+ "error": "Command '['git', '-c', 'advice.detachedHead=false', 'fetch', '-q', '--depth=1', 'origin', 'cf877d4e812e43f9f3b2b8cce2dc9a184beae326']' timed out after 900 seconds",
+ "findings": []
+}

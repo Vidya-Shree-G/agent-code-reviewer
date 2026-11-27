@@ -1,0 +1,120 @@
+{
+ "pr_id": 3265688919,
+ "repository": "lrzjason/T2ITrainer",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1094,
+   "quote": "if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Algorithm selection logic doesn't match UI configuration",
+   "explanation": "The UI allows selecting 'locon', 'loha', 'lokr', and 'lora' algorithms, but the implementation only handles the first three for Lycoris network creation. The 'lora' algorithm falls through to the standard LoraConfig, which may not be the intended behavior for all cases. The UI configuration suggests all four should be supported, but the code doesn't consistently handle all options.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1094
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1177,
+   "quote": "if args.config_path:",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Config file copying may fail silently",
+   "explanation": "The code attempts to copy the config file to the output directory but only logs a warning if it fails. If the config file is not accessible or the destination is not writable, this could silently fail without informing the user that the configuration won't be preserved, which is critical for reproducibility.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1177
+  },
+  {
+   "type": "complexity",
+   "file": "ui_flux_fill.py",
+   "line": 201,
+   "quote": "\"algo\":\"locon\",",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Hardcoded default algorithm in config",
+   "explanation": "The default algorithm is hardcoded to 'locon' in the default configuration, which makes it difficult to change the default behavior without modifying the source code. This is less flexible than allowing the default to be configurable or derived from the training script's defaults.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 201
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1094,
+   "quote": "if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Algorithm selection logic doesn't match UI configuration",
+   "explanation": "The UI allows selecting 'locon', 'loha', 'lokr', and 'lora' algorithms, but the implementation only handles the first three for Lycoris network creation. The 'lora' algorithm falls through to the standard LoraConfig, which may not be the intended behavior for all cases. The UI configuration suggests all four should be supported, but the code doesn't consistently handle all options.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1094
+  },
+  {
+   "type": "defect",
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1177,
+   "quote": "if args.config_path:",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Config file copying may fail silently",
+   "explanation": "The code attempts to copy the config file to the output directory but only logs a warning if it fails. If the config file is not accessible or the destination is not writable, this could silently fail without informing the user that the configuration won't be preserved, which is critical for reproducibility.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1177
+  },
+  {
+   "type": "complexity",
+   "file": "ui_flux_fill.py",
+   "line": 201,
+   "quote": "\"algo\":\"locon\",",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Hardcoded default algorithm in config",
+   "explanation": "The default algorithm is hardcoded to 'locon' in the default configuration, which makes it difficult to change the default behavior without modifying the source code. This is less flexible than allowing the default to be configurable or derived from the training script's defaults.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 201
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 4585,
+  "completion_tokens": 458,
+  "seconds": 2.739691524999216,
+  "parse_failures": 0
+ },
+ "seconds": 2.7
+}

@@ -1,0 +1,90 @@
+{
+ "pr_id": 3115073079,
+ "repository": "static-frame/static-frame",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 136,
+   "quote": "return default_constructor(",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect handling of IndexDefaultConstructorFactory",
+   "explanation": "The PR attempts to fix 'loc_is_iloc' for IndexAutoFactory but introduces a logic error. When explicit_constructor is an IndexDefaultConstructorFactory, it calls default_constructor with loc_is_iloc=True, but this bypasses the intended behavior of using the explicit constructor's own logic. The fix should ensure that IndexDefaultConstructorFactory instances properly handle loc_is_iloc=True internally rather than being replaced by default_constructor calls.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136
+  },
+  {
+   "type": "defect",
+   "file": "static_frame/core/index_auto.py",
+   "line": 139,
+   "quote": "name=explicit_constructor._name,  # type: ignore[attr-defined]",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential AttributeError with _name attribute",
+   "explanation": "The code assumes that IndexDefaultConstructorFactory instances have a _name attribute, but this is not guaranteed. If explicit_constructor doesn't have _name attribute, this will raise AttributeError. The code should check for attribute existence or provide a fallback.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 139
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 136,
+   "quote": "return default_constructor(",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect handling of IndexDefaultConstructorFactory",
+   "explanation": "The PR attempts to fix 'loc_is_iloc' for IndexAutoFactory but introduces a logic error. When explicit_constructor is an IndexDefaultConstructorFactory, it calls default_constructor with loc_is_iloc=True, but this bypasses the intended behavior of using the explicit constructor's own logic. The fix should ensure that IndexDefaultConstructorFactory instances properly handle loc_is_iloc=True internally rather than being replaced by default_constructor calls.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136
+  },
+  {
+   "type": "defect",
+   "file": "static_frame/core/index_auto.py",
+   "line": 139,
+   "quote": "name=explicit_constructor._name,  # type: ignore[attr-defined]",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential AttributeError with _name attribute",
+   "explanation": "The code assumes that IndexDefaultConstructorFactory instances have a _name attribute, but this is not guaranteed. If explicit_constructor doesn't have _name attribute, this will raise AttributeError. The code should check for attribute existence or provide a fallback.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 139
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 941,
+  "completion_tokens": 310,
+  "seconds": 1.3296002419665456,
+  "parse_failures": 0
+ },
+ "seconds": 1.3
+}

@@ -1,0 +1,155 @@
+{
+ "pr_id": 3219279897,
+ "repository": "docling-project/docling",
+ "split": "evaluation",
+ "agent": "Copilot",
+ "system": "b4_context_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docling/datamodel/pipeline_options.py",
+    "start": 215,
+    "end": 225
+   },
+   "result": "docling/datamodel/pipeline_options.py lines 215-225 of 331\n  215     repo_id=\"HuggingFaceTB/SmolVLM-256M-Instruct\"\n  216 )\n  217 \n  218 # GraniteVision\n  219 granite_picture_description = PictureDescriptionVlmOptions(\n  220     repo_id=\"ibm-granite/granite-vision-3.3-2b\",\n  221     prompt=\"What is shown in this image?\",\n  222 )\n  223 \n  224 \n  225 # Define an enum for the backend options"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docs/examples/pictures_description_api.py",
+    "start": 110,
+    "end": 120
+   },
+   "result": "docs/examples/pictures_description_api.py lines 110-120 of 156\n  110     # One possibility is self-hosting model, e.g. via VLLM.\n  111     # $ vllm serve MODEL_NAME\n  112     # Then PictureDescriptionApiOptions can point to the localhost endpoint.\n  113 \n  114     # Example for the Granite Vision model:\n  115     # (uncomment the following lines)\n  116     # pipeline_options.picture_description_options = vllm_local_options(\n  117     #     model=\"ibm-granite/granite-vision-3.3-2b\"\n  118     # )\n  119 \n  120     # Example for the SmolVLM model:"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "ibm-granite/granite-vision-3.2-2b-preview",
+    "code": "true"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "ibm-granite/granite-vision-3.2-2b-preview"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "granite-vision-3.2-2b"
+   },
+   "result": "docling/datamodel/vlm_model_specs.py:48: repo_id=\"ibm-granite/granite-vision-3.2-2b\",\ndocs/examples/pictures_description_api.py:78: model_id=\"ibm/granite-vision-3-2-2b\",\ndocs/examples/vlm_pipeline_api_model.py:186: #     model=\"granite-vision-3.2-2b\",\ndocs/examples/vlm_pipeline_api_model.py:208: #     model=\"ibm/granite-vision-3-2-2b\", prompt=\"OCR the full page to markdown.\"\ndocs/usage/vision_models.md:53: | `vlm_model_specs.GRANITE_VISION_TRANSFORMERS` | [ibm-granite/granite-vision-3.2-2b](https://huggingface.co/ibm-granite/granite-vision-3.2-2b) | `Transformers/\ndocs/usage/vision_models.md:97: repo_id=\"ibm-granite/granite-vision-3.2-2b\","
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "preview.*granite"
+   },
+   "result": "docs/usage/enrichments.md:140: Model specs: see the [`ibm-granite/granite-vision-3.1-2b-preview` model card](https://huggingface.co/ibm-granite/granite-vision-3.1-2b-preview)."
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "granite-vision-3.2-2b-preview"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "docling/datamodel/vlm_model_specs.py",
+    "start": 40,
+    "end": 55
+   },
+   "result": "docling/datamodel/vlm_model_specs.py lines 40-55 of 144\n   40         AcceleratorDevice.MPS,\n   41     ],\n   42     scale=2.0,\n   43     temperature=0.0,\n   44 )\n   45 \n   46 # GraniteVision\n   47 GRANITE_VISION_TRANSFORMERS = InlineVlmOptions(\n   48     repo_id=\"ibm-granite/granite-vision-3.2-2b\",\n   49     prompt=\"Convert this page to markdown. Do not miss any text and only output the bare markdown!\",\n   50     response_format=ResponseFormat.MARKDOWN,\n   51     inference_framework=InferenceFramework.TRANSFORMERS,\n   52     transformers_model_type=TransformersModelType.AUTOMODEL_VISION2SEQ,\n   53     supported_devices=[\n   54         AcceleratorDevice.CPU,\n   55         AcceleratorDevice.CUDA,"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in pipeline options",
+   "explanation": "The PR claims to fix the issue by changing from preview to stable version, but it changes from version 3.2 to 3.3. The stated requirement was to change from `ibm-granite/granite-vision-3.2-2b-preview` to `ibm-granite/granite-vision-3.2-2b`. However, the actual change in the code is to version 3.3 instead of 3.2, which means the fix is not correctly addressing the original issue. This could lead to users getting a different model version than intended.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/examples/pictures_description_api.py",
+   "line": 117,
+   "quote": "model=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Documentation example uses incorrect model version",
+   "explanation": "Similar to the pipeline options, the documentation example is updated to use version 3.3 instead of 3.2. This contradicts the stated requirement of changing from preview version 3.2 to stable version 3.2, and instead changes to version 3.3. This inconsistency could mislead users about which model version they should be using.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 117
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect model version in pipeline options",
+   "explanation": "The PR claims to fix the issue by changing from preview to stable version, but it changes from version 3.2 to 3.3. The stated requirement was to change from `ibm-granite/granite-vision-3.2-2b-preview` to `ibm-granite/granite-vision-3.2-2b`. However, the actual change in the code is to version 3.3 instead of 3.2, which means the fix is not correctly addressing the original issue. This could lead to users getting a different model version than intended.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/examples/pictures_description_api.py",
+   "line": 117,
+   "quote": "model=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Documentation example uses incorrect model version",
+   "explanation": "Similar to the pipeline options, the documentation example is updated to use version 3.3 instead of 3.2. This contradicts the stated requirement of changing from preview version 3.2 to stable version 3.2, and instead changes to version 3.3. This inconsistency could mislead users about which model version they should be using.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 117
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 11,
+  "prompt_tokens": 20160,
+  "completion_tokens": 2058,
+  "seconds": 9.307954567018896,
+  "parse_failures": 0
+ },
+ "seconds": 10.5
+}

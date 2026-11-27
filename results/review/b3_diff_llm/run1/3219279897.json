@@ -1,0 +1,90 @@
+{
+ "pr_id": 3219279897,
+ "repository": "docling-project/docling",
+ "split": "evaluation",
+ "agent": "Copilot",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent model version in pipeline options",
+   "explanation": "The PR description states that the model URL should be changed from `ibm-granite/granite-vision-3.2-2b-preview` to `ibm-granite/granite-vision-3.2-2b` for the stable version. However, the code change updates to `ibm-granite/granite-vision-3.3-2b` which is a different version entirely. This contradicts the stated requirement and may introduce compatibility issues or use an unintended model version.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/examples/pictures_description_api.py",
+   "line": 117,
+   "quote": "model=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent model version in documentation example",
+   "explanation": "Similar to the pipeline options, the documentation example is updated to use version `ibm-granite/granite-vision-3.3-2b` instead of the specified stable version `ibm-granite/granite-vision-3.2-2b`. This inconsistency means the documentation won't match the intended fix and could mislead users.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 117
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "docling/datamodel/pipeline_options.py",
+   "line": 220,
+   "quote": "repo_id=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent model version in pipeline options",
+   "explanation": "The PR description states that the model URL should be changed from `ibm-granite/granite-vision-3.2-2b-preview` to `ibm-granite/granite-vision-3.2-2b` for the stable version. However, the code change updates to `ibm-granite/granite-vision-3.3-2b` which is a different version entirely. This contradicts the stated requirement and may introduce compatibility issues or use an unintended model version.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 220
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/examples/pictures_description_api.py",
+   "line": 117,
+   "quote": "model=\"ibm-granite/granite-vision-3.3-2b\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent model version in documentation example",
+   "explanation": "Similar to the pipeline options, the documentation example is updated to use version `ibm-granite/granite-vision-3.3-2b` instead of the specified stable version `ibm-granite/granite-vision-3.2-2b`. This inconsistency means the documentation won't match the intended fix and could mislead users.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 117
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 1059,
+  "completion_tokens": 387,
+  "seconds": 1.7382479140069336,
+  "parse_failures": 0
+ },
+ "seconds": 1.7
+}

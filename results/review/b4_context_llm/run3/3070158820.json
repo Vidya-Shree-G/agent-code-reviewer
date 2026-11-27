@@ -1,0 +1,90 @@
+{
+ "pr_id": 3070158820,
+ "repository": "Blaizzy/mlx-vlm",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 280,
+    "end": 330
+   },
+   "result": "mlx_vlm/utils.py lines 280-330 of 1312\n  280                 and m.weight.shape[-1] % 64 == 0\n  281                 and f\"{p}.scales\" in weights\n  282             )\n  283         else:\n  284             return (\n  285                 lambda _, m: hasattr(m, \"to_quantized\") and m.weight.shape[-1] % 64 == 0\n  286             )\n  287 \n  288 \n  289 def load(\n  290     path_or_hf_repo: str,\n  291     adapter_path: Optional[str] = None,\n  292     lazy: bool = False,\n  293     revision: Optional[str] = None,\n  294     **kwargs,\n  295 ) -> Tuple[nn.Module, Union[PreTrainedTokenizer, PreTrainedTokenizerFast]]:\n  296     \"\"\"\n  297     Load the model and tokenizer from a given path or a huggingface repository.\n  298 \n  299     Args:\n  300         path_or_hf_repo (Path): The path or the huggingface repository to load the model from.\n  301         tokenizer_config (dict, optional): Configuration parameters specifically for the tokenizer.\n  302             Defaults to an empty dictionary.\n  303         adapter_path (str, optional): Path to the LoRA adapters. If provided, applies LoRA layers\n  304             to the model. Default: ``None``.\n  305         lazy (bool): If False eval the model parameters to make sure they are\n  306             loaded in memory before returning, otherwise they will be loaded\n  307             when needed. Default: ``False``\n  308         revision (str, optional): A revision id which can be a branch name,\n  309             a tag, or a commit hash. Default: ``No"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 100,
+    "end": 130
+   },
+   "result": "mlx_vlm/utils.py lines 100-130 of 1312\n  100     Returns:\n  101         A tuple containing the Model class and the ModelArgs class.\n  102     \"\"\"\n  103     model_type = config[\"model_type\"]\n  104     model_type = MODEL_REMAPPING.get(model_type, model_type)\n  105     try:\n  106         arch = importlib.import_module(f\"mlx_vlm.models.{model_type}\")\n  107     except ImportError:\n  108         msg = f\"Model type {model_type} not supported.\"\n  109         logging.error(msg)\n  110         raise ValueError(msg)\n  111 \n  112     return arch, model_type\n  113 \n  114 \n  115 def get_model_path(path_or_hf_repo: str, revision: Optional[str] = None) -> Path:\n  116     \"\"\"\n  117     Ensures the model is available locally. If the path does not exist locally,\n  118     it is downloaded from the Hugging Face Hub.\n  119 \n  120     Args:\n  121         path_or_hf_repo (str): The local path or Hugging Face repository ID of the model.\n  122         revision (str, optional): A revision id which can be a branch name, a tag, or a commit hash.\n  123 \n  124     Returns:\n  125         Path: The path to the model.\n  126     \"\"\"\n  127     model_path = Path(path_or_hf_repo)\n  128     if not model_path.exists():\n  129         model_path = Path(\n  130             snapshot_download("
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_model_path",
+    "code": "mlx_vlm/utils.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_model_path",
+    "start": 1,
+    "end": 1000
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_model_path"
+   },
+   "result": "mlx_vlm/generate.py:7: get_model_path,\nmlx_vlm/generate.py:96: model_path = get_model_path(model_path)\nmlx_vlm/tests/test_utils.py:249: with patch(\"mlx_vlm.utils.get_model_path\") as mock_get_model_path, patch(\nmlx_vlm/tests/test_utils.py:258: mock_get_model_path.return_value = Path(\"/tmp/model\")\nmlx_vlm/tests/test_utils.py:264: mock_get_model_path.assert_called_with(\"repo\", revision=\"abc\")\nmlx_vlm/utils.py:115: def get_model_path(path_or_hf_repo: str, revision: Optional[str] = None) -> Path:\nmlx_vlm/utils.py:317: model_path = get_model_path(path_or_hf_repo, revision=revision)\nmlx_vlm/utils.py:352: model_path = get_model_path(model_path)\nmlx_vlm/utils.py:366: model_path = get_model_path(model_path)\nmlx_vlm/utils.py:717: model_path = get_model_path(hf_path, revision=revision)"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/tests/test_utils.py",
+    "start": 244,
+    "end": 264
+   },
+   "result": "mlx_vlm/tests/test_utils.py lines 244-264 of 264\n  244 def test_load_passes_revision():\n  245     model_mock = MagicMock()\n  246     model_mock.config = MagicMock(eos_token_id=None)\n  247     processor_mock = MagicMock()\n  248 \n  249     with patch(\"mlx_vlm.utils.get_model_path\") as mock_get_model_path, patch(\n  250         \"mlx_vlm.utils.load_model\",\n  251         return_value=model_mock,\n  252     ) as mock_load_model, patch(\n  253         \"mlx_vlm.utils.load_processor\",\n  254         return_value=processor_mock,\n  255     ) as mock_load_processor, patch(\n  256         \"mlx_vlm.utils.load_image_processor\", return_value=None\n  257     ):\n  258         mock_get_model_path.return_value = Path(\"/tmp/model\")\n  259 \n  260         model, processor = load(\"repo\", revision=\"abc\")\n  261 \n  262         assert model is model_mock\n  263         assert processor is processor_mock\n  264         mock_get_model_path.assert_called_with(\"repo\", revision=\"abc\")"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 350,
+    "end": 370
+   },
+   "result": "mlx_vlm/utils.py lines 350-370 of 1312\n  350     \"\"\"\n  351     if isinstance(model_path, str):\n  352         model_path = get_model_path(model_path)\n  353 \n  354     try:\n  355         return AutoConfig.from_pretrained(model_path, **kwargs).to_dict()\n  356     except ValueError:\n  357         try:\n  358             with open(model_path / \"config.json\", encoding=\"utf-8\") as f:\n  359                 return json.load(f)\n  360         except FileNotFoundError as exc:\n  361             raise FileNotFoundError(f\"Config not found at {model_path}\") from exc\n  362 \n  363 \n  364 def load_image_processor(model_path: Union[str, Path], **kwargs) -> BaseImageProcessor:\n  365     if isinstance(model_path, str):\n  366         model_path = get_model_path(model_path)\n  367 \n  368     if not kwargs:\n  369         config = load_config(model_path, trust_remote_code=True)\n  370     else:"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 9,
+  "prompt_tokens": 27709,
+  "completion_tokens": 816,
+  "seconds": 4.23406682536006,
+  "parse_failures": 0
+ },
+ "seconds": 4.2
+}

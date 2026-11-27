@@ -1,0 +1,90 @@
+{
+ "pr_id": 3135847691,
+ "repository": "AgentOps-AI/tokencost",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect API endpoint for pricing data",
+   "explanation": "The PR states it's fixing OpenRouter pricing source but uses the wrong endpoint. OpenRouter's models endpoint returns a list of models with basic info, not pricing details. The correct endpoint for pricing would be their pricing API or they would need to provide pricing in their models list response. This will likely cause the pricing data to be incomplete or incorrect.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "high",
+   "confidence": 85,
+   "title": "Potential API key handling issue",
+   "explanation": "The code sets headers with the API key but doesn't handle the case where the API key might be invalid or the request might fail due to authentication. The fallback mechanism mentioned in the comment is not implemented in the current code, which could lead to failures when the API key is not provided or is invalid.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect API endpoint for pricing data",
+   "explanation": "The PR states it's fixing OpenRouter pricing source but uses the wrong endpoint. OpenRouter's models endpoint returns a list of models with basic info, not pricing details. The correct endpoint for pricing would be their pricing API or they would need to provide pricing in their models list response. This will likely cause the pricing data to be incomplete or incorrect.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "high",
+   "confidence": 85,
+   "title": "Potential API key handling issue",
+   "explanation": "The code sets headers with the API key but doesn't handle the case where the API key might be invalid or the request might fail due to authentication. The fallback mechanism mentioned in the comment is not implemented in the current code, which could lead to failures when the API key is not provided or is invalid.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 1368,
+  "completion_tokens": 313,
+  "seconds": 1.37905084900558,
+  "parse_failures": 0
+ },
+ "seconds": 1.4
+}

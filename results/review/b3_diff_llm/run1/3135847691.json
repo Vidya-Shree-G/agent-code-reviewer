@@ -1,0 +1,120 @@
+{
+ "pr_id": 3135847691,
+ "repository": "AgentOps-AI/tokencost",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect API endpoint for pricing data",
+   "explanation": "The PR states it's fixing OpenRouter pricing source, but the new endpoint https://openrouter.ai/api/v1/models returns a list of available models rather than pricing information. The original LiteLLM endpoint contained pricing data, but this OpenRouter endpoint does not. This change breaks the intended functionality of fetching pricing data.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "high",
+   "confidence": 85,
+   "title": "Missing error handling for API failures",
+   "explanation": "While the code attempts to fetch from OpenRouter, there's no specific error handling for when the API returns non-200 status codes or fails to return expected pricing data structure. The fallback mechanism described in the comment may not work properly if the API response format is different from expected.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "update_prices.py",
+   "line": 7,
+   "quote": "# Update model_prices.json with the latest costs from OpenRouter",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Misleading comment about data source",
+   "explanation": "The comment states that the script updates with 'latest costs from OpenRouter', but since the OpenRouter endpoint doesn't provide pricing data in the expected format, this is misleading. The script would not actually update with correct pricing information.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 7
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect API endpoint for pricing data",
+   "explanation": "The PR states it's fixing OpenRouter pricing source, but the new endpoint https://openrouter.ai/api/v1/models returns a list of available models rather than pricing information. The original LiteLLM endpoint contained pricing data, but this OpenRouter endpoint does not. This change breaks the intended functionality of fetching pricing data.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "high",
+   "confidence": 85,
+   "title": "Missing error handling for API failures",
+   "explanation": "While the code attempts to fetch from OpenRouter, there's no specific error handling for when the API returns non-200 status codes or fails to return expected pricing data structure. The fallback mechanism described in the comment may not work properly if the API response format is different from expected.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "update_prices.py",
+   "line": 7,
+   "quote": "# Update model_prices.json with the latest costs from OpenRouter",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Misleading comment about data source",
+   "explanation": "The comment states that the script updates with 'latest costs from OpenRouter', but since the OpenRouter endpoint doesn't provide pricing data in the expected format, this is misleading. The script would not actually update with correct pricing information.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 7
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 1368,
+  "completion_tokens": 431,
+  "seconds": 1.9978125288616866,
+  "parse_failures": 0
+ },
+ "seconds": 2.0
+}

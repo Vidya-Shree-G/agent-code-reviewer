@@ -1,0 +1,67 @@
+{
+ "pr_id": 3115134705,
+ "repository": "joshyattridge/smart-money-concepts",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/unit_tests.py"
+   },
+   "result": "tests/unit_tests.py lines 1-120 of 227\n    1 # this file will be used to test the functionality and accuracy of all the indicators in the smartmoneyconcepts package\n    2 \n    3 import os\n    4 import sys\n    5 import time\n    6 import pandas as pd\n    7 import unittest\n    8 \n    9 BASE_PATH = os.path.dirname(__file__)\n   10 sys.path.append(os.path.abspath(os.path.join(BASE_PATH, os.pardir)))\n   11 from smartmoneyconcepts.smc import smc\n   12 \n   13 # define and import test data\n   14 test_instrument = \"EURUSD\"\n   15 instrument_data = f\"{test_instrument}_15M.csv\"\n   16 df = pd.read_csv(\n   17     os.path.join(BASE_PATH, \"test_data\", test_instrument, instrument_data)\n   18 )\n   19 df = df.set_index(\"Date\")\n   20 df.index = pd.to_datetime(df.index)\n   21 \n   22 class TestSmartMoneyConcepts(unittest.TestCase):\n   23     # to test each function in the smartmoneyconcepts package\n   24     # each function will be called and the result will be compared to the result data\n   25 \n   26     def test_fvg(self):\n   27         start_time = time.time()\n   28         fvg_data = smc.fvg(df)\n   29         fvg_result_data = pd.read_csv(\n   30             os.path.join(BASE_PATH, \"test_data\", test_instrument, \"fvg_result_data.csv\")\n   31         )\n   32         print(\"fvg test time: \", time.time() - start_time)\n   33         pd.testing.assert_frame_equal(fvg_data, fvg_result_data, check_dtype=False)\n   34 \n   35     def test_fvg_consecutive(self):\n   36         start_time = time.time()\n   37   "
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "tests"
+   },
+   "result": "generate_gif.py\ntest.gif\ntest_data/\nunit_tests.py"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "tests/test_data"
+   },
+   "result": "EURUSD/"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_data/EURUSD",
+    "start": 1,
+    "end": 10
+   },
+   "result": "error: no such file tests/test_data/EURUSD"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "tests/test_data/EURUSD"
+   },
+   "result": "EURUSD_15M.csv\nbos_choch_result_data.csv\nfvg_consecutive_result_data.csv\nfvg_result_data.csv\nliquidity_result_data.csv\nob_result_data.csv\nprevious_high_low_result_data_1D.csv\nprevious_high_low_result_data_4h.csv\nprevious_high_low_result_data_W.csv\nretracements_result_data.csv\nsessions_result_data.csv\nswing_highs_lows_result_data.csv"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 28185,
+  "completion_tokens": 704,
+  "seconds": 3.875464062206447,
+  "parse_failures": 0
+ },
+ "seconds": 3.9
+}

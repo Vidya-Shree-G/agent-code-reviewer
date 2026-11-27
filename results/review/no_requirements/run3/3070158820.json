@@ -1,0 +1,115 @@
+{
+ "pr_id": 3070158820,
+ "repository": "Blaizzy/mlx-vlm",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_requirements",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "complexity": {
+  "cc_head": 176,
+  "cc_base": 176,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "mlx_vlm/utils.py",
+    "function": "load_model",
+    "line": 147,
+    "end_line": 237,
+    "complexity": 5,
+    "before": 5,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "mlx_vlm/utils.py",
+    "function": "load",
+    "line": 289,
+    "end_line": 335,
+    "complexity": 3,
+    "before": 3,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 5
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 280,
+    "end": 330
+   },
+   "result": "mlx_vlm/utils.py lines 280-330 of 1312\n  280                 and m.weight.shape[-1] % 64 == 0\n  281                 and f\"{p}.scales\" in weights\n  282             )\n  283         else:\n  284             return (\n  285                 lambda _, m: hasattr(m, \"to_quantized\") and m.weight.shape[-1] % 64 == 0\n  286             )\n  287 \n  288 \n  289 def load(\n  290     path_or_hf_repo: str,\n  291     adapter_path: Optional[str] = None,\n  292     lazy: bool = False,\n  293     revision: Optional[str] = None,\n  294     **kwargs,\n  295 ) -> Tuple[nn.Module, Union[PreTrainedTokenizer, PreTrainedTokenizerFast]]:\n  296     \"\"\"\n  297     Load the model and tokenizer from a given path or a huggingface repository.\n  298 \n  299     Args:\n  300         path_or_hf_repo (Path): The path or the huggingface repository to load the model from.\n  301         tokenizer_config (dict, optional): Configuration parameters specifically for the tokenizer.\n  302             Defaults to an empty dictionary.\n  303         adapter_path (str, optional): Path to the LoRA adapters. If provided, applies LoRA layers\n  304             to the model. Default: ``None``.\n  305         lazy (bool): If False eval the model parameters to make sure they are\n  306             loaded in memory before returning, otherwise they will be loaded\n  307             when needed. Default: ``False``\n  308         revision (str, optional): A revision id which can be a branch name,\n  309             a tag, or a commit hash. Default: ``No"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "mlx_vlm/utils.py",
+    "start": 130,
+    "end": 170
+   },
+   "result": "mlx_vlm/utils.py lines 130-170 of 1312\n  130             snapshot_download(\n  131                 repo_id=path_or_hf_repo,\n  132                 revision=revision,\n  133                 allow_patterns=[\n  134                     \"*.json\",\n  135                     \"*.safetensors\",\n  136                     \"*.py\",\n  137                     \"*.model\",\n  138                     \"*.tiktoken\",\n  139                     \"*.txt\",\n  140                 ],\n  141                 resume_download=True,\n  142             )\n  143         )\n  144     return model_path\n  145 \n  146 \n  147 def load_model(model_path: Path, lazy: bool = False, **kwargs) -> nn.Module:\n  148     \"\"\"\n  149     Load and initialize the model from a given path.\n  150 \n  151     Args:\n  152         model_path (Path): The path to load the model from.\n  153         lazy (bool): If False eval the model parameters to make sure they are\n  154             loaded in memory before returning, otherwise they will be loaded\n  155             when needed. Default: ``False``\n  156         revision (str, optional): A revision id which can be a branch name,\n  157             a tag, or a commit hash. Default: ``None``.\n  158 \n  159     Returns:\n  160         nn.Module: The loaded and initialized model.\n  161 \n  162     Raises:\n  163         FileNotFoundError: If the weight files (.safetensors) are not found.\n  164         ValueError: If the model class or args class are not found or cannot be instantiated.\n  165     \"\"\"\n  166     co"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "mlx_vlm/utils.py",
+   "line": 317,
+   "quote": "model_path = get_model_path(path_or_hf_repo, revision=revision)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Revision argument not passed to get_model_path",
+   "explanation": "The PR correctly addresses the issue where the revision argument was not being passed to get_model_path. The fix ensures that when load() is called with a revision parameter, it's properly forwarded to get_model_path(). This resolves the linked issue #324 where the revision argument wasn't being used during model download.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 317,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code shows the load() function now correctly passes the revision parameter to get_model_path() on line 317. The function signature includes revision as a parameter, and it's forwarded to get_model_path(). This fixes the issue where revision wasn't being used during model download."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "mlx_vlm/utils.py",
+   "line": 317,
+   "quote": "model_path = get_model_path(path_or_hf_repo, revision=revision)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Revision argument not passed to get_model_path",
+   "explanation": "The PR correctly addresses the issue where the revision argument was not being passed to get_model_path. The fix ensures that when load() is called with a revision parameter, it's properly forwarded to get_model_path(). This resolves the linked issue #324 where the revision argument wasn't being used during model download.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 317,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code shows the load() function now correctly passes the revision parameter to get_model_path() on line 317. The function signature includes revision as a parameter, and it's forwarded to get_model_path(). This fixes the issue where revision wasn't being used during model download."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 13170,
+  "completion_tokens": 847,
+  "seconds": 4.2147643191274256,
+  "parse_failures": 0
+ },
+ "seconds": 4.2
+}

@@ -1,0 +1,324 @@
+{
+ "pr_id": 3135847691,
+ "repository": "AgentOps-AI/tokencost",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_execution",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Fetch latest pricing data directly from OpenRouter",
+    "source": "body",
+    "quote": "fetch latest pricing data directly from OpenRouter"
+   },
+   {
+    "text": "Update docs and refresh script to reflect new pricing source",
+    "source": "body",
+    "quote": "update docs and refresh script to reflect new source"
+   },
+   {
+    "text": "Note that OPENROUTER_API_KEY is optional",
+    "source": "body",
+    "quote": "note that `OPENROUTER_API_KEY` is optional"
+   },
+   {
+    "text": "Bump version to 0.1.24",
+    "source": "body",
+    "quote": "bump version to 0.1.24"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Fetch latest pricing data directly from OpenRouter",
+     "source": "body",
+     "quote": "fetch latest pricing data directly from OpenRouter"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The code now fetches pricing data directly from OpenRouter by updating the PRICES_URL to 'https://openrouter.ai/api/v1/models' and adding logic to include the OPENROUTER_API_KEY in the request headers if it's set.",
+    "evidence": {
+     "path": "tokencost/constants.py",
+     "line": 30,
+     "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\""
+    }
+   },
+   {
+    "requirement": {
+     "text": "Update docs and refresh script to reflect new pricing source",
+     "source": "body",
+     "quote": "update docs and refresh script to reflect new source"
+    },
+    "id": 2,
+    "status": "satisfied",
+    "reason": "The code has been updated to reflect the new pricing source by changing the PRICES_URL and modifying the fetch_costs function to include the OPENROUTER_API_KEY in the request headers.",
+    "evidence": {
+     "path": "tokencost/constants.py",
+     "line": 41,
+     "quote": "headers = {}"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Note that OPENROUTER_API_KEY is optional",
+     "source": "body",
+     "quote": "note that `OPENROUTER_API_KEY` is optional"
+    },
+    "id": 3,
+    "status": "satisfied",
+    "reason": "The code includes a comment indicating that OPENROUTER_API_KEY is optional and that static data is used as a fallback when the request fails.",
+    "evidence": {
+     "path": "tokencost/constants.py",
+     "line": 27,
+     "quote": "# Endpoint to fetch the latest model information from OpenRouter."
+    }
+   },
+   {
+    "requirement": {
+     "text": "Bump version to 0.1.24",
+     "source": "body",
+     "quote": "bump version to 0.1.24"
+    },
+    "id": 4,
+    "status": "unclear",
+    "reason": "The provided code does not contain any version bumping logic or version string updates. The requirement to bump version to 0.1.24 cannot be assessed from the given code changes.",
+    "evidence": null
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 22,
+  "cc_base": 21,
+  "cc_delta": 1,
+  "functions": [
+   {
+    "file": "tokencost/constants.py",
+    "function": "fetch_costs",
+    "line": 33,
+    "end_line": 52,
+    "complexity": 3,
+    "before": 2,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "tokencost/constants.py",
+    "function": "update_token_costs",
+    "line": 56,
+    "end_line": 67,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/constants.py",
+    "start": 1,
+    "end": 120
+   },
+   "result": "tokencost/constants.py lines 1-103 of 103\n    1 import os\n    2 import json\n    3 import aiohttp\n    4 import asyncio\n    5 import logging\n    6 \n    7 logger = logging.getLogger(__name__)\n    8 \n    9 \"\"\"\n   10 Prompt (aka context) tokens are based on number of words + other chars (eg spaces and punctuation) in input.\n   11 Completion tokens are similarly based on how long chatGPT's response is.\n   12 Prompt tokens + completion tokens = total tokens.\n   13 The max total limit is typically 1 more than the prompt token limit, so there's space for at least one completion token.\n   14 \n   15 You can use ChatGPT's webapp (which uses their tiktoken repo) to see how many tokens your phrase is:\n   16 https://platform.openai.com/tokenizer\n   17 \n   18 Note: When asking follow-up questions, everything above and including your follow-up question\n   19 is considered a prompt (for the purpose of context) and will thus cost prompt tokens.\n   20 \"\"\"\n   21 \n   22 # How to read TOKEN_COSTS:\n   23 # Each prompt token costs __ USD per token.\n   24 # Each completion token costs __ USD per token.\n   25 # Max prompt limit of each model is __ tokens.\n   26 \n   27 # Endpoint to fetch the latest model information from OpenRouter.\n   28 # ``OPENROUTER_API_KEY`` may optionally be set for authentication. The static\n   29 # ``model_prices.json`` data is used as a fallback when the request fails.\n   30 PRICES_URL = \"https://openrouter.ai/api/v1/models\"\n   31 \n   32 \n   33 async def fetch_costs():\n   34  "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "TOKEN_COSTS.*update",
+    "code": "tokencost/constants.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "update_token_costs"
+   },
+   "result": "tokencost/__init__.py:9: from .constants import TOKEN_COSTS_STATIC, TOKEN_COSTS, update_token_costs, refresh_prices\ntokencost/constants.py:56: async def update_token_costs():\ntokencost/constants.py:71: \"\"\"Synchronous wrapper for update_token_costs that optionally writes to model_prices.json.\"\"\"\ntokencost/constants.py:74: updated_costs = asyncio.run(update_token_costs())\ntokencost/constants.py:100: asyncio.run(update_token_costs())"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/model_prices.json",
+    "start": 1,
+    "end": 50
+   },
+   "result": "tokencost/model_prices.json lines 1-50 of 16007\n    1 {\n    2     \"gpt-4\": {\n    3         \"max_tokens\": 4096,\n    4         \"max_input_tokens\": 8192,\n    5         \"max_output_tokens\": 4096,\n    6         \"input_cost_per_token\": 3e-05,\n    7         \"output_cost_per_token\": 6e-05,\n    8         \"litellm_provider\": \"openai\",\n    9         \"mode\": \"chat\",\n   10         \"supports_function_calling\": true,\n   11         \"supports_prompt_caching\": true,\n   12         \"supports_system_messages\": true,\n   13         \"supports_tool_choice\": true\n   14     },\n   15     \"gpt-4o\": {\n   16         \"max_tokens\": 16384,\n   17         \"max_input_tokens\": 128000,\n   18         \"max_output_tokens\": 16384,\n   19         \"input_cost_per_token\": 2.5e-06,\n   20         \"output_cost_per_token\": 1e-05,\n   21         \"input_cost_per_token_batches\": 1.25e-06,\n   22         \"output_cost_per_token_batches\": 5e-06,\n   23         \"cache_read_input_token_cost\": 1.25e-06,\n   24         \"litellm_provider\": \"openai\",\n   25         \"mode\": \"chat\",\n   26         \"supports_pdf_input\": true,\n   27         \"supports_function_calling\": true,\n   28         \"supports_parallel_function_calling\": true,\n   29         \"supports_response_schema\": true,\n   30         \"supports_vision\": true,\n   31         \"supports_prompt_caching\": true,\n   32         \"supports_system_messages\": true,\n   33         \"supports_tool_choice\": true\n   34     },\n   35     \"gpt-4o-audio-preview\": {\n   36         \"max_tokens\": 16384,\n   37       "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "sample_spec"
+   },
+   "result": "tokencost/constants.py:61: # Safely remove 'sample_spec' if it exists\ntokencost/constants.py:63: TOKEN_COSTS.pop(\"sample_spec\", None)"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tokencost/__init__.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "tokencost/__init__.py lines 1-9 of 9\n    1 from .costs import (\n    2     count_message_tokens,\n    3     count_string_tokens,\n    4     calculate_completion_cost,\n    5     calculate_prompt_cost,\n    6     calculate_all_costs_and_tokens,\n    7     calculate_cost_by_tokens,\n    8 )\n    9 from .constants import TOKEN_COSTS_STATIC, TOKEN_COSTS, update_token_costs, refresh_prices"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "fetch_costs"
+   },
+   "result": "tokencost/constants.py:33: async def fetch_costs():\ntokencost/constants.py:60: fetched_costs = await fetch_costs()"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model_prices.json"
+   },
+   "result": "README.md:122: Units denominated in USD. All prices can be located in `model_prices.json`.\npyproject.toml:9: tokencost = [\"model_prices.json\"]\ntokencost/constants.py:29: # ``model_prices.json`` data is used as a fallback when the request fails.\ntokencost/constants.py:71: \"\"\"Synchronous wrapper for update_token_costs that optionally writes to model_prices.json.\"\"\"\ntokencost/constants.py:78: file_path = os.path.join(os.path.dirname(__file__), \"model_prices.json\")\ntokencost/constants.py:90: with open(os.path.join(os.path.dirname(__file__), \"model_prices.json\"), \"r\") as f:\ntokencost.egg-info/SOURCES.txt:9: tokencost/model_prices.json\nupdate_prices.py:7: # Update model_prices.json with the latest costs from OpenRouter\nupdate_prices.py:34: with open(\"tokencost/model_prices.json\", \"r\") as f:\nupdate_prices.py:39: print(\"Updating model_prices.json\")\nupdate_prices.py:40: with open(\"tokencost/model_prices.json\", \"w\") as f:\nupdate_prices.py:44: with open(\"tokencost/model_prices.json\", \"r\") as f:\nupdate_prices.py:58: print(\"Adding 'openai/' pre-fixed models to model_prices.json\")\nupdate_prices.py:59: with open(\"tokencost/model_prices.json\", \"w\") as f:"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "update_prices.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "update_prices.py lines 1-50 of 140\n    1 import pandas as pd\n    2 import tokencost\n    3 from decimal import Decimal\n    4 import json\n    5 import re\n    6 \n    7 # Update model_prices.json with the latest costs from OpenRouter\n    8 print(\"Fetching latest prices...\")\n    9 tokencost.refresh_prices(write_file=False)\n   10 \n   11 \n   12 def diff_dicts(dict1, dict2):\n   13     # Filter out keys from dict1 that start with 'openai/'\n   14     dict1_filtered = {k: v for k, v in dict1.items() if not k.startswith('openai/')}\n   15     \n   16     diff_keys_initial = dict1_filtered.keys() ^ dict2.keys()\n   17     diff_keys = {k for k in diff_keys_initial if not k.startswith('openai/')}\n   18     differences = {k: (dict1_filtered.get(k), dict2.get(k)) for k in diff_keys}\n   19     differences.update(\n   20         {k: (dict1_filtered[k], dict2[k]) for k in dict1_filtered if k in dict2 and dict1_filtered[k] != dict2[k]}\n   21     )\n   22 \n   23     if differences:\n   24         print(\"Differences found:\")\n   25         for key, (val1, val2) in differences.items():\n   26             print(f\"{key}: {val1} != {val2}\")\n   27     else:\n   28         print(\"No differences found.\")\n   29 \n   30     return bool(differences)\n   31 \n   32 \n   33 # Load the current file for comparison\n   34 with open(\"tokencost/model_prices.json\", \"r\") as f:\n   35     model_prices = json.load(f)\n   36 \n   37 # Compare the refreshed TOKEN_COSTS with the file, ignoring \"openai/\" keys\n   38 if diff_dicts(model_pric"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 60,
+   "quote": "fetched_costs = await fetch_costs()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect fallback behavior",
+   "explanation": "The code documentation states that static `model_prices.json` data is used as a fallback when the request fails. However, the current implementation doesn't properly handle the case where fetch_costs() fails and returns an empty or invalid structure. The fallback mechanism should ensure that the static prices are used when the API call fails, but the current code doesn't implement this correctly.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "When fetch_costs() fails in update_token_costs(), the exception is caught and re-raised. The refresh_prices() function then catches this exception and returns the static TOKEN_COSTS as a fallback. However, the code doesn't actually populate TOKEN_COSTS with static data before the API call, so the fallback returns empty data."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 62,
+   "quote": "TOKEN_COSTS.update(fetched_costs)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect data structure handling",
+   "explanation": "The code assumes that `fetched_costs` from OpenRouter's API is a flat dictionary that can be directly updated into `TOKEN_COSTS`. However, OpenRouter's API returns a structure with a 'data' field containing the actual model information, not a direct mapping. This will cause the update to fail or behave incorrectly, as the structure is different from the expected LiteLLM format. The code needs to extract the 'data' field from the response before updating.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 62,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code fetches pricing data from OpenRouter's API asynchronously. It extracts the 'data' field from the response (which contains model information) and updates TOKEN_COSTS with it. The code assumes the API returns a flat dictionary structure, but OpenRouter's API actually returns a nested structure with a 'data' field."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 60,
+   "quote": "fetched_costs = await fetch_costs()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect fallback behavior",
+   "explanation": "The code documentation states that static `model_prices.json` data is used as a fallback when the request fails. However, the current implementation doesn't properly handle the case where fetch_costs() fails and returns an empty or invalid structure. The fallback mechanism should ensure that the static prices are used when the API call fails, but the current code doesn't implement this correctly.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "When fetch_costs() fails in update_token_costs(), the exception is caught and re-raised. The refresh_prices() function then catches this exception and returns the static TOKEN_COSTS as a fallback. However, the code doesn't actually populate TOKEN_COSTS with static data before the API call, so the fallback returns empty data."
+  },
+  {
+   "type": "complexity",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary complexity in session creation",
+   "explanation": "The code creates a new aiohttp.ClientSession with headers and trust_env=True for each request. This is unnecessarily complex and could be simplified by creating a single session instance or using a more direct approach for header management. The session creation logic is more complex than needed for this use case.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46,
+   "verdict": "reject",
+   "llm_confidence": 80,
+   "verify_reason": "The code creates an aiohttp.ClientSession with headers and trust_env=True for each request to fetch pricing data from OpenRouter. It handles API key authentication optionally and makes a GET request to the PRICES_URL endpoint."
+  },
+  {
+   "type": "complexity",
+   "file": "tokencost/constants.py",
+   "line": 41,
+   "quote": "headers = {}",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary variable initialization",
+   "explanation": "The headers dictionary is initialized as empty and then conditionally populated with an Authorization header. This can be simplified by directly passing the headers dictionary to aiohttp.ClientSession() without the intermediate assignment, reducing complexity and potential for error.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 41,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code initializes an empty headers dictionary, then conditionally adds an Authorization header if an API key exists. It then passes this headers dictionary to aiohttp.ClientSession(). The claim suggests the initialization is unnecessary, but the code actually needs to conditionally build the headers dict based on the API key existence."
+  },
+  {
+   "type": "complexity",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Complex header handling",
+   "explanation": "The header handling logic adds complexity by requiring explicit checks for the API key and conditional header assignment. This could be simplified by using a more direct approach to header configuration or by leveraging aiohttp's built-in environment variable handling.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code fetches token costs from OpenRouter's API. It checks for an OPENROUTER_API_KEY environment variable and conditionally adds an Authorization header with a Bearer token if the key exists. Otherwise, it makes the request without authentication."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 19,
+  "prompt_tokens": 50726,
+  "completion_tokens": 3077,
+  "seconds": 15.579329272033647,
+  "parse_failures": 0
+ },
+ "seconds": 15.6
+}

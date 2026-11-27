@@ -1,0 +1,243 @@
+{
+ "pr_id": 3097537453,
+ "repository": "meilisearch/meilisearch-mcp",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "full",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Set default values for `limit` and `offset` parameters in `DocumentManager.get_documents`",
+    "source": "linked_issue",
+    "quote": "Issue #17: Add default limit and offset to get documents"
+   },
+   {
+    "text": "Set the default limit to 20 and offset to 0 in `DocumentManager.get_documents`",
+    "source": "linked_issue",
+    "quote": "To avoid errors like the one below, we could have the default limit of 20 and offset 0."
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Set default values for `limit` and `offset` parameters in `DocumentManager.get_documents`",
+     "source": "linked_issue",
+     "quote": "Issue #17: Add default limit and offset to get documents"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The default values for `limit` and `offset` parameters in `DocumentManager.get_documents` have been set as required.",
+    "evidence": {
+     "path": "src/meilisearch_mcp/documents.py",
+     "line": 14,
+     "quote": "offset: Optional[int] = 0,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Set the default limit to 20 and offset to 0 in `DocumentManager.get_documents`",
+     "source": "linked_issue",
+     "quote": "To avoid errors like the one below, we could have the default limit of 20 and offset 0."
+    },
+    "id": 2,
+    "status": "satisfied",
+    "reason": "The default limit is set to 20 and offset to 0 in `DocumentManager.get_documents` as specified.",
+    "evidence": {
+     "path": "src/meilisearch_mcp/documents.py",
+     "line": 14,
+     "quote": "offset: Optional[int] = 0,"
+    }
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 18,
+  "cc_base": 15,
+  "cc_delta": 3,
+  "functions": [
+   {
+    "file": "src/meilisearch_mcp/documents.py",
+    "function": "DocumentManager.get_documents",
+    "line": 11,
+    "end_line": 30,
+    "complexity": 5,
+    "before": 2,
+    "delta": 3,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/documents.py"
+   },
+   "result": "src/meilisearch_mcp/documents.py lines 1-91 of 91\n    1 from typing import Dict, Any, List, Optional, Union\n    2 from meilisearch import Client\n    3 \n    4 \n    5 class DocumentManager:\n    6     \"\"\"Manage documents within Meilisearch indexes\"\"\"\n    7 \n    8     def __init__(self, client: Client):\n    9         self.client = client\n   10 \n   11     async def get_documents(\n   12         self,\n   13         index_uid: str,\n   14         offset: Optional[int] = 0,\n   15         limit: Optional[int] = 20,\n   16         fields: Optional[List[str]] = None,\n   17     ) -> Dict[str, Any]:\n   18         \"\"\"Get documents from an index\"\"\"\n   19         try:\n   20             index = self.client.index(index_uid)\n   21             params = {\n   22                 \"offset\": offset if offset is not None else 0,\n   23                 \"limit\": limit if limit is not None else 20,\n   24             }\n   25             if fields is not None:\n   26                 params[\"fields\"] = fields\n   27 \n   28             return index.get_documents(params)\n   29         except Exception as e:\n   30             raise Exception(f\"Failed to get documents: {str(e)}\")\n   31 \n   32     async def get_document(\n   33         self, index_uid: str, document_id: Union[str, int]\n   34     ) -> Dict[str, Any]:\n   35         \"\"\"Get a single document\"\"\"\n   36         try:\n   37             index = self.client.index(index_uid)\n   38             return index.get_document(document_id)\n   39         except Exception as "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_documents",
+    "code": "src/meilisearch_mcp/*.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_documents",
+    "start": 1,
+    "end": 100
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "src"
+   },
+   "result": "meilisearch_mcp.egg-info/\nmeilisearch_mcp/"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/__init__.py"
+   },
+   "result": "src/meilisearch_mcp/__init__.py lines 1-0 of 0\n"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "DocumentManager"
+   },
+   "result": "src/meilisearch_mcp/client.py:6: from .documents import DocumentManager\nsrc/meilisearch_mcp/client.py:25: self.documents = DocumentManager(self.client)\nsrc/meilisearch_mcp/documents.py:5: class DocumentManager:"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_documents.*test"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/client.py"
+   },
+   "result": "src/meilisearch_mcp/client.py lines 1-120 of 124\n    1 import httpx\n    2 from meilisearch import Client\n    3 from typing import Optional, Dict, Any, List\n    4 \n    5 from .indexes import IndexManager\n    6 from .documents import DocumentManager\n    7 from .tasks import TaskManager\n    8 from .settings import SettingsManager\n    9 from .keys import KeyManager\n   10 from .logging import MCPLogger\n   11 from .monitoring import MonitoringManager\n   12 \n   13 logger = MCPLogger()\n   14 \n   15 \n   16 class MeilisearchClient:\n   17     def __init__(\n   18         self, url: str = \"http://localhost:7700\", api_key: Optional[str] = None\n   19     ):\n   20         \"\"\"Initialize Meilisearch client\"\"\"\n   21         self.url = url\n   22         self.api_key = api_key\n   23         self.client = Client(url, api_key)\n   24         self.indexes = IndexManager(self.client)\n   25         self.documents = DocumentManager(self.client)\n   26         self.settings = SettingsManager(self.client)\n   27         self.tasks = TaskManager(self.client)\n   28         self.keys = KeyManager(self.client)\n   29         self.monitoring = MonitoringManager(self.client)\n   30 \n   31     async def health_check(self) -> bool:\n   32         \"\"\"Check if Meilisearch is healthy\"\"\"\n   33         try:\n   34             response = self.client.health()\n   35             return response.get(\"status\") == \"available\"\n   36         except Exception:\n   37             return False\n   38 \n   39     async def get_version(self"
+  }
+ ],
+ "findings": [
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 22,
+   "quote": "            \"offset\": offset if offset is not None else 0,",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "The code now checks if offset is None and provides a default, but since the function signature already provides defaults (0), this check is redundant. The same applies to limit. This introduces unnecessary complexity and potential for confusion, as the default values are already handled at the function signature level.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values for offset=0 and limit=20 in the function signature. Inside the function, it redundantly checks if these values are None and provides defaults again. This double default handling is unnecessary since the parameters already have defaults from the signature."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 14,
+   "quote": "offset: Optional[int] = 0",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Inconsistent default value type annotation",
+   "explanation": "The function signature shows offset as Optional[int] = 0, but the actual implementation uses offset if offset is not None else 0. This creates inconsistency where the default value of 0 is not actually None, but the type annotation suggests it could be None. This could be confusing for developers and potentially lead to unexpected behavior if someone explicitly passes None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 14,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values for offset=0 and limit=20 in the function signature, but the implementation uses 'if offset is not None else 0' which would never execute because the default is already 0. The type annotation says Optional[int] but the default value is never None."
+  },
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 21,
+   "quote": "params = {\"offset\": offset if offset is not None else 0, \"limit\": limit if limit is not None else 20,}",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Redundant None checking",
+   "explanation": "The code performs explicit None checking for offset and limit values that are already assigned default values of 0 and 20 respectively. Since the parameters now have default values, the None checks are redundant and make the code more complex than necessary. The original code was simpler and more direct.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  },
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 22,
+   "quote": "            \"offset\": offset if offset is not None else 0,",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "The code now checks if offset is None and provides a default, but since the function signature already provides defaults (0), this check is redundant. The same applies to limit. This introduces unnecessary complexity and potential for confusion, as the default values are already handled at the function signature level.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values for offset=0 and limit=20 in the function signature. Inside the function, it redundantly checks if these values are None and provides defaults again. This double default handling is unnecessary since the parameters already have defaults from the signature."
+  },
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 23,
+   "quote": "            \"limit\": limit if limit is not None else 20,",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "Similar to the offset check, the limit check is redundant because the function signature already provides default values. This creates unnecessary complexity and makes the code harder to maintain.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 23,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values for offset and limit parameters in the function signature (lines 14-15). However, it then uses redundant conditional logic in lines 22-23 to check if these values are None and provide defaults again. This is unnecessary because Python's default parameter values are already applied when the function is called without these arguments."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 16,
+  "prompt_tokens": 28167,
+  "completion_tokens": 2220,
+  "seconds": 11.070291977608576,
+  "parse_failures": 0
+ },
+ "seconds": 11.1
+}

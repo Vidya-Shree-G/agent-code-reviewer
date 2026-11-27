@@ -1,0 +1,119 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 1,
+    "end": 30
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 1-30 of 50\n    1 name: Add verion tag and Publish to PyPI\n    2 \n    3 on:\n    4   push:\n    5     branches: [ \"main\" ]\n    6     tags: [ \"v*\" ]\n    7 \n    8 jobs:\n    9   tag:\n   10     runs-on: ubuntu-latest\n   11     steps:\n   12       # set version\n   13       - uses: actions/checkout@v4\n   14       - name: Get version from setuptools_scm\n   15         id: version\n   16         run: |\n   17           python -m pip install setuptools_scm\n   18           echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT\n   19 \n   20       # tag\n   21       - name: Bump version and push tag\n   22         id: tag_version\n   23         uses: mathieudutour/github-tag-action@v6.1\n   24         with:\n   25           github_token: ${{ secrets.GITHUB_TOKEN }}\n   26           custom_tag: ${{ steps.version.outputs.version }}\n   27 \n   28   build-and-publish:\n   29     needs: tag\n   30     runs-on: ubuntu-latest"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 30,
+    "end": 60
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 30-50 of 50\n   30     runs-on: ubuntu-latest\n   31     permissions:\n   32       id-token: write\n   33 \n   34     steps:\n   35       # build\n   36       - uses: actions/checkout@v4\n   37       - uses: actions/setup-python@v5\n   38         with:\n   39           python-version: '3.10'\n   40       - name: Install Python Dependencies\n   41         run: |\n   42           python -m pip install --upgrade pip\n   43           pip install -r requirements.txt\n   44 \n   45       # build\n   46       - name: Execute publishing\n   47         run: make build\n   48 \n   49       # publish\n   50       - uses: pypa/gh-action-pypi-publish@release/v1"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_workflow_trigger.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "tests/test_workflow_trigger.py lines 1-17 of 17\n    1 from pathlib import Path\n    2 import yaml\n    3 \n    4 \n    5 def test_tag_publish_workflow_trigger():\n    6     path = Path(__file__).resolve().parents[1] / \".github\" / \"workflows\" / \"tag-and-publish.yml\"\n    7     with open(path, encoding=\"utf-8\") as f:\n    8         data = yaml.safe_load(f)\n    9 \n   10     trigger = data.get(\"on\") or data.get(True)\n   11     assert trigger is not None\n   12     assert \"push\" in trigger\n   13     push = trigger[\"push\"]\n   14     assert \"tags\" in push\n   15     assert \"v*\" in push[\"tags\"]\n   16 \n   17 "
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now uses setuptools_scm to get the version, but the previous implementation used a VERSION file. This change might not be compatible with the existing project structure or versioning strategy, potentially causing version mismatches or build failures if the setuptools_scm configuration is not properly set up in the repository.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "defect",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Potential YAML parsing issue",
+   "explanation": "The test uses a fragile approach to extract the trigger configuration from YAML. The pattern `data.get('on') or data.get(True)` might not correctly handle all valid YAML structures for GitHub workflow triggers, potentially causing the test to fail even when the workflow is correctly configured.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now uses setuptools_scm to get the version, but the previous implementation used a VERSION file. This change might not be compatible with the existing project structure or versioning strategy, potentially causing version mismatches or build failures if the setuptools_scm configuration is not properly set up in the repository.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "defect",
+   "file": "tests/test_workflow_trigger.py",
+   "line": 10,
+   "quote": "trigger = data.get(\"on\") or data.get(True)",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Potential YAML parsing issue",
+   "explanation": "The test uses a fragile approach to extract the trigger configuration from YAML. The pattern `data.get('on') or data.get(True)` might not correctly handle all valid YAML structures for GitHub workflow triggers, potentially causing the test to fail even when the workflow is correctly configured.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 10
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 5,
+  "prompt_tokens": 9375,
+  "completion_tokens": 703,
+  "seconds": 3.3087549479678273,
+  "parse_failures": 0
+ },
+ "seconds": 3.3
+}

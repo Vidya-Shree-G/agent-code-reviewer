@@ -1,0 +1,97 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 70,
+    "end": 85
+   },
+   "result": "statemachine/statemachine.py lines 70-85 of 315\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 480,
+    "end": 510
+   },
+   "result": "tests/test_statemachine.py lines 480-505 of 505\n  480             match=r\"have no path to a final state: \\['producing'\\]\",\n  481         ):\n  482 \n  483             class TrapStateMachine(StateMachine):\n  484                 started = State(initial=True)\n  485                 closed = State(final=True)\n  486                 producing = State()\n  487 \n  488                 start = started.to(producing)\n  489                 close = started.to(closed)\n  490                 add_job = producing.to.itself(internal=True)\n  491 \n  492 \n  493 def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n  494     class FalseyModel(MyModel):\n  495         def __bool__(self):\n  496             return False\n  497 \n  498     model = FalseyModel()\n  499     machine = campaign_machine(model)\n  500 \n  501     assert machine.model is model\n  502     assert model.state == \"draft\"\n  503 \n  504     machine.produce()\n  505     assert model.state == \"producing\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model.*if.*else.*Model",
+    "code": "python"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model if model else Model"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model if.*is not None"
+   },
+   "result": "statemachine/statemachine.py:78: self.model = model if model is not None else Model()"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "statemachine/statemachine.py lines 1-30 of 315\n    1 import warnings\n    2 from inspect import isawaitable\n    3 from typing import TYPE_CHECKING\n    4 from typing import Any\n    5 from typing import Dict\n    6 from typing import List\n    7 \n    8 from .callbacks import SPECS_ALL\n    9 from .callbacks import SPECS_SAFE\n   10 from .callbacks import CallbacksRegistry\n   11 from .callbacks import SpecReference\n   12 from .dispatcher import Listener\n   13 from .dispatcher import Listeners\n   14 from .engines.async_ import AsyncEngine\n   15 from .engines.sync import SyncEngine\n   16 from .event import BoundEvent\n   17 from .event_data import TriggerData\n   18 from .exceptions import InvalidDefinition\n   19 from .exceptions import InvalidStateValue\n   20 from .exceptions import TransitionNotAllowed\n   21 from .factory import StateMachineMetaclass\n   22 from .graph import iterate_states_and_transitions\n   23 from .i18n import _\n   24 from .model import Model\n   25 from .utils import run_async_from_sync\n   26 \n   27 if TYPE_CHECKING:\n   28     from .event import Event\n   29     from .state import State\n   30 "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/model.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "statemachine/model.py lines 1-7 of 7\n    1 class Model:\n    2     def __init__(self):\n    3         self.state = None\n    4         \"\"\"Holds the current :ref:`state` value of the :ref:`StateMachine`.\"\"\"\n    5 \n    6     def __repr__(self):\n    7         return f\"Model(state={self.state})\""
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "tests/test_statemachine.py lines 1-30 of 505\n    1 import pytest\n    2 \n    3 from statemachine import State\n    4 from statemachine import StateMachine\n    5 from statemachine import exceptions\n    6 from tests.models import MyModel\n    7 \n    8 \n    9 def test_machine_repr(campaign_machine):\n   10     model = MyModel()\n   11     machine = campaign_machine(model)\n   12     assert (\n   13         repr(machine) == \"CampaignMachine(model=MyModel({'state': 'draft'}), \"\n   14         \"state_field='state', current_state='draft')\"\n   15     )\n   16 \n   17 \n   18 def test_machine_should_be_at_start_state(campaign_machine):\n   19     model = MyModel()\n   20     machine = campaign_machine(model)\n   21 \n   22     assert [s.value for s in campaign_machine.states] == [\n   23         \"draft\",\n   24         \"producing\",\n   25         \"closed\",\n   26     ]\n   27     assert [t.name for t in campaign_machine.events] == [\n   28         \"add_job\",\n   29         \"produce\",\n   30         \"deliver\","
+  }
+ ],
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 10,
+  "prompt_tokens": 15610,
+  "completion_tokens": 1258,
+  "seconds": 5.989252852508798,
+  "parse_failures": 0
+ },
+ "seconds": 6.0
+}

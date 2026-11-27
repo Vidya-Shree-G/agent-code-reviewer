@@ -1,0 +1,120 @@
+{
+ "pr_id": 3135847691,
+ "repository": "AgentOps-AI/tokencost",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect API endpoint for pricing data",
+   "explanation": "The PR states it's fixing OpenRouter pricing source, but the new endpoint https://openrouter.ai/api/v1/models returns a list of available models rather than pricing information. The original LiteLLM endpoint contained pricing data, but OpenRouter's model list endpoint doesn't provide the same pricing structure. This will likely cause the pricing data to be incomplete or incorrect.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Missing error handling for API failures",
+   "explanation": "While the code attempts to fetch data from OpenRouter, there's no explicit error handling for cases where the API returns non-200 status codes or fails to return valid JSON. The fallback mechanism mentioned in the comment may not work properly if the API response structure is different from what's expected.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 57,
+   "quote": "\"Update :data:`TOKEN_COSTS` with the latest prices from OpenRouter.\"",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Inaccurate documentation of function behavior",
+   "explanation": "The docstring claims to update prices from OpenRouter, but as noted above, the OpenRouter endpoint doesn't provide pricing data in the expected format. The function will likely not populate TOKEN_COSTS correctly, contradicting the stated requirement to fix the OpenRouter pricing source.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 57
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 30,
+   "quote": "PRICES_URL = \"https://openrouter.ai/api/v1/models\"",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect API endpoint for pricing data",
+   "explanation": "The PR states it's fixing OpenRouter pricing source, but the new endpoint https://openrouter.ai/api/v1/models returns a list of available models rather than pricing information. The original LiteLLM endpoint contained pricing data, but OpenRouter's model list endpoint doesn't provide the same pricing structure. This will likely cause the pricing data to be incomplete or incorrect.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 30
+  },
+  {
+   "type": "defect",
+   "file": "tokencost/constants.py",
+   "line": 46,
+   "quote": "async with aiohttp.ClientSession(headers=headers, trust_env=True) as session:",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Missing error handling for API failures",
+   "explanation": "While the code attempts to fetch data from OpenRouter, there's no explicit error handling for cases where the API returns non-200 status codes or fails to return valid JSON. The fallback mechanism mentioned in the comment may not work properly if the API response structure is different from what's expected.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 46
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "tokencost/constants.py",
+   "line": 57,
+   "quote": "\"Update :data:`TOKEN_COSTS` with the latest prices from OpenRouter.\"",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Inaccurate documentation of function behavior",
+   "explanation": "The docstring claims to update prices from OpenRouter, but as noted above, the OpenRouter endpoint doesn't provide pricing data in the expected format. The function will likely not populate TOKEN_COSTS correctly, contradicting the stated requirement to fix the OpenRouter pricing source.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 57
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 1368,
+  "completion_tokens": 459,
+  "seconds": 2.03462673490867,
+  "parse_failures": 0
+ },
+ "seconds": 2.0
+}

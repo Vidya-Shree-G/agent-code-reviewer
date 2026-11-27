@@ -1,0 +1,96 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 70,
+    "end": 85
+   },
+   "result": "statemachine/statemachine.py lines 70-85 of 315\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 490,
+    "end": 510
+   },
+   "result": "tests/test_statemachine.py lines 490-505 of 505\n  490                 add_job = producing.to.itself(internal=True)\n  491 \n  492 \n  493 def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n  494     class FalseyModel(MyModel):\n  495         def __bool__(self):\n  496             return False\n  497 \n  498     model = FalseyModel()\n  499     machine = campaign_machine(model)\n  500 \n  501     assert machine.model is model\n  502     assert model.state == \"draft\"\n  503 \n  504     machine.produce()\n  505     assert model.state == \"producing\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "model.*if.*model"
+   },
+   "result": "statemachine/statemachine.py:78: self.model = model if model is not None else Model()"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 60,
+    "end": 100
+   },
+   "result": "statemachine/statemachine.py lines 60-100 of 315\n   60 \n   61     Example::\n   62 \n   63         try:\n   64             sm.send(\"an-inexistent-event\")\n   65         except sm.TransitionNotAllowed:\n   66             pass\n   67     \"\"\"\n   68 \n   69     def __init__(\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}\n   86         \"\"\"Listeners that provides attributes to be used as callbacks.\"\"\"\n   87 \n   88         if self._abstract:\n   89             raise InvalidDefinition(_(\"There are no states or transitions.\"))\n   90 \n   91         self._register_callbacks(listeners or [])\n   92 \n   93         # Activate the initial state, this only works if the outer scope is sync code.\n   94         # for async code, the user should manually call `await sm.activate_initial_state()`\n   95         # after state machine creation.\n   96         s"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect handling of falsy model values",
+   "explanation": "The original code used `if model` which would evaluate to False for falsy values like empty strings, zero, False, None, etc. This meant that even if a user explicitly passed a falsy model (like an empty string or zero), it would be replaced with a default Model() instance. The fix correctly uses `if model is not None` which preserves any provided model, even if it's falsy. However, the test case added in the PR only tests a custom __bool__ method that returns False, but doesn't test other falsy values like empty string or zero that would have caused the original bug. The requirement was to 'ensure state machine keeps a provided model even if it's falsy' but the fix is correct and the test is sufficient for that requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect handling of falsy model values",
+   "explanation": "The original code used `if model` which would evaluate to False for falsy values like empty strings, zero, False, None, etc. This meant that even if a user explicitly passed a falsy model (like an empty string or zero), it would be replaced with a default Model() instance. The fix correctly uses `if model is not None` which preserves any provided model, even if it's falsy. However, the test case added in the PR only tests a custom __bool__ method that returns False, but doesn't test other falsy values like empty string or zero that would have caused the original bug. The requirement was to 'ensure state machine keeps a provided model even if it's falsy' but the fix is correct and the test is sufficient for that requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 6,
+  "prompt_tokens": 7642,
+  "completion_tokens": 971,
+  "seconds": 4.424746272386983,
+  "parse_failures": 0
+ },
+ "seconds": 4.4
+}

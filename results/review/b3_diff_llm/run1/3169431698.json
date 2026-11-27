@@ -1,0 +1,60 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect null check logic",
+   "explanation": "The change from `model if model else Model()` to `model if model is not None else Model()` is incorrect for the stated requirement. The original code was designed to handle falsy values (like empty strings, 0, False) as valid models, but the new code only checks for None. This breaks the requirement to 'ensure state machine keeps a provided model even if it's falsy' because a falsy model like `False` or `0` would now be replaced with a default Model(), which contradicts the stated requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect null check logic",
+   "explanation": "The change from `model if model else Model()` to `model if model is not None else Model()` is incorrect for the stated requirement. The original code was designed to handle falsy values (like empty strings, 0, False) as valid models, but the new code only checks for None. This breaks the requirement to 'ensure state machine keeps a provided model even if it's falsy' because a falsy model like `False` or `0` would now be replaced with a default Model(), which contradicts the stated requirement.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 663,
+  "completion_tokens": 204,
+  "seconds": 0.9396406051237136,
+  "parse_failures": 0
+ },
+ "seconds": 0.9
+}

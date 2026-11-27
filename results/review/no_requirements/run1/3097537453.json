@@ -1,0 +1,194 @@
+{
+ "pr_id": 3097537453,
+ "repository": "meilisearch/meilisearch-mcp",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_requirements",
+ "run": 1,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "complexity": {
+  "cc_head": 18,
+  "cc_base": 15,
+  "cc_delta": 3,
+  "functions": [
+   {
+    "file": "src/meilisearch_mcp/documents.py",
+    "function": "DocumentManager.get_documents",
+    "line": 11,
+    "end_line": 30,
+    "complexity": 5,
+    "before": 2,
+    "delta": 3,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/documents.py",
+    "start": 1,
+    "end": 35
+   },
+   "result": "src/meilisearch_mcp/documents.py lines 1-35 of 91\n    1 from typing import Dict, Any, List, Optional, Union\n    2 from meilisearch import Client\n    3 \n    4 \n    5 class DocumentManager:\n    6     \"\"\"Manage documents within Meilisearch indexes\"\"\"\n    7 \n    8     def __init__(self, client: Client):\n    9         self.client = client\n   10 \n   11     async def get_documents(\n   12         self,\n   13         index_uid: str,\n   14         offset: Optional[int] = 0,\n   15         limit: Optional[int] = 20,\n   16         fields: Optional[List[str]] = None,\n   17     ) -> Dict[str, Any]:\n   18         \"\"\"Get documents from an index\"\"\"\n   19         try:\n   20             index = self.client.index(index_uid)\n   21             params = {\n   22                 \"offset\": offset if offset is not None else 0,\n   23                 \"limit\": limit if limit is not None else 20,\n   24             }\n   25             if fields is not None:\n   26                 params[\"fields\"] = fields\n   27 \n   28             return index.get_documents(params)\n   29         except Exception as e:\n   30             raise Exception(f\"Failed to get documents: {str(e)}\")\n   31 \n   32     async def get_document(\n   33         self, index_uid: str, document_id: Union[str, int]\n   34     ) -> Dict[str, Any]:\n   35         \"\"\"Get a single document\"\"\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_documents",
+    "start": 1,
+    "end": 100
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "get_documents"
+   },
+   "result": "src/meilisearch_mcp/documents.py:11: async def get_documents(\nsrc/meilisearch_mcp/documents.py:28: return index.get_documents(params)\nsrc/meilisearch_mcp/server.py:321: documents = await self.meili_client.documents.get_documents("
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/server.py",
+    "start": 315,
+    "end": 325
+   },
+   "result": "src/meilisearch_mcp/server.py lines 315-325 of 530\n  315                         types.TextContent(\n  316                             type=\"text\", text=f\"Indexes:\\n{formatted_json}\"\n  317                         )\n  318                     ]\n  319 \n  320                 elif name == \"get-documents\":\n  321                     documents = await self.meili_client.documents.get_documents(\n  322                         arguments[\"indexUid\"],\n  323                         arguments.get(\"offset\"),\n  324                         arguments.get(\"limit\"),\n  325                     )"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "tests"
+   },
+   "result": "test_server.py"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_server.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "tests/test_server.py lines 1-9 of 9\n    1 import pytest\n    2 from src.meilisearch_mcp.server import create_server\n    3 \n    4 \n    5 def test_server_creation():\n    6     \"\"\"Test that we can create a server instance\"\"\"\n    7     server = create_server()\n    8     assert server is not None\n    9     assert server.meili_client is not None"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/server.py",
+    "start": 320,
+    "end": 330
+   },
+   "result": "src/meilisearch_mcp/server.py lines 320-330 of 530\n  320                 elif name == \"get-documents\":\n  321                     documents = await self.meili_client.documents.get_documents(\n  322                         arguments[\"indexUid\"],\n  323                         arguments.get(\"offset\"),\n  324                         arguments.get(\"limit\"),\n  325                     )\n  326                     return [\n  327                         types.TextContent(type=\"text\", text=f\"Documents: {documents}\")\n  328                     ]\n  329 \n  330                 elif name == \"add-documents\":"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "DocumentManager"
+   },
+   "result": "src/meilisearch_mcp/client.py:6: from .documents import DocumentManager\nsrc/meilisearch_mcp/client.py:25: self.documents = DocumentManager(self.client)\nsrc/meilisearch_mcp/documents.py:5: class DocumentManager:"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/meilisearch_mcp/client.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "src/meilisearch_mcp/client.py lines 1-30 of 124\n    1 import httpx\n    2 from meilisearch import Client\n    3 from typing import Optional, Dict, Any, List\n    4 \n    5 from .indexes import IndexManager\n    6 from .documents import DocumentManager\n    7 from .tasks import TaskManager\n    8 from .settings import SettingsManager\n    9 from .keys import KeyManager\n   10 from .logging import MCPLogger\n   11 from .monitoring import MonitoringManager\n   12 \n   13 logger = MCPLogger()\n   14 \n   15 \n   16 class MeilisearchClient:\n   17     def __init__(\n   18         self, url: str = \"http://localhost:7700\", api_key: Optional[str] = None\n   19     ):\n   20         \"\"\"Initialize Meilisearch client\"\"\"\n   21         self.url = url\n   22         self.api_key = api_key\n   23         self.client = Client(url, api_key)\n   24         self.indexes = IndexManager(self.client)\n   25         self.documents = DocumentManager(self.client)\n   26         self.settings = SettingsManager(self.client)\n   27         self.tasks = TaskManager(self.client)\n   28         self.keys = KeyManager(self.client)\n   29         self.monitoring = MonitoringManager(self.client)\n   30 "
+  }
+ ],
+ "findings": [
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 21,
+   "quote": "params = {\n                \"offset\": offset if offset is not None else 0,\n                \"limit\": limit if limit is not None else 20,\n            }",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "The code introduces conditional logic to handle None values for offset and limit, but these parameters are now defaulted to 0 and 20 respectively in the function signature. This conditional logic is redundant and adds complexity without benefit, as the parameters will never be None when passed to index.get_documents(). This makes the code harder to read and maintain unnecessarily.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values of 0 and 20 for offset and limit parameters in the function signature. The conditional logic on lines 22-23 checks if these values are None and provides fallbacks, but since they can never be None due to the defaults, this logic is redundant. The function passes these parameters directly to Meilisearch's get_documents method without any None checks."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 14,
+   "quote": "offset: Optional[int] = 0",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Inconsistent default value type annotation",
+   "explanation": "The function signature shows offset as Optional[int] = 0, but the default value 0 is not None. This creates inconsistency because the type annotation suggests that None is a valid value, but the default value is 0. This could confuse developers about whether None is actually a valid input or not. The function should either use Optional[int] = None or change the default to None and handle it properly in the implementation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 14,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code defines a DocumentManager class with a get_documents method that retrieves documents from a Meilisearch index. The method has offset and limit parameters with default values of 0 and 20 respectively. The type annotations show Optional[int] = 0, which is inconsistent because the default value is not None. However, the implementation correctly handles this by checking if the values are None before using them, so the actual behavior works as intended."
+  },
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 21,
+   "quote": "params = {\"offset\": offset if offset is not None else 0, \"limit\": limit if limit is not None else 20,}",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "The implementation uses conditional logic to check if offset and limit are None and then provide defaults. However, since the function signature now provides default values of 0 and 20 respectively, this conditional check is redundant. The code can simply use the parameters directly without checking for None, which makes the code simpler and less error-prone.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  },
+  {
+   "type": "complexity",
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 21,
+   "quote": "params = {\n                \"offset\": offset if offset is not None else 0,\n                \"limit\": limit if limit is not None else 20,\n            }",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary conditional logic for default values",
+   "explanation": "The code introduces conditional logic to handle None values for offset and limit, but these parameters are now defaulted to 0 and 20 respectively in the function signature. This conditional logic is redundant and adds complexity without benefit, as the parameters will never be None when passed to index.get_documents(). This makes the code harder to read and maintain unnecessarily.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code sets default values of 0 and 20 for offset and limit parameters in the function signature. The conditional logic on lines 22-23 checks if these values are None and provides fallbacks, but since they can never be None due to the defaults, this logic is redundant. The function passes these parameters directly to Meilisearch's get_documents method without any None checks."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 14,
+  "prompt_tokens": 21091,
+  "completion_tokens": 1924,
+  "seconds": 9.181552272522822,
+  "parse_failures": 0
+ },
+ "seconds": 9.2
+}

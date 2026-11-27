@@ -1,0 +1,140 @@
+{
+ "pr_id": 3255138054,
+ "repository": "roeniss/dhlottery-api",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b4_context_llm",
+ "run": 3,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 575,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 1,
+    "end": 30
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 1-30 of 50\n    1 name: Add verion tag and Publish to PyPI\n    2 \n    3 on:\n    4   push:\n    5     branches: [ \"main\" ]\n    6     tags: [ \"v*\" ]\n    7 \n    8 jobs:\n    9   tag:\n   10     runs-on: ubuntu-latest\n   11     steps:\n   12       # set version\n   13       - uses: actions/checkout@v4\n   14       - name: Get version from setuptools_scm\n   15         id: version\n   16         run: |\n   17           python -m pip install setuptools_scm\n   18           echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT\n   19 \n   20       # tag\n   21       - name: Bump version and push tag\n   22         id: tag_version\n   23         uses: mathieudutour/github-tag-action@v6.1\n   24         with:\n   25           github_token: ${{ secrets.GITHUB_TOKEN }}\n   26           custom_tag: ${{ steps.version.outputs.version }}\n   27 \n   28   build-and-publish:\n   29     needs: tag\n   30     runs-on: ubuntu-latest"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": ".github/workflows/tag-and-publish.yml",
+    "start": 30,
+    "end": 60
+   },
+   "result": ".github/workflows/tag-and-publish.yml lines 30-50 of 50\n   30     runs-on: ubuntu-latest\n   31     permissions:\n   32       id-token: write\n   33 \n   34     steps:\n   35       # build\n   36       - uses: actions/checkout@v4\n   37       - uses: actions/setup-python@v5\n   38         with:\n   39           python-version: '3.10'\n   40       - name: Install Python Dependencies\n   41         run: |\n   42           python -m pip install --upgrade pip\n   43           pip install -r requirements.txt\n   44 \n   45       # build\n   46       - name: Execute publishing\n   47         run: make build\n   48 \n   49       # publish\n   50       - uses: pypa/gh-action-pypi-publish@release/v1"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now uses setuptools_scm to compute the version, but the previous implementation used a VERSION file. This change may cause issues if the repository doesn't have proper git tags or if setuptools_scm can't determine the version correctly. The workflow should ensure that setuptools_scm is properly configured and that version computation is reliable.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "complexity",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 14,
+   "quote": "Get version from setuptools_scm",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Unnecessary complexity in version retrieval",
+   "explanation": "The workflow now requires installing setuptools_scm and running a Python command to get the version, which is more complex than simply reading a VERSION file. This adds an extra dependency and potential failure point in the workflow.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 14
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/CONTRIBUTING.md",
+   "line": 34,
+   "quote": "1. main 브랜치에서 새 버전을 `vX.Y.Z` 형식의 태그로 추가하고 push 합니다.",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Documentation mismatch with workflow trigger",
+   "explanation": "The documentation says to push a tag to trigger the workflow, but the workflow is now triggered by pushes to main branch with tags, not just tag pushes. This creates a mismatch between documentation and actual workflow behavior.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 34
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 18,
+   "quote": "echo \"version=$(python -c 'import setuptools_scm; print(setuptools_scm.get_version())')\" >> $GITHUB_OUTPUT",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent version retrieval method",
+   "explanation": "The workflow now uses setuptools_scm to compute the version, but the previous implementation used a VERSION file. This change may cause issues if the repository doesn't have proper git tags or if setuptools_scm can't determine the version correctly. The workflow should ensure that setuptools_scm is properly configured and that version computation is reliable.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18
+  },
+  {
+   "type": "complexity",
+   "file": ".github/workflows/tag-and-publish.yml",
+   "line": 14,
+   "quote": "Get version from setuptools_scm",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Unnecessary complexity in version retrieval",
+   "explanation": "The workflow now requires installing setuptools_scm and running a Python command to get the version, which is more complex than simply reading a VERSION file. This adds an extra dependency and potential failure point in the workflow.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 14
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "docs/CONTRIBUTING.md",
+   "line": 34,
+   "quote": "1. main 브랜치에서 새 버전을 `vX.Y.Z` 형식의 태그로 추가하고 push 합니다.",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Documentation mismatch with workflow trigger",
+   "explanation": "The documentation says to push a tag to trigger the workflow, but the workflow is now triggered by pushes to main branch with tags, not just tag pushes. This creates a mismatch between documentation and actual workflow behavior.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 34
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 4,
+  "prompt_tokens": 6933,
+  "completion_tokens": 780,
+  "seconds": 3.4936504608485848,
+  "parse_failures": 0
+ },
+ "seconds": 3.5
+}

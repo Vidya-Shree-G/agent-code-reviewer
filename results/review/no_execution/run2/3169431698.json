@@ -1,0 +1,163 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "no_execution",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "ok",
+ "executor_available": true,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Ensure state machine keeps a provided model even if it's falsy",
+    "source": "body",
+    "quote": "ensure state machine keeps a provided model even if it's falsy"
+   },
+   {
+    "text": "Test __bool__ domain model",
+    "source": "body",
+    "quote": "test `__bool__` domain model"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Ensure state machine keeps a provided model even if it's falsy",
+     "source": "body",
+     "quote": "ensure state machine keeps a provided model even if it's falsy"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The code ensures that the state machine keeps the provided model even if it's falsy by explicitly checking if the model is None before assigning a default Model() instance. This allows falsy values like 0, False, or empty strings to be preserved as the model.",
+    "evidence": {
+     "path": "statemachine/statemachine.py",
+     "line": 78,
+     "quote": "self.model = model if model is not None else Model()"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Test __bool__ domain model",
+     "source": "body",
+     "quote": "test `__bool__` domain model"
+    },
+    "id": 2,
+    "status": "unclear",
+    "reason": "There is no evidence of a `__bool__` method implementation or test in the provided code. The code shows the StateMachine class initialization but does not include any domain model with a `__bool__` method or related tests.",
+    "evidence": null
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 46,
+  "cc_base": 46,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "statemachine/statemachine.py",
+    "function": "StateMachine.__init__",
+    "line": 69,
+    "end_line": 97,
+    "complexity": 4,
+    "before": 4,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 5
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 70,
+    "end": 85
+   },
+   "result": "statemachine/statemachine.py lines 70-85 of 315\n   70         self,\n   71         model: Any = None,\n   72         state_field: str = \"state\",\n   73         start_value: Any = None,\n   74         rtc: bool = True,\n   75         allow_event_without_transition: bool = False,\n   76         listeners: \"List[object] | None\" = None,\n   77     ):\n   78         self.model = model if model is not None else Model()\n   79         self.state_field = state_field\n   80         self.start_value = start_value\n   81         self.allow_event_without_transition = allow_event_without_transition\n   82         self._callbacks = CallbacksRegistry()\n   83         self._states_for_instance: Dict[State, State] = {}\n   84 \n   85         self._listeners: Dict[Any, Any] = {}"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 490,
+    "end": 510
+   },
+   "result": "tests/test_statemachine.py lines 490-505 of 505\n  490                 add_job = producing.to.itself(internal=True)\n  491 \n  492 \n  493 def test_model_with_custom_bool_is_not_replaced(campaign_machine):\n  494     class FalseyModel(MyModel):\n  495         def __bool__(self):\n  496             return False\n  497 \n  498     model = FalseyModel()\n  499     machine = campaign_machine(model)\n  500 \n  501     assert machine.model is model\n  502     assert model.state == \"draft\"\n  503 \n  504     machine.produce()\n  505     assert model.state == \"producing\""
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "class MyModel"
+   },
+   "result": "tests/models.py:1: class MyModel:\ntests/test_copy.py:74: class MyModel:\ntests/test_mixins.py:19: class MyModelWithoutMachineName(MachineMixin):"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/models.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "tests/models.py lines 1-10 of 10\n    1 class MyModel:\n    2     \"A class that can be used to hold arbitrary key/value pairs as attributes.\"\n    3 \n    4     def __init__(self, **kwargs):\n    5         for k, v in kwargs.items():\n    6             setattr(self, k, v)\n    7         super().__init__()\n    8 \n    9     def __repr__(self):\n   10         return f\"{type(self).__name__}({self.__dict__!r})\""
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "statemachine/statemachine.py",
+    "start": 1,
+    "end": 30
+   },
+   "result": "statemachine/statemachine.py lines 1-30 of 315\n    1 import warnings\n    2 from inspect import isawaitable\n    3 from typing import TYPE_CHECKING\n    4 from typing import Any\n    5 from typing import Dict\n    6 from typing import List\n    7 \n    8 from .callbacks import SPECS_ALL\n    9 from .callbacks import SPECS_SAFE\n   10 from .callbacks import CallbacksRegistry\n   11 from .callbacks import SpecReference\n   12 from .dispatcher import Listener\n   13 from .dispatcher import Listeners\n   14 from .engines.async_ import AsyncEngine\n   15 from .engines.sync import SyncEngine\n   16 from .event import BoundEvent\n   17 from .event_data import TriggerData\n   18 from .exceptions import InvalidDefinition\n   19 from .exceptions import InvalidStateValue\n   20 from .exceptions import TransitionNotAllowed\n   21 from .factory import StateMachineMetaclass\n   22 from .graph import iterate_states_and_transitions\n   23 from .i18n import _\n   24 from .model import Model\n   25 from .utils import run_async_from_sync\n   26 \n   27 if TYPE_CHECKING:\n   28     from .event import Event\n   29     from .state import State\n   30 "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "tests/test_statemachine.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "tests/test_statemachine.py lines 1-50 of 505\n    1 import pytest\n    2 \n    3 from statemachine import State\n    4 from statemachine import StateMachine\n    5 from statemachine import exceptions\n    6 from tests.models import MyModel\n    7 \n    8 \n    9 def test_machine_repr(campaign_machine):\n   10     model = MyModel()\n   11     machine = campaign_machine(model)\n   12     assert (\n   13         repr(machine) == \"CampaignMachine(model=MyModel({'state': 'draft'}), \"\n   14         \"state_field='state', current_state='draft')\"\n   15     )\n   16 \n   17 \n   18 def test_machine_should_be_at_start_state(campaign_machine):\n   19     model = MyModel()\n   20     machine = campaign_machine(model)\n   21 \n   22     assert [s.value for s in campaign_machine.states] == [\n   23         \"draft\",\n   24         \"producing\",\n   25         \"closed\",\n   26     ]\n   27     assert [t.name for t in campaign_machine.events] == [\n   28         \"add_job\",\n   29         \"produce\",\n   30         \"deliver\",\n   31     ]\n   32 \n   33     assert model.state == \"draft\"\n   34     assert machine.current_state == machine.draft\n   35 \n   36 \n   37 def test_machine_should_only_allow_only_one_initial_state():\n   38     with pytest.raises(exceptions.InvalidDefinition):\n   39 \n   40         class CampaignMachine(StateMachine):\n   41             \"A workflow machine\"\n   42 \n   43             draft = State(initial=True)\n   44             producing = State()\n   45             closed = State(\n   46                 \"Closed"
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "complexity",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is not None else Model()",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary complexity in model assignment",
+   "explanation": "The change from `model if model else Model()` to `model if model is not None else Model()` introduces unnecessary complexity. The original code already handled falsy values correctly since `if model` would evaluate to False for falsy values including None, empty strings, zero, etc. The new check is redundant and makes the logic more complex without adding value. The requirement only asks to preserve provided models even if falsy, which the original code already did.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code assigns a model to self.model, using a default Model() if the provided model is None. The original code used 'if model' which would be falsy for None, empty string, zero, etc., so it would correctly use the default. The change to 'if model is not None' is redundant because the original logic already handled falsy values correctly."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 12,
+  "prompt_tokens": 15088,
+  "completion_tokens": 1639,
+  "seconds": 7.570236107334495,
+  "parse_failures": 0
+ },
+ "seconds": 7.6
+}

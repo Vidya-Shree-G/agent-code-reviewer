@@ -4,6 +4,10 @@
     agent-code-reviewer dataset stats   --data data/clean
     agent-code-reviewer defects run     --data data/clean --cache CACHE --work WORK --out results/defects
     agent-code-reviewer defects summarize --data data/clean --results results/defects
+    agent-code-reviewer review run      --cache CACHE --work WORK --model MODEL --base-url URL
+    agent-code-reviewer review evaluate --results results/review [--labels LABELS.csv]
+    agent-code-reviewer review inject-run      --cache CACHE --work WORK
+    agent-code-reviewer review inject-evaluate
 """
 
 from __future__ import annotations
@@ -53,6 +57,44 @@ def _parser() -> argparse.ArgumentParser:
     m = fsub.add_parser("summarize", help="aggregate per-PR results into summary files")
     m.add_argument("--data", type=Path, default=Path("data/clean"))
     m.add_argument("--results", type=Path, default=Path("results/defects"))
+    rv = sub.add_parser("review", help="LLM review agent, baselines and evaluation")
+    rsub = rv.add_subparsers(dest="cmd", required=True)
+    q = rsub.add_parser("run", help="run review systems (resumable)")
+    q.add_argument("--data", type=Path, default=Path("data/clean"))
+    q.add_argument("--cache", type=Path, required=True, help="holds diffs/<pr_id>.diff")
+    q.add_argument("--work", type=Path, required=True, help="scratch dir for checkouts and venvs")
+    q.add_argument("--defects", type=Path, default=Path("results/defects"))
+    q.add_argument("--out", type=Path, default=Path("results/review"))
+    q.add_argument("--base-url", default="http://127.0.0.1:8080/v1", help="OpenAI-compatible endpoint")
+    q.add_argument("--model", default="qwen3-coder-30b-q4_k_m")
+    q.add_argument("--system", action="append", help="repeatable; default: all")
+    q.add_argument("--runs", type=int, default=3)
+    q.add_argument("--split", choices=["development", "evaluation", "all"], default="evaluation")
+    q.add_argument("--pr", type=int, action="append")
+    q.add_argument("--limit", type=int)
+    q.add_argument("--temperature", type=float, default=0.3)
+    q.add_argument("--seed", type=int, default=572)
+    e = rsub.add_parser("evaluate", help="write summary.json and SUMMARY.md")
+    e.add_argument("--results", type=Path, default=Path("results/review"))
+    e.add_argument("--defects", type=Path, default=Path("results/defects"))
+    e.add_argument("--labels", type=Path)
+    ij = rsub.add_parser("inject-run", help="injected-fault experiment on the evaluation PRs (resumable)")
+    ij.add_argument("--data", type=Path, default=Path("data/clean"))
+    ij.add_argument("--cache", type=Path, required=True, help="holds diffs/<pr_id>.diff")
+    ij.add_argument("--work", type=Path, required=True, help="scratch dir for checkouts and venvs")
+    ij.add_argument("--defects", type=Path, default=Path("results/defects"))
+    ij.add_argument("--out", type=Path, default=Path("results/injected"))
+    ij.add_argument("--base-url", default="http://127.0.0.1:8080/v1", help="OpenAI-compatible endpoint")
+    ij.add_argument("--model", default="qwen3-coder-30b-q4_k_m")
+    ij.add_argument("--system", action="append", help="repeatable; default: all")
+    ij.add_argument("--per-pr", type=int, default=3)
+    ij.add_argument("--pr", type=int, action="append")
+    ij.add_argument("--temperature", type=float, default=0.3)
+    ij.add_argument("--seed", type=int, default=572)
+    ie = rsub.add_parser("inject-evaluate", help="write injected-fault summary.json and SUMMARY.md")
+    ie.add_argument("--root", type=Path, default=Path("results/injected"))
+    ie.add_argument("--results", type=Path, default=Path("results/review"), help="unaltered reviews (controls)")
+    ie.add_argument("--defects", type=Path, default=Path("results/defects"))
     return p
 
 
@@ -85,6 +127,46 @@ def main(argv: list[str] | None = None) -> int:
         from .defects.report import summarize
 
         print(summarize(args.data, args.results))
+    elif args.group == "review" and args.cmd == "run":
+        from .review.runner import run_reviews
+        from .review.systems import SYSTEMS
+
+        names = args.system or list(SYSTEMS)
+        unknown = [n for n in names if n not in SYSTEMS]
+        if unknown:
+            print(f"unknown system(s): {', '.join(unknown)}; choose from {', '.join(SYSTEMS)}", file=sys.stderr)
+            return 2
+        print(json.dumps(run_reviews(
+            data=args.data, cache=args.cache, defects=args.defects, work=args.work.resolve(), out=args.out,
+            base_url=args.base_url, model=args.model, systems=names, runs=args.runs, split=args.split,
+            ids=args.pr, limit=args.limit, seed=args.seed, temperature=args.temperature)))
+    elif args.group == "review" and args.cmd == "evaluate":
+        from .review.evaluate import evaluate, markdown
+
+        summary = evaluate(args.results, args.defects, args.labels)
+        (args.results / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        (args.results / "SUMMARY.md").write_text(markdown(summary), encoding="utf-8")
+        print(markdown(summary))
+    elif args.group == "review" and args.cmd == "inject-run":
+        from .review.inject import run_injected
+        from .review.systems import SYSTEMS
+
+        names = args.system or list(SYSTEMS)
+        unknown = [n for n in names if n not in SYSTEMS]
+        if unknown:
+            print(f"unknown system(s): {', '.join(unknown)}; choose from {', '.join(SYSTEMS)}", file=sys.stderr)
+            return 2
+        print(json.dumps(run_injected(
+            data=args.data, cache=args.cache, defects=args.defects, work=args.work.resolve(), out=args.out,
+            base_url=args.base_url, model=args.model, systems=names, per_pr=args.per_pr, seed=args.seed,
+            temperature=args.temperature, ids=args.pr)))
+    elif args.group == "review" and args.cmd == "inject-evaluate":
+        from .review.inject import evaluate_injected, markdown_injected
+
+        summary = evaluate_injected(args.root, args.results, args.defects)
+        (args.root / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        (args.root / "SUMMARY.md").write_text(markdown_injected(summary), encoding="utf-8")
+        print(markdown_injected(summary))
     return 0
 
 

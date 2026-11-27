@@ -1,0 +1,60 @@
+{
+ "pr_id": 3156626120,
+ "repository": "leonteale/pentestpackage",
+ "split": "evaluation",
+ "agent": "OpenAI_Codex",
+ "system": "b3_diff_llm",
+ "run": 2,
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 574,
+ "temperature": 0.3,
+ "base_mode": "reverse_applied_diff",
+ "env_status": "failed",
+ "executor_available": false,
+ "detector_status": "ok",
+ "diff_truncated": false,
+ "omitted_files": [],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/test_whois_perms.py",
+   "line": 22,
+   "quote": "expand_cidr = whois_perms.expand_cidr",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incomplete test coverage for expand_cidr function",
+   "explanation": "The requirement states to add pytest for expand_cidr utility, but the test file only covers two basic cases (single IP and CIDR range). The expand_cidr function likely has more complex behavior including edge cases like invalid inputs, different CIDR notations, or special IP addresses that should be tested but aren't covered in this implementation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "tests/test_whois_perms.py",
+   "line": 22,
+   "quote": "expand_cidr = whois_perms.expand_cidr",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incomplete test coverage for expand_cidr function",
+   "explanation": "The requirement states to add pytest for expand_cidr utility, but the test file only covers two basic cases (single IP and CIDR range). The expand_cidr function likely has more complex behavior including edge cases like invalid inputs, different CIDR notations, or special IP addresses that should be tested but aren't covered in this implementation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 22
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 736,
+  "completion_tokens": 166,
+  "seconds": 0.7436675829812884,
+  "parse_failures": 0
+ },
+ "seconds": 0.7
+}
