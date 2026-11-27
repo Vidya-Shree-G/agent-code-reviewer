@@ -1,0 +1,28 @@
+{
+ "pr_id": 3134885336,
+ "repository": "pytorch/pytorch",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "torch/_inductor/ir.py",
+   "line": 429,
+   "operator": "boundary",
+   "before": "        or V.graph.sizevars.size_hint_or_throw(x.get_size()[-1]) <= 1",
+   "after": "        or V.graph.sizevars.size_hint_or_throw(x.get_size()[-1]) < 1"
+  },
+  {
+   "file": "torch/_inductor/sizevars.py",
+   "line": 581,
+   "operator": "return_none",
+   "before": "            return int(out)",
+   "after": "            return None"
+  },
+  {
+   "file": "torch/_inductor/lowering.py",
+   "line": 1820,
+   "operator": "boundary",
+   "before": "    if sizevars.size_hint_or_throw(dim_size) > 0:",
+   "after": "    if sizevars.size_hint_or_throw(dim_size) >= 0:"
+  }
+ ]
+}

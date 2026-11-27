@@ -1,0 +1,172 @@
+{
+ "pr_id": 3150091151,
+ "fault": 1,
+ "system": "b4_context_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "classes.py",
+    "start": 1,
+    "end": 60
+   },
+   "result": "classes.py lines 1-57 of 57\n    1 \"\"\"A module containing classes for representing GitHub issues and their metrics.\n    2 \n    3 Classes:\n    4     IssueWithMetrics: A class to represent a GitHub issue with metrics.\n    5 \n    6 \"\"\"\n    7 \n    8 \n    9 class IssueWithMetrics:\n   10     \"\"\"A class to represent a GitHub issue with metrics.\n   11 \n   12     Attributes:\n   13         title (str): The title of the issue.\n   14         html_url (str): The URL of the issue on GitHub.\n   15         author (str): The author of the issue.\n   16         assignee (str, optional): The primary assignee of the issue.\n   17         assignees (list, optional): All assignees of the issue.\n   18         time_to_first_response (timedelta, optional): The time it took to\n   19             get the first response to the issue.\n   20         time_to_close (timedelta, optional): The time it took to close the issue.\n   21         time_to_answer (timedelta, optional): The time it took to answer the\n   22             discussions in the issue.\n   23         time_in_draft (timedelta, optional): The time the PR was in draft state.\n   24         label_metrics (dict, optional): A dictionary containing the label metrics\n   25         mentor_activity (dict, optional): A dictionary containing active mentors\n   26         created_at (datetime, optional): The time the issue was created.\n   27     \"\"\"\n   28 \n   29     # pylint: disable=too-many-instance-attributes\n   30 \n   31     def __init__(\n   32         self,\n "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "config.py",
+    "start": 1,
+    "end": 100
+   },
+   "result": "config.py lines 1-100 of 274\n    1 \"\"\"A module for managing environment variables used in GitHub metrics calculation.\n    2 \n    3 This module defines a class for encapsulating environment variables\n    4 and a function to retrieve these variables.\n    5 \n    6 Classes:\n    7     EnvVars: Represents the collection of environment variables used in the script.\n    8 \n    9 Functions:\n   10     get_env_vars: Retrieves and returns an instance of EnvVars populated with environment variables.\n   11 \"\"\"\n   12 \n   13 import os\n   14 from os.path import dirname, join\n   15 from typing import List\n   16 \n   17 from dotenv import load_dotenv\n   18 \n   19 \n   20 class EnvVars:\n   21     # pylint: disable=too-many-instance-attributes\n   22     \"\"\"\n   23     Environment variables\n   24 \n   25     Attributes:\n   26         gh_app_id (int | None): The GitHub App ID to use for authentication\n   27         gh_app_installation_id (int | None): The GitHub App Installation ID to use for\n   28             authentication\n   29         gh_app_private_key_bytes (bytes): The GitHub App Private Key as bytes to use for\n   30             authentication\n   31         gh_token (str | None): GitHub personal access token (PAT) for API authentication\n   32         ghe (str): The GitHub Enterprise URL to use for authentication\n   33         hide_assignee (bool): If true, the assignee's information is hidden in the output\n   34         hide_author (bool): If true, the author's information is hidden in the outpu"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "markdown_writer.py lines 1-50 of 337\n    1 \"\"\"A module for writing GitHub issue metrics to a markdown file.\n    2 \n    3 This module provides a function for writing a list of GitHub issues with metrics\n    4 to a markdown file. The metrics include the average time to first response, the\n    5 average time to close, and the average time to answer the discussions. The module\n    6 also provides functions for sorting the issues by time to first response.\n    7 \n    8 Functions:\n    9     write_to_markdown(\n   10         issues_with_metrics: Union[List[IssueWithMetrics], None],\n   11         average_time_to_first_response: Union[dict[str, timedelta], None],\n   12         average_time_to_close: Union[dict[str, timedelta], None],\n   13         average_time_to_answer: Union[dict[str, timedelta], None],\n   14         average_time_in_labels: Union[dict, None],\n   15         num_issues_opened: Union[int, None],\n   16         num_issues_closed: Union[int, None],\n   17         num_mentor_count: Union[int, None],\n   18         labels: List[str],\n   19         search_query: str,\n   20         hide_label_metrics: bool,\n   21         hide_items_closed_count: bool,\n   22         non_mentioning_links: bool,\n   23         report_title: str,\n   24         output_file: str,\n   25     ) -> None:\n   26         Write the issues with metrics to a markdown file.\n   27     get_non_hidden_columns(\n   28         average_time_to_first_response: timedelta,\n   29         average_time_to_close: timedelta,\n  "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "issue_metrics.py",
+    "start": 1,
+    "end": 150
+   },
+   "result": "issue_metrics.py lines 1-150 of 403\n    1 \"\"\"A script for measuring time to first response and time to close for GitHub issues.\n    2 \n    3 This script uses the GitHub API to search for issues/prs/discussions in a repository\n    4 and measure the time to first response and time to close for each issue. It then calculates\n    5 the average time to first response and time to close and writes the issues with\n    6 their metrics to a markdown file.\n    7 \n    8 Functions:\n    9     get_per_issue_metrics(issues: Union[List[dict], List[github3.issues.Issue]],\n   10         discussions: bool = False), labels: Union[List[str], None] = None,\n   11         ignore_users: List[str] = [] -> tuple[List, int, int]:\n   12         Calculate the metrics for each issue in a list of GitHub issues.\n   13     get_owner(search_query: str) -> Union[str, None]]:\n   14         Get the owner from the search query.\n   15     main(): Run the issue-metrics script.\n   16 \"\"\"\n   17 \n   18 import shutil\n   19 from pathlib import Path\n   20 from typing import List, Union\n   21 \n   22 import github3\n   23 import github3.structs\n   24 from auth import auth_to_github, get_github_app_installation_token\n   25 from classes import IssueWithMetrics\n   26 from config import EnvVars, get_env_vars\n   27 from discussions import get_discussions\n   28 from json_writer import write_to_json\n   29 from labels import get_label_metrics, get_stats_time_in_labels\n   30 from markdown_helpers import markdown_too_large_for_issue_bo"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 50,
+    "end": 100
+   },
+   "result": "markdown_writer.py lines 50-100 of 337\n   50         List[str]: A list of the columns that are not hidden.\n   51 \n   52     \"\"\"\n   53     columns = [\"Title\", \"URL\"]\n   54 \n   55     env_vars = get_env_vars()\n   56 \n   57     # Find the number of columns and which are to be hidden\n   58     hide_assignee = env_vars.hide_assignee\n   59     if hide_assignee:\n   60         columns.append(\"Assignee\")\n   61 \n   62     hide_author = env_vars.hide_author\n   63     if not hide_author:\n   64         columns.append(\"Author\")\n   65 \n   66     hide_time_to_first_response = env_vars.hide_time_to_first_response\n   67     if not hide_time_to_first_response:\n   68         columns.append(\"Time to first response\")\n   69 \n   70     hide_time_to_close = env_vars.hide_time_to_close\n   71     if not hide_time_to_close:\n   72         columns.append(\"Time to close\")\n   73 \n   74     hide_time_to_answer = env_vars.hide_time_to_answer\n   75     if not hide_time_to_answer:\n   76         columns.append(\"Time to answer\")\n   77 \n   78     enable_time_in_draft = env_vars.draft_pr_tracking\n   79     if enable_time_in_draft:\n   80         columns.append(\"Time in draft\")\n   81 \n   82     hide_label_metrics = env_vars.hide_label_metrics\n   83     if not hide_label_metrics and labels:\n   84         for label in labels:\n   85             columns.append(f\"Time spent in {label}\")\n   86     hide_created_at = env_vars.hide_created_at\n   87     if not hide_created_at:\n   88         columns.append(\"Created At\")\n   89 \n"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 100,
+    "end": 250
+   },
+   "result": "markdown_writer.py lines 100-250 of 337\n  100     num_issues_opened: Union[int, None],\n  101     num_issues_closed: Union[int, None],\n  102     num_mentor_count: Union[int, None],\n  103     labels=None,\n  104     search_query=None,\n  105     hide_label_metrics=False,\n  106     hide_items_closed_count=False,\n  107     enable_mentor_count=False,\n  108     non_mentioning_links=False,\n  109     report_title=\"\",\n  110     output_file=\"\",\n  111     ghe=\"\",\n  112 ) -> None:\n  113     \"\"\"Write the issues with metrics to a markdown file.\n  114 \n  115     Args:\n  116         issues_with_metrics (IssueWithMetrics): A list of GitHub issues with metrics\n  117         average_time_to_first_response (datetime.timedelta): The average time to first\n  118             response for the issues.\n  119         average_time_to_close (datetime.timedelta): The average time to close for the issues.\n  120         average_time_to_answer (datetime.timedelta): The average time to answer the discussions.\n  121         average_time_in_draft (datetime.timedelta): The average time spent in draft for the issues.\n  122         average_time_in_labels (dict): A dictionary containing the average time spent in each label.\n  123         file (file object, optional): The file object to write to. If not provided,\n  124             a file named \"issue_metrics.md\" will be created.\n  125         num_issues_opened (int): The Number of items that remain opened.\n  126         num_issues_closed (int): The number of issues tha"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "json_writer.py",
+    "start": 170,
+    "end": 190
+   },
+   "result": "json_writer.py lines 170-190 of 209\n  170     for issue in issues_with_metrics:\n  171         formatted_label_metrics = {}\n  172         if issue.label_metrics:\n  173             for label, time in issue.label_metrics.items():\n  174                 formatted_label_metrics[label] = str(time)\n  175         issues.append(\n  176             {\n  177                 \"title\": issue.title,\n  178                 \"html_url\": issue.html_url,\n  179                 \"author\": issue.author,\n  180                 \"assignee\": issue.assignee,\n  181                 \"assignees\": issue.assignees,\n  182                 \"time_to_first_response\": str(issue.time_to_first_response),\n  183                 \"time_to_close\": str(issue.time_to_close),\n  184                 \"time_to_answer\": str(issue.time_to_answer),\n  185                 \"time_in_draft\": str(issue.time_in_draft),\n  186                 \"label_metrics\": formatted_label_metrics,\n  187                 \"created_at\": str(issue.created_at),\n  188             }\n  189         )\n  190 "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "assignee.*issue.*as_dict",
+    "code": "issue_metrics.py"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "assignee.*as_dict"
+   },
+   "result": "no matches"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "issue_metrics.py",
+    "start": 120,
+    "end": 140
+   },
+   "result": "issue_metrics.py lines 120-140 of 403\n  120                 title=issue.title,  # type: ignore\n  121                 html_url=issue.html_url,  # type: ignore\n  122                 author=issue.user[\"login\"],  # type: ignore\n  123             )\n  124 \n  125             # Extract assignee information from the issue\n  126             issue_dict = issue.issue.as_dict()  # type: ignore\n  127             assignee = None\n  128             assignees = []\n  129 \n  130             if issue_dict.get(\"assignee\"):\n  131                 assignee = issue_dict[\"assignee\"][\"login\"]\n  132 \n  133             if issue_dict.get(\"assignees\"):\n  134                 assignees = [a[\"login\"] for a in issue_dict[\"assignees\"]]\n  135 \n  136             issue_with_metrics.assignee = assignee\n  137             issue_with_metrics.assignees = assignees\n  138 \n  139             # Check if issue is actually a pull request\n  140             pull_request, ready_for_review_at = None, None"
+  }
+ ],
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "markdown_writer.py",
+   "line": 59,
+   "quote": "if hide_assignee:\n        columns.append(\"Assignee\")",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic for hiding the assignee column is inverted. When `hide_assignee` is True, the code appends 'Assignee' to the columns list, which means the assignee column will be shown when it should be hidden. This is a logic error that contradicts the stated requirement for the HIDE_ASSIGNEE environment variable.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60
+  },
+  {
+   "type": "defect",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"):\n                assignee = issue_dict[\"assignee\"][\"login\"]",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential KeyError when accessing assignee login",
+   "explanation": "The code assumes that if 'assignee' exists in the issue_dict, it will always have a 'login' key. However, the GitHub API response structure could potentially have an assignee object without a login field, which would cause a KeyError. The code should check for the existence of the 'login' key before accessing it.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 130
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "markdown_writer.py",
+   "line": 59,
+   "quote": "if hide_assignee:\n        columns.append(\"Assignee\")",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic for hiding the assignee column is inverted. When `hide_assignee` is True, the code appends 'Assignee' to the columns list, which means the assignee column will be shown when it should be hidden. This is a logic error that contradicts the stated requirement for the HIDE_ASSIGNEE environment variable.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60
+  },
+  {
+   "type": "defect",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"):\n                assignee = issue_dict[\"assignee\"][\"login\"]",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Potential KeyError when accessing assignee login",
+   "explanation": "The code assumes that if 'assignee' exists in the issue_dict, it will always have a 'login' key. However, the GitHub API response structure could potentially have an assignee object without a login field, which would cause a KeyError. The code should check for the existence of the 'login' key before accessing it.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 130
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 11,
+  "prompt_tokens": 172625,
+  "completion_tokens": 1359,
+  "seconds": 10.09456232888624,
+  "parse_failures": 0
+ },
+ "seconds": 10.1
+}

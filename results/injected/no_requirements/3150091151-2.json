@@ -1,0 +1,296 @@
+{
+ "pr_id": 3150091151,
+ "fault": 2,
+ "system": "no_requirements",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "complexity": {
+  "cc_head": 135,
+  "cc_base": 127,
+  "cc_delta": 8,
+  "functions": [
+   {
+    "file": "issue_metrics.py",
+    "function": "get_per_issue_metrics",
+    "line": 45,
+    "end_line": 187,
+    "complexity": 26,
+    "before": 23,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "markdown_writer.py",
+    "function": "write_to_markdown",
+    "line": 93,
+    "end_line": 243,
+    "complexity": 24,
+    "before": 21,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "classes.py",
+    "function": "IssueWithMetrics.__init__",
+    "line": 31,
+    "end_line": 57,
+    "complexity": 2,
+    "before": 1,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "markdown_writer.py",
+    "function": "get_non_hidden_columns",
+    "line": 42,
+    "end_line": 90,
+    "complexity": 11,
+    "before": 10,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "get_env_vars",
+    "line": 182,
+    "end_line": 273,
+    "complexity": 12,
+    "before": 12,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "EnvVars.__init__",
+    "line": 60,
+    "end_line": 114,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "EnvVars.__repr__",
+    "line": 116,
+    "end_line": 144,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "json_writer.py",
+    "function": "write_to_json",
+    "line": 29,
+    "end_line": 209,
+    "complexity": 15,
+    "before": 15,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "classes.py",
+    "start": 1,
+    "end": 60
+   },
+   "result": "classes.py lines 1-57 of 57\n    1 \"\"\"A module containing classes for representing GitHub issues and their metrics.\n    2 \n    3 Classes:\n    4     IssueWithMetrics: A class to represent a GitHub issue with metrics.\n    5 \n    6 \"\"\"\n    7 \n    8 \n    9 class IssueWithMetrics:\n   10     \"\"\"A class to represent a GitHub issue with metrics.\n   11 \n   12     Attributes:\n   13         title (str): The title of the issue.\n   14         html_url (str): The URL of the issue on GitHub.\n   15         author (str): The author of the issue.\n   16         assignee (str, optional): The primary assignee of the issue.\n   17         assignees (list, optional): All assignees of the issue.\n   18         time_to_first_response (timedelta, optional): The time it took to\n   19             get the first response to the issue.\n   20         time_to_close (timedelta, optional): The time it took to close the issue.\n   21         time_to_answer (timedelta, optional): The time it took to answer the\n   22             discussions in the issue.\n   23         time_in_draft (timedelta, optional): The time the PR was in draft state.\n   24         label_metrics (dict, optional): A dictionary containing the label metrics\n   25         mentor_activity (dict, optional): A dictionary containing active mentors\n   26         created_at (datetime, optional): The time the issue was created.\n   27     \"\"\"\n   28 \n   29     # pylint: disable=too-many-instance-attributes\n   30 \n   31     def __init__(\n   32         self,\n "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "issue_metrics.py",
+    "start": 120,
+    "end": 145
+   },
+   "result": "issue_metrics.py lines 120-145 of 403\n  120                 title=issue.title,  # type: ignore\n  121                 html_url=issue.html_url,  # type: ignore\n  122                 author=issue.user[\"login\"],  # type: ignore\n  123             )\n  124 \n  125             # Extract assignee information from the issue\n  126             issue_dict = issue.issue.as_dict()  # type: ignore\n  127             assignee = None\n  128             assignees = []\n  129 \n  130             if issue_dict.get(\"assignee\"):\n  131                 assignee = issue_dict[\"assignee\"][\"login\"]\n  132 \n  133             if issue_dict.get(\"assignees\"):\n  134                 assignees = [a[\"login\"] for a in issue_dict[\"assignees\"]]\n  135 \n  136             issue_with_metrics.assignee = assignee\n  137             issue_with_metrics.assignees = assignees\n  138 \n  139             # Check if issue is actually a pull request\n  140             pull_request, ready_for_review_at = None, None\n  141             if issue.issue.pull_request_urls:  # type: ignore\n  142                 pull_request = issue.issue.pull_request()  # type: ignore\n  143                 ready_for_review_at = get_time_to_ready_for_review(issue, pull_request)\n  144                 if env_vars.draft_pr_tracking:\n  145                     issue_with_metrics.time_in_draft = measure_time_in_draft("
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "config.py",
+    "start": 1,
+    "end": 100
+   },
+   "result": "config.py lines 1-100 of 274\n    1 \"\"\"A module for managing environment variables used in GitHub metrics calculation.\n    2 \n    3 This module defines a class for encapsulating environment variables\n    4 and a function to retrieve these variables.\n    5 \n    6 Classes:\n    7     EnvVars: Represents the collection of environment variables used in the script.\n    8 \n    9 Functions:\n   10     get_env_vars: Retrieves and returns an instance of EnvVars populated with environment variables.\n   11 \"\"\"\n   12 \n   13 import os\n   14 from os.path import dirname, join\n   15 from typing import List\n   16 \n   17 from dotenv import load_dotenv\n   18 \n   19 \n   20 class EnvVars:\n   21     # pylint: disable=too-many-instance-attributes\n   22     \"\"\"\n   23     Environment variables\n   24 \n   25     Attributes:\n   26         gh_app_id (int | None): The GitHub App ID to use for authentication\n   27         gh_app_installation_id (int | None): The GitHub App Installation ID to use for\n   28             authentication\n   29         gh_app_private_key_bytes (bytes): The GitHub App Private Key as bytes to use for\n   30             authentication\n   31         gh_token (str | None): GitHub personal access token (PAT) for API authentication\n   32         ghe (str): The GitHub Enterprise URL to use for authentication\n   33         hide_assignee (bool): If true, the assignee's information is hidden in the output\n   34         hide_author (bool): If true, the author's information is hidden in the outpu"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 50,
+    "end": 70
+   },
+   "result": "markdown_writer.py lines 50-70 of 337\n   50         List[str]: A list of the columns that are not hidden.\n   51 \n   52     \"\"\"\n   53     columns = [\"Title\", \"URL\"]\n   54 \n   55     env_vars = get_env_vars()\n   56 \n   57     # Find the number of columns and which are to be hidden\n   58     hide_assignee = env_vars.hide_assignee\n   59     if not hide_assignee:\n   60         columns.append(\"Assignee\")\n   61 \n   62     hide_author = env_vars.hide_author\n   63     if not hide_author:\n   64         columns.append(\"Author\")\n   65 \n   66     hide_time_to_first_response = env_vars.hide_time_to_first_response\n   67     if not hide_time_to_first_response:\n   68         columns.append(\"Time to first response\")\n   69 \n   70     hide_time_to_close = env_vars.hide_time_to_close"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "json_writer.py",
+    "start": 175,
+    "end": 185
+   },
+   "result": "json_writer.py lines 175-185 of 209\n  175         issues.append(\n  176             {\n  177                 \"title\": issue.title,\n  178                 \"html_url\": issue.html_url,\n  179                 \"author\": issue.author,\n  180                 \"assignee\": issue.assignee,\n  181                 \"assignees\": issue.assignees,\n  182                 \"time_to_first_response\": str(issue.time_to_first_response),\n  183                 \"time_to_close\": str(issue.time_to_close),\n  184                 \"time_to_answer\": str(issue.time_to_answer),\n  185                 \"time_in_draft\": str(issue.time_in_draft),"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "classes.py",
+    "start": 45,
+    "end": 55
+   },
+   "result": "classes.py lines 45-55 of 57\n   45     ):\n   46         self.title = title\n   47         self.html_url = html_url\n   48         self.author = author\n   49         self.assignee = assignee\n   50         self.assignees = assignees and []\n   51         self.time_to_first_response = time_to_first_response\n   52         self.time_to_close = time_to_close\n   53         self.time_to_answer = time_to_answer\n   54         self.time_in_draft = time_in_draft\n   55         self.label_metrics = labels_metrics"
+  }
+ ],
+ "findings": [
+  {
+   "type": "complexity",
+   "file": "classes.py",
+   "line": 50,
+   "quote": "self.assignees = assignees and []",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Confusing assignment logic",
+   "explanation": "The line `self.assignees = assignees and []` is confusing and potentially incorrect. It should be `self.assignees = assignees or []` to handle the case where assignees is None. The current logic will assign an empty list only when assignees is truthy, which is not the intended behavior for handling None values.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 50,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code initializes an IssueWithMetrics object with an assignees parameter. The line `self.assignees = assignees and []` uses Python's boolean logic where `assignees and []` evaluates to `[]` only when assignees is truthy (not None, not empty). However, this is incorrect because it should assign an empty list when assignees is None, not when it's truthy. The correct logic should be `self.assignees = assignees or []` to handle None values properly."
+  },
+  {
+   "type": "defect",
+   "file": "config.py",
+   "line": 17,
+   "quote": "",
+   "severity": "medium",
+   "confidence": 70,
+   "title": "pytest:new-test-failure",
+   "explanation": "Test ::test_assignee_functionality added or changed by the PR fails at head: collection failure",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "config.py",
+   "line": 17,
+   "quote": "",
+   "severity": "medium",
+   "confidence": 70,
+   "title": "pytest:new-test-failure",
+   "explanation": "Test ::test_assignee_functionality added or changed by the PR fails at head: collection failure",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  },
+  {
+   "type": "defect",
+   "file": "config.py",
+   "line": 17,
+   "quote": "",
+   "severity": "medium",
+   "confidence": 70,
+   "title": "pytest:new-test-failure",
+   "explanation": "Test ::test_assignee_integration added or changed by the PR fails at head: collection failure",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  },
+  {
+   "type": "defect",
+   "file": "classes.py",
+   "line": 50,
+   "quote": "self.assignees = assignees and []",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect assignees initialization",
+   "explanation": "The line `self.assignees = assignees and []` is problematic because it will always initialize assignees to an empty list regardless of whether assignees is None or a list. This means that even when assignees is passed as an empty list, it will be converted to None and then to an empty list, but if assignees is passed as None, it will also be converted to an empty list. This could lead to unexpected behavior where None is treated as an empty list instead of being explicitly handled as None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 50,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code initializes `self.assignees` with `assignees and []`. When `assignees` is None, the expression evaluates to `None` (since `None and []` returns `None`). When `assignees` is a list, it evaluates to `[]` (since `list and []` returns `[]`). However, the code has a bug: it should assign `assignees` directly when it's not None, not always convert it to an empty list."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 136,
+   "quote": "issue_with_metrics.assignee = assignee",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Missing handling of assignee None case",
+   "explanation": "The code extracts assignee information from the GitHub API response, but doesn't properly handle the case where the assignee field exists but is null. The code sets assignee to None when issue_dict.get('assignee') is truthy but the assignee login is None, which may not be the intended behavior. The requirement states that assignee information should be shown, but this implementation doesn't correctly handle all cases of null assignee values.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code extracts assignee information from GitHub API response using issue.issue.as_dict(). When assignee exists but is None, the code correctly sets assignee to None. The issue is that the condition 'if issue_dict.get(\"assignee\")' will be truthy even when assignee is None, but the subsequent line 'assignee = issue_dict[\"assignee\"][\"login\"]' would fail with KeyError if assignee is None. However, looking at the code, it seems like the logic is actually correct - it only assigns the assignee login if the assignee exists and has a login field."
+  },
+  {
+   "type": "complexity",
+   "file": "classes.py",
+   "line": 50,
+   "quote": "self.assignees = assignees and []",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Confusing assignment logic",
+   "explanation": "The line `self.assignees = assignees and []` is confusing and potentially incorrect. It should be `self.assignees = assignees or []` to handle the case where assignees is None. The current logic will assign an empty list only when assignees is truthy, which is not the intended behavior for handling None values.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 50,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code initializes an IssueWithMetrics object with an assignees parameter. The line `self.assignees = assignees and []` uses Python's boolean logic where `assignees and []` evaluates to `[]` only when assignees is truthy (not None, not empty). However, this is incorrect because it should assign an empty list when assignees is None, not when it's truthy. The correct logic should be `self.assignees = assignees or []` to handle None values properly."
+  },
+  {
+   "type": "complexity",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"): assignee = issue_dict[\"assignee\"][\"login\"]",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Redundant nested condition check",
+   "explanation": "The code checks `if issue_dict.get(\"assignee\"):` and then accesses `issue_dict[\"assignee\"][\"login\"]` which could lead to a KeyError if assignee exists but doesn't have a 'login' key. The check should verify that the assignee dict has the 'login' key before accessing it.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": false
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 12,
+  "prompt_tokens": 128205,
+  "completion_tokens": 1772,
+  "seconds": 11.025194142013788,
+  "parse_failures": 0
+ },
+ "seconds": 11.0
+}

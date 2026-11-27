@@ -1,0 +1,22 @@
+{
+ "pr_id": 3273378564,
+ "fault": 2,
+ "system": "b1_static",
+ "status": "ok",
+ "findings": [
+  {
+   "type": "defect",
+   "file": "ingest/tests.py",
+   "line": 919,
+   "quote": "nonexistent_dir = \"/tmp/nonexistent_ingest_dir\"",
+   "severity": "medium",
+   "confidence": 70,
+   "title": "bandit:B108",
+   "explanation": "hardcoded_tmp_directory: Probable insecure usage of temp file/directory.",
+   "sources": [
+    "bandit"
+   ],
+   "evidence_verified": true
+  }
+ ]
+}

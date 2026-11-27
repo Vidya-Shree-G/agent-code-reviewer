@@ -1,0 +1,113 @@
+{
+ "pr_id": 3081213025,
+ "fault": 0,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent default value for summary field",
+   "explanation": "The summary field is changed from None to an empty dict with default_factory, but the code in finish_call still handles None values. This inconsistency could lead to unexpected behavior when summary is explicitly set to None elsewhere. The finish_call method assumes summary is always a dict, but it could be None in some code paths.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary and {})",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect deep copy handling of summary",
+   "explanation": "The code uses 'call.summary and {}' which will return None if call.summary is None, but then copy.deepcopy(None) will raise TypeError. This is a bug in the deep copy logic that assumes summary is always a dict, but it can be None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1365,
+   "quote": "_deep_update(merged_summary, computed_summary)",
+   "severity": "high",
+   "confidence": 85,
+   "title": "Deep merge function may not handle all cases correctly",
+   "explanation": "The _deep_update function only checks if dst.get(k) is a dict, but doesn't verify that v is also a dict before recursively calling itself. This could cause issues if v is not a dict but dst[k] is, leading to unexpected behavior during the merge operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1365
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 513,
+   "quote": "summary: dict | None = dataclasses.field(default_factory=dict)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inconsistent default value for summary field",
+   "explanation": "The summary field is changed from None to an empty dict with default_factory, but the code in finish_call still handles None values. This inconsistency could lead to unexpected behavior when summary is explicitly set to None elsewhere. The finish_call method assumes summary is always a dict, but it could be None in some code paths.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 513
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary and {})",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect deep copy handling of summary",
+   "explanation": "The code uses 'call.summary and {}' which will return None if call.summary is None, but then copy.deepcopy(None) will raise TypeError. This is a bug in the deep copy logic that assumes summary is always a dict, but it can be None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1365,
+   "quote": "_deep_update(merged_summary, computed_summary)",
+   "severity": "high",
+   "confidence": 85,
+   "title": "Deep merge function may not handle all cases correctly",
+   "explanation": "The _deep_update function only checks if dst.get(k) is a dict, but doesn't verify that v is also a dict before recursively calling itself. This could cause issues if v is not a dict but dst[k] is, leading to unexpected behavior during the merge operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1365
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 6166,
+  "completion_tokens": 442,
+  "seconds": 2.8860292949248105,
+  "parse_failures": 0
+ },
+ "seconds": 2.9
+}

@@ -1,0 +1,187 @@
+{
+ "pr_id": 3115073079,
+ "fault": 0,
+ "system": "full",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "requirements": {
+  "requirements": [
+   {
+    "text": "IndexAutoFactory should use `loc_is_iloc=True` when using IndexDefaultConstructorFactory",
+    "source": "body",
+    "quote": "ensure IndexAutoFactory uses `loc_is_iloc=True` when using IndexDefaultConstructorFactory"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "IndexAutoFactory should use `loc_is_iloc=True` when using IndexDefaultConstructorFactory",
+     "source": "body",
+     "quote": "ensure IndexAutoFactory uses `loc_is_iloc=True` when using IndexDefaultConstructorFactory"
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The requirement states that IndexAutoFactory should use `loc_is_iloc=True` when using IndexDefaultConstructorFactory. In the after code, line 115 shows that when `explicit_constructor` is an instance of `IndexDefaultConstructorFactory`, the code correctly calls `default_constructor(labels, loc_is_iloc=True, name=explicit_constructor._name, dtype=DTYPE_INT_DEFAULT)` which includes the `loc_is_iloc=True` parameter as required.",
+    "evidence": {
+     "path": "static_frame/core/index_auto.py",
+     "line": 136,
+     "quote": "return default_constructor("
+    }
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 18,
+  "cc_base": 18,
+  "cc_delta": 0,
+  "functions": [
+   {
+    "file": "static_frame/core/index_auto.py",
+    "function": "IndexAutoFactory.from_optional_constructor",
+    "line": 116,
+    "end_line": 151,
+    "complexity": 7,
+    "before": 7,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "static_frame/core/index_auto.py",
+    "start": 1,
+    "end": 120
+   },
+   "result": "static_frame/core/index_auto.py lines 1-120 of 181\n    1 from __future__ import annotations\n    2 \n    3 import numpy as np\n    4 import typing_extensions as tp\n    5 \n    6 from static_frame.core.exception import InvalidDatetime64Initializer\n    7 from static_frame.core.index import Index, IndexGO\n    8 from static_frame.core.index_datetime import IndexDatetime  # base class\n    9 from static_frame.core.util import (\n   10     DTYPE_INT_DEFAULT,\n   11     NAME_DEFAULT,\n   12     PositionsAllocator,\n   13     TCallableOrMapping,\n   14     TExplicitIndexCtor,\n   15     TIndexCtorSpecifier,\n   16     TIndexInitializer,\n   17     TLabel,\n   18     TName,\n   19     iterable_to_array_1d,\n   20 )\n   21 \n   22 if tp.TYPE_CHECKING:\n   23     from static_frame.core.index_base import IndexBase  # pragma: no cover\n   24 \n   25 \n   26 class IndexConstructorFactoryBase:\n   27     def __call__(\n   28         self,\n   29         labels: tp.Iterable[TLabel],\n   30         *,\n   31         name: TName = NAME_DEFAULT,\n   32         default_constructor: tp.Type[IndexBase],\n   33     ) -> IndexBase:\n   34         raise NotImplementedError()  # pragma: no cover\n   35 \n   36 \n   37 class IndexDefaultConstructorFactory(IndexConstructorFactoryBase):\n   38     \"\"\"\n   39     Token class to be used to provide a ``name`` to a default constructor of an Index. To be used as an index constructor argument. An instance must be created.\n   40     \"\"\"\n   41 \n   42     __slots__ = ('_name',)\n   43 \n   44     de"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "static_frame/core/index_auto.py",
+    "start": 115,
+    "end": 181
+   },
+   "result": "static_frame/core/index_auto.py lines 115-181 of 181\n  115     @classmethod\n  116     def from_optional_constructor(\n  117         cls,\n  118         initializer: IndexAutoInitializer,  # size\n  119         *,\n  120         default_constructor: TIndexCtorSpecifier,\n  121         explicit_constructor: TExplicitIndexCtor = None,\n  122     ) -> IndexBase:\n  123         # get an immutable array, shared from positions allocator\n  124         labels = PositionsAllocator.get(initializer)\n  125 \n  126         if explicit_constructor:\n  127             # NOTE: we raise when a Python integer is given to a dt64 index, but accept an NP array of integers; labels here is already an array, this would work without an explicit check.\n  128 \n  129             if isinstance(explicit_constructor, type) and issubclass(explicit_constructor, IndexDatetime):\n  130                 raise InvalidDatetime64Initializer(\n  131                     f'Attempting to create {explicit_constructor.__name__} from an {cls.__name__}, which is generally not desired as the result will be an offset from the epoch. Supply explicit labels.'\n  132                 )\n  133             if isinstance(explicit_constructor, IndexDefaultConstructorFactory):\n  134                 # default constructor will build a map if loc_is_iloc is False; provide\n  135                 # parameters here so that contiguous integer indexes avoid map creation\n  136                 return default_constructor(\n  137                         labels,"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "loc_is_iloc",
+    "start": 1,
+    "end": 1000
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "loc_is_iloc"
+   },
+   "result": "static_frame/core/doc_str.py:263: loc_is_iloc: Optimization when a contiguous integer index is provided as labels. Generally only set by internal clients.\nstatic_frame/core/index.py:214: mapping: Can be None if loc_is_iloc.\nstatic_frame/core/index.py:284: loc_is_iloc: bool = False,\nstatic_frame/core/index.py:328: loc_is_iloc = labels._map is None  # type: ignore\nstatic_frame/core/index.py:358: if not loc_is_iloc:\nstatic_frame/core/index.py:373: # if loc_is_iloc, labels must be positions and we assume that internal clients that provided loc_is_iloc will not give a generator\nstatic_frame/core/index.py:885: if self._map is None:  # loc_is_iloc\nstatic_frame/core/index.py:966: loc_is_iloc = self._map is None\nstatic_frame/core/index.py:970: loc_is_iloc = self._map is None\nstatic_frame/core/index.py:975: loc_is_iloc = False\nstatic_frame/core/index.py:980: loc_is_iloc = False\nstatic_frame/core/index.py:986: loc_is_iloc=loc_is_iloc,\nstatic_frame/core/index.py:1157: if self._map is None:  # loc_is_iloc\nstatic_frame/core/index.py:1612: # we might need to initialize map if not an increment that keeps loc_is_iloc relationship\nstatic_frame/core/index.py:1614: if self._map is None:  # loc_is_iloc\nstatic_frame/core/index_auto.py:107: # could create trival subclasses for these indices, but the type would would not always describe the instance; for example, an IndexAutoGO could grow into non-c\nstatic_frame/core/index_auto.py:134: # default constructor will build a map if loc_is_iloc is False; "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "static_frame/core/index.py",
+    "start": 280,
+    "end": 300
+   },
+   "result": "static_frame/core/index.py lines 280-300 of 1683\n  280         self,\n  281         labels: TIndexInitializer,\n  282         /,\n  283         *,\n  284         loc_is_iloc: bool = False,\n  285         name: TName = NAME_DEFAULT,\n  286         dtype: TDtypeSpecifier = None,\n  287     ) -> None:\n  288         \"\"\"Initializer.\n  289 \n  290         {args}\n  291         \"\"\"\n  292         self._recache: bool = False\n  293         self._map: tp.Optional[FrozenAutoMap] = None\n  294         self._argsort_cache: tp.Optional[_ArgsortCache] = None\n  295 \n  296         positions: TNDArrayAny | None = None\n  297         is_typed = self._DTYPE is not None  # only True for datetime64 indices\n  298 \n  299         # resolve the targetted labels dtype, by lookin at the class attr _DTYPE and/or the passed dtype argument\n  300         if dtype is None:"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "static_frame/core/index_auto.py",
+    "start": 130,
+    "end": 155
+   },
+   "result": "static_frame/core/index_auto.py lines 130-155 of 181\n  130                 raise InvalidDatetime64Initializer(\n  131                     f'Attempting to create {explicit_constructor.__name__} from an {cls.__name__}, which is generally not desired as the result will be an offset from the epoch. Supply explicit labels.'\n  132                 )\n  133             if isinstance(explicit_constructor, IndexDefaultConstructorFactory):\n  134                 # default constructor will build a map if loc_is_iloc is False; provide\n  135                 # parameters here so that contiguous integer indexes avoid map creation\n  136                 return default_constructor(\n  137                         labels,\n  138                         loc_is_iloc=True,\n  139                         name=explicit_constructor._name,  # type: ignore[attr-defined]\n  140                         dtype=DTYPE_INT_DEFAULT,\n  141                         )\n  142             return None # type: ignore\n  143 \n  144         else: # get from default constructor\n  145             assert default_constructor is not None\n  146             constructor: tp.Type[Index[tp.Any]] = (Index\n  147                     if default_constructor.STATIC else IndexGO) # type: ignore[union-attr]\n  148             return constructor(\n  149                     labels,\n  150                     loc_is_iloc=True,\n  151                     dtype=DTYPE_INT_DEFAULT\n  152                     )\n  153 \n  154     def __init__(\n  155         self,"
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "static_frame/test/unit/test_index_auto.py",
+   "line": null,
+   "quote": "",
+   "severity": "high",
+   "confidence": 90,
+   "title": "pytest:test-regression",
+   "explanation": "Test static_frame.test.unit.test_index_auto.TestUnit::test_index_auto_factory_from_optional_constructor passes at base but fails at head: TypeError: IndexDatetime.__init__() got an unexpected keyword argument 'dtype'",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "static_frame/test/unit/test_index_auto.py",
+   "line": null,
+   "quote": "",
+   "severity": "high",
+   "confidence": 90,
+   "title": "pytest:test-regression",
+   "explanation": "Test static_frame.test.unit.test_index_auto.TestUnit::test_index_auto_factory_from_optional_constructor passes at base but fails at head: TypeError: IndexDatetime.__init__() got an unexpected keyword argument 'dtype'",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 142,
+   "quote": "return None # type: ignore",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect return for IndexDefaultConstructorFactory case",
+   "explanation": "When `explicit_constructor` is an `IndexDefaultConstructorFactory`, the code should return the constructed index, but instead returns `None`. This contradicts the stated requirement to ensure `IndexAutoFactory` uses `loc_is_iloc=True` when using `IndexDefaultConstructorFactory`. The function should return the result of the `default_constructor()` call on lines 136-141, not `None`.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 142,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "When `explicit_constructor` is an `IndexDefaultConstructorFactory`, the code executes lines 136-141, calling `default_constructor()` with `loc_is_iloc=True` and other parameters. However, it then returns `None` instead of the constructed index, which contradicts the intended behavior."
+  },
+  {
+   "type": "complexity",
+   "file": "static_frame/core/index_auto.py",
+   "line": 142,
+   "quote": "            return None # type: ignore",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary return of None",
+   "explanation": "The code returns `None` when `explicit_constructor` is an `IndexDefaultConstructorFactory`, but this path should instead return the constructed index. This creates a logical gap where the function might not return a proper index object, potentially causing downstream issues when the returned value is expected to be an Index instance. The requirement is to ensure `loc_is_iloc=True` is used, but the current implementation doesn't fully satisfy this by returning None instead of the constructed index.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 142,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "When `explicit_constructor` is an `IndexDefaultConstructorFactory`, the code constructs an index with `loc_is_iloc=True` and returns it (lines 136-141). However, when `explicit_constructor` is not an `IndexDefaultConstructorFactory`, the code returns `None` (line 142). The claim states this return of None is unnecessary, but the code path is actually correct - it only returns None when the constructor type doesn't match the expected condition, which is valid logic."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 13,
+  "prompt_tokens": 37592,
+  "completion_tokens": 1892,
+  "seconds": 10.342805514344946,
+  "parse_failures": 0
+ },
+ "seconds": 10.4
+}

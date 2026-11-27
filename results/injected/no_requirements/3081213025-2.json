@@ -1,0 +1,236 @@
+{
+ "pr_id": 3081213025,
+ "fault": 2,
+ "system": "no_requirements",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "complexity": {
+  "cc_head": 349,
+  "cc_base": 340,
+  "cc_delta": 9,
+  "functions": [
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.update",
+    "line": 832,
+    "end_line": 836,
+    "complexity": 3,
+    "before": null,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.__delitem__",
+    "line": 827,
+    "end_line": 830,
+    "complexity": 2,
+    "before": null,
+    "delta": 2,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "make_client_call",
+    "line": 737,
+    "end_line": 762,
+    "complexity": 4,
+    "before": 3,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.freeze",
+    "line": 817,
+    "end_line": 818,
+    "complexity": 1,
+    "before": null,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.__setitem__",
+    "line": 820,
+    "end_line": 825,
+    "complexity": 3,
+    "before": 2,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "WeaveClient.finish_call",
+    "line": 1274,
+    "end_line": 1406,
+    "complexity": 24,
+    "before": 23,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/context/call_context.py",
+    "function": "get_current_call",
+    "line": 114,
+    "end_line": 129,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "AttributesDict.__init__",
+    "line": 802,
+    "end_line": 815,
+    "complexity": 6,
+    "before": 6,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "weave/trace/weave_client.py",
+    "function": "WeaveClient.create_call",
+    "line": 1117,
+    "end_line": 1271,
+    "complexity": 17,
+    "before": 17,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/context/call_context.py"
+   },
+   "result": "weave/trace/context/call_context.py lines 1-120 of 166\n    1 from __future__ import annotations\n    2 \n    3 import contextlib\n    4 import contextvars\n    5 import copy\n    6 import logging\n    7 from collections.abc import Iterator\n    8 from typing import TYPE_CHECKING, Any\n    9 \n   10 if TYPE_CHECKING:\n   11     from weave.trace.weave_client import Call\n   12 \n   13 \n   14 class NoCurrentCallError(Exception): ...\n   15 \n   16 \n   17 _call_stack: contextvars.ContextVar[list[Call]] = contextvars.ContextVar(\n   18     \"call\", default=[]\n   19 )\n   20 \n   21 logger = logging.getLogger(__name__)\n   22 \n   23 _tracing_enabled = contextvars.ContextVar(\"tracing_enabled\", default=True)\n   24 \n   25 \n   26 def push_call(call: Call) -> None:\n   27     new_stack = copy.copy(_call_stack.get())\n   28     new_stack.append(call)\n   29     _call_stack.set(new_stack)\n   30 \n   31 \n   32 def pop_call(call_id: str | None) -> None:\n   33     new_stack = copy.copy(_call_stack.get())\n   34     if len(new_stack) == 0:\n   35         logger.debug(\n   36             f\"weave pop_call error: Found empty callstack when popping call_id: {call_id}.\"\n   37         )\n   38         # raise ValueError(\"Call stack is empty\")\n   39         return\n   40     if call_id:\n   41         # assert that the call_id is in the stack\n   42         for i in range(len(new_stack)):\n   43             target_index = -(i + 1)\n   44             call = new_stack[target_index]\n   45             if call.id == call_id:\n   46     "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 1,
+    "end": 100
+   },
+   "result": "weave/trace/weave_client.py lines 1-100 of 2456\n    1 from __future__ import annotations\n    2 \n    3 import copy\n    4 import dataclasses\n    5 import datetime\n    6 import json\n    7 import logging\n    8 import os\n    9 import platform\n   10 import re\n   11 import sys\n   12 import time\n   13 from collections.abc import Iterator, Sequence\n   14 from concurrent.futures import Future\n   15 from functools import lru_cache\n   16 from typing import (\n   17     TYPE_CHECKING,\n   18     Any,\n   19     Callable,\n   20     Generic,\n   21     Protocol,\n   22     TypedDict,\n   23     TypeVar,\n   24     cast,\n   25     overload,\n   26 )\n   27 \n   28 import pydantic\n   29 from requests import HTTPError\n   30 \n   31 from weave import version\n   32 from weave.trace import trace_sentry, urls\n   33 from weave.trace.concurrent.futures import FutureExecutor\n   34 from weave.trace.context import call_context\n   35 from weave.trace.context import weave_client_context as weave_client_context\n   36 from weave.trace.exception import exception_to_json_str\n   37 from weave.trace.feedback import FeedbackQuery, RefFeedbackQuery\n   38 from weave.trace.interface_query_builder import (\n   39     exists_expr,\n   40     get_field_expr,\n   41     literal_expr,\n   42 )\n   43 from weave.trace.isinstance import weave_isinstance\n   44 from weave.trace.object_record import (\n   45     ObjectRecord,\n   46     dataclass_object_record,\n   47     pydantic_object_record,\n   48 )\n   49 from weave.trace.objectify import"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 490,
+    "end": 550
+   },
+   "result": "weave/trace/weave_client.py lines 490-550 of 2456\n  490     deleted_at: datetime.datetime | None\n  491 \n  492 \n  493 @dataclasses.dataclass\n  494 class Call:\n  495     \"\"\"A Call represents a single operation executed as part of a trace.\n  496 \n  497     ``attributes`` are frozen once the call is created. Use\n  498     :func:`weave.attributes` or ``create_call(..., attributes=...)`` to\n  499     populate metadata beforehand. The ``summary`` dictionary may be\n  500     modified while the call is running; its contents are deep-merged\n  501     with computed summary values when :meth:`WeaveClient.finish_call`\n  502     is invoked.\n  503     \"\"\"\n  504 \n  505     _op_name: str | Future[str]\n  506     trace_id: str\n  507     project_id: str\n  508     parent_id: str | None\n  509     inputs: dict\n  510     id: str | None = None\n  511     output: Any = None\n  512     exception: str | None = None\n  513     summary: dict | None = dataclasses.field(default_factory=dict)\n  514     _display_name: str | Callable[[Call], str] | None = None\n  515     attributes: dict | None = None\n  516     started_at: datetime.datetime | None = None\n  517     ended_at: datetime.datetime | None = None\n  518     deleted_at: datetime.datetime | None = None\n  519 \n  520     # These are the live children during logging\n  521     _children: list[Call] = dataclasses.field(default_factory=list)\n  522     _feedback: RefFeedbackQuery | None = None\n  523 \n  524     @property\n  525     def display_name(self) -> str | Cal"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "class AttributesDict",
+    "start": 1,
+    "end": 1000
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "class AttributesDict"
+   },
+   "result": "weave/trace/weave_client.py:792: class AttributesDict(dict):"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 790,
+    "end": 850
+   },
+   "result": "weave/trace/weave_client.py lines 790-850 of 2456\n  790 \n  791 \n  792 class AttributesDict(dict):\n  793     \"\"\"A dict representing the attributes of a call.\n  794 \n  795     The ``weave`` key is reserved for internal use and cannot be set directly.\n  796     Attributes become immutable once the call is created. Any attempt to modify\n  797     the dictionary after call start will raise :class:`TypeError`. Use the\n  798     :func:`weave.attributes` context manager or the ``attributes`` parameter of\n  799     :meth:`WeaveClient.create_call` to supply metadata before the call begins.\n  800     \"\"\"\n  801 \n  802     def __init__(self, **kwargs: Any) -> None:\n  803         super().__init__()\n  804         dict.__setitem__(self, \"weave\", WeaveKeyDict())\n  805 \n  806         self._frozen = False\n  807 \n  808         if kwargs:\n  809             for key, value in kwargs.items():\n  810                 if key == \"weave\":\n  811                     if isinstance(value, dict):\n  812                         for subkey, subvalue in value.items():\n  813                             self._set_weave_item(subkey, subvalue)\n  814                 else:\n  815                     self[key] = value\n  816 \n  817     def freeze(self) -> None:\n  818         self._frozen = True\n  819 \n  820     def __setitem__(self, key: Any, value: Any) -> None:\n  821         if self.__dict__.get(\"_frozen\", False):\n  822             raise TypeError(\"Cannot modify attributes after call start\")\n  823         if key == \"weav"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "weave/trace/weave_client.py",
+    "start": 1200,
+    "end": 1280
+   },
+   "result": "weave/trace/weave_client.py lines 1200-1280 of 2456\n 1200             _op_name=op_name_future,\n 1201             project_id=self._project_id(),\n 1202             trace_id=trace_id,\n 1203             parent_id=parent_id,\n 1204             id=call_id,\n 1205             # It feels like this should be inputs_postprocessed, not the refs.\n 1206             inputs=inputs_with_refs,\n 1207             attributes=attributes_dict,\n 1208         )\n 1209         # Disallow further modification of attributes after the call is created\n 1210         attributes_dict.freeze()\n 1211         # feels like this should be in post init, but keping here\n 1212         # because the func needs to be resolved for schema insert below\n 1213         if callable(name_func := display_name):\n 1214             display_name = name_func(call)\n 1215         call.display_name = display_name\n 1216 \n 1217         if parent is not None:\n 1218             parent._children.append(call)\n 1219 \n 1220         current_wb_run_id = safe_current_wb_run_id()\n 1221         check_wandb_run_matches(current_wb_run_id, self.entity, self.project)\n 1222 \n 1223         started_at = datetime.datetime.now(tz=datetime.timezone.utc)\n 1224         project_id = self._project_id()\n 1225 \n 1226         _should_print_call_link = should_print_call_link()\n 1227         _current_call = call_context.get_current_call()\n 1228 \n 1229         def send_start_call() -> bool:\n 1230             maybe_redacted_inputs_with_refs = inputs_with_refs\n 1231     "
+  }
+ ],
+ "findings": [],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 1317,
+   "quote": "                [child.summary and {} for child in call._children]",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect conditional in summary computation",
+   "explanation": "The line incorrectly uses `child.summary and {}` which will return `{}` when `child.summary` is `None` (falsy), but should return `child.summary or {}` to properly handle the case where summary is explicitly set to None. This would cause the summary to be lost when a child has no summary data, instead of preserving the None value.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1317,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code computes a summary by iterating through call children and summing their summaries. When a child has no summary (None), the current code incorrectly returns {} instead of preserving None, which would cause data loss. The fix should use 'child.summary or {}' to properly handle None values."
+  },
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "        merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Potential deep copy issue with None summary",
+   "explanation": "While using `call.summary or {}` is correct for the default case, the code should ensure that `call.summary` is always a dict when passed to `copy.deepcopy()`. If `call.summary` is None, it will be converted to `{}`, but if it's already a dict, it should be deep copied properly to avoid any reference issues in the merging process.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356,
+   "verdict": "reject",
+   "llm_confidence": 85,
+   "verify_reason": "The code at line 1356 handles merging user-provided call summaries with computed values during call finishing. It uses 'call.summary or {}' to safely default to an empty dict when summary is None, then performs a deep copy of the summary before merging with computed values. The deep copy ensures no reference issues during the merge operation."
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1358,
+   "quote": "def _deep_update(dst: dict, src: dict) -> None:",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unnecessary custom deep merge implementation",
+   "explanation": "The custom `_deep_update` function duplicates functionality that could be achieved with existing libraries like `deepmerge` or `copy.deepcopy` with custom merge logic. This introduces complexity and potential bugs without clear benefit over standard approaches. The requirement only needs merging of summary data, not a custom implementation.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1358,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code merges user-provided call summary data with computed summary values during call finishing. It uses a custom deep update function to recursively merge dictionaries, ensuring user data is preserved while adding computed metrics like usage and status counts."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 13,
+  "prompt_tokens": 95571,
+  "completion_tokens": 1460,
+  "seconds": 9.33421530900523,
+  "parse_failures": 0
+ },
+ "seconds": 9.6
+}

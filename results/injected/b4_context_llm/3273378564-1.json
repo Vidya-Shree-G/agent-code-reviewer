@@ -1,0 +1,64 @@
+{
+ "pr_id": 3273378564,
+ "fault": 1,
+ "system": "b4_context_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "ingest/management/commands/vacuum_ingest_dir.py",
+    "start": 1,
+    "end": 97
+   },
+   "result": "ingest/management/commands/vacuum_ingest_dir.py lines 1-97 of 97\n    1 import os\n    2 import re\n    3 import time\n    4 \n    5 from django.core.management.base import BaseCommand, CommandError\n    6 \n    7 from bugsink.app_settings import get_settings\n    8 \n    9 \n   10 class Command(BaseCommand):\n   11     help = \"Clean up old files from the ingest directory. Removes files older than specified days (default: 7).\"\n   12 \n   13     def add_arguments(self, parser):\n   14         parser.add_argument(\n   15             '--days',\n   16             type=int,\n   17             default=7,\n   18             help='Remove files older than this many days (default: 7)'\n   19         )\n   20         parser.add_argument(\n   21             '--dry-run',\n   22             action='store_true',\n   23             help='Show what would be deleted without actually deleting'\n   24         )\n   25 \n   26     def handle(self, *args, **options):\n   27         days = options['days']\n   28         dry_run = options['dry_run']\n   29 \n   30         if days < 0:\n   31             raise CommandError(\"Days must be a non-negative number\")\n   32 \n   33         ingest_dir = get_settings().INGEST_STORE_BASE_DIR\n   34 \n   35         if not os.path.exists(ingest_dir):\n   36             self.stdout.write(\"Ingest directory does not exist: {}\".format(ingest_dir))\n   37             return\n   38 \n   39         # Calculate cutoff time (files older than this will be removed)\n   40         cutoff_time = time.time() - (da"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "ingest/tests.py",
+    "start": 890,
+    "end": 1043
+   },
+   "result": "ingest/tests.py lines 890-1043 of 1043\n  890 \n  891 class VacuumIngestDirTestCase(TransactionTestCase):\n  892     \"\"\"Tests for the vacuum_ingest_dir management command\"\"\"\n  893 \n  894     def setUp(self):\n  895         # Create a temporary directory for testing\n  896         self.test_dir = tempfile.mkdtemp()\n  897         self.addCleanup(lambda: self._cleanup_test_dir())\n  898 \n  899     def _cleanup_test_dir(self):\n  900         import shutil\n  901         if os.path.exists(self.test_dir):\n  902             shutil.rmtree(self.test_dir)\n  903 \n  904     def _create_test_file(self, filename, age_days=0):\n  905         \"\"\"Create a test file with specified age\"\"\"\n  906         filepath = os.path.join(self.test_dir, filename)\n  907         with open(filepath, 'w') as f:\n  908             f.write(\"test data\")\n  909 \n  910         if age_days >= 0:\n  911             # Set file modification time to age_days ago\n  912             old_time = time.time() - (age_days * 24 * 60 * 60)\n  913             os.utime(filepath, (old_time, old_time))\n  914 \n  915         return filepath\n  916 \n  917     def test_nonexistent_directory(self):\n  918         \"\"\"Test command behavior when ingest directory doesn't exist\"\"\"\n  919         nonexistent_dir = \"/tmp/nonexistent_ingest_dir\"\n  920         with override_settings(INGEST_STORE_BASE_DIR=nonexistent_dir):\n  921             out = io.StringIO()\n  922             call_command('vacuum_ingest_dir', stdout=out)\n  923             output = out.getvalue()\n"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "INGEST_STORE_BASE_DIR"
+   },
+   "result": "bugsink/app_settings.py:68: \"INGEST_STORE_BASE_DIR\": \"/tmp/bugsink/ingestion\",\ningest/filestore.py:10: return os.path.join(get_settings().INGEST_STORE_BASE_DIR, event_id)\ningest/management/commands/vacuum_ingest_dir.py:33: ingest_dir = get_settings().INGEST_STORE_BASE_DIR\ningest/tests.py:920: with override_settings(INGEST_STORE_BASE_DIR=nonexistent_dir):\ningest/tests.py:937: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:960: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:983: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:1008: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:1018: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:1033: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "ingest/management/commands"
+   },
+   "result": "__init__.py\nvacuum_ingest_dir.py"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "bugsink/app_settings.py",
+    "start": 60,
+    "end": 80
+   },
+   "result": "bugsink/app_settings.py lines 60-80 of 133\n   60     \"MAX_EVENTS_PER_PROJECT_PER_HOUR\": 5_000,\n   61 \n   62     \"MAX_EMAILS_PER_MONTH\": None,  # None means \"no limit\"; for non-None values, the quota is per calendar month\n   63 \n   64     # I don't think Sentry specifies this one, but we do: given the spec 8KiB should be enough by an order of magnitude.\n   65     \"MAX_HEADER_SIZE\": 8 * _KIBIBYTE,\n   66 \n   67     # Locations of files & directories:\n   68     \"INGEST_STORE_BASE_DIR\": \"/tmp/bugsink/ingestion\",\n   69     \"EVENT_STORAGES\": {},\n   70 \n   71     # Security:\n   72     \"MINIMIZE_INFORMATION_EXPOSURE\": False,\n   73     \"PHONEHOME\": True,\n   74 }\n   75 \n   76 \n   77 class AttrLikeDict(dict):\n   78     def __hasattr__(self, item):\n   79         return item in self\n   80 "
+  }
+ ],
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 7,
+  "prompt_tokens": 51173,
+  "completion_tokens": 574,
+  "seconds": 3.5753604553174227,
+  "parse_failures": 0
+ },
+ "seconds": 3.6
+}

@@ -1,0 +1,14 @@
+{
+ "pr_id": 3169431698,
+ "repository": "fgmacedo/python-statemachine",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "operator": "negate_comparison",
+   "before": "        self.model = model if model is not None else Model()",
+   "after": "        self.model = model if model is None else Model()"
+  }
+ ]
+}

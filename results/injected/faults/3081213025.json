@@ -1,0 +1,28 @@
+{
+ "pr_id": 3081213025,
+ "repository": "wandb/weave",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "operator": "and_or",
+   "before": "        merged_summary = copy.deepcopy(call.summary or {})",
+   "after": "        merged_summary = copy.deepcopy(call.summary and {})"
+  },
+  {
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "operator": "negate_comparison",
+   "before": "        summary=dict(server_call.summary) if server_call.summary is not None else {},",
+   "after": "        summary=dict(server_call.summary) if server_call.summary is None else {},"
+  },
+  {
+   "file": "weave/trace/weave_client.py",
+   "line": 1317,
+   "operator": "and_or",
+   "before": "                [child.summary or {} for child in call._children]",
+   "after": "                [child.summary and {} for child in call._children]"
+  }
+ ]
+}

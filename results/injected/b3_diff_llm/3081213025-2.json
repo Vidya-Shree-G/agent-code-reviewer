@@ -1,0 +1,111 @@
+{
+ "pr_id": 3081213025,
+ "fault": 2,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1317,
+   "quote": "            computed_summary = sum_dict_leaves([child.summary and {} for child in call._children])",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect conditional in summary computation",
+   "explanation": "The line incorrectly uses `child.summary and {}` which will return `{}` when `child.summary` is `None` or falsy, but should return `child.summary or {}` to properly handle `None` values. This will cause incorrect summary merging when child calls have `None` summaries.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "        merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Summary merging doesn't handle None properly",
+   "explanation": "The code assumes `call.summary` is always a dict, but it's typed as `dict | None`. If `call.summary` is `None`, the deep copy will fail or behave unexpectedly. The code should explicitly check for `None` before deep copying.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1358,
+   "quote": "        def _deep_update(dst: dict, src: dict) -> None:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Custom deep merge implementation",
+   "explanation": "The custom `_deep_update` function duplicates functionality that could be provided by `collections.defaultdict` or a library like `deepmerge`. While functional, it adds unnecessary complexity to the codebase for a simple deep merge operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1358
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 1317,
+   "quote": "            computed_summary = sum_dict_leaves([child.summary and {} for child in call._children])",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect conditional in summary computation",
+   "explanation": "The line incorrectly uses `child.summary and {}` which will return `{}` when `child.summary` is `None` or falsy, but should return `child.summary or {}` to properly handle `None` values. This will cause incorrect summary merging when child calls have `None` summaries.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": false
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "        merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Summary merging doesn't handle None properly",
+   "explanation": "The code assumes `call.summary` is always a dict, but it's typed as `dict | None`. If `call.summary` is `None`, the deep copy will fail or behave unexpectedly. The code should explicitly check for `None` before deep copying.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1358,
+   "quote": "        def _deep_update(dst: dict, src: dict) -> None:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Custom deep merge implementation",
+   "explanation": "The custom `_deep_update` function duplicates functionality that could be provided by `collections.defaultdict` or a library like `deepmerge`. While functional, it adds unnecessary complexity to the codebase for a simple deep merge operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1358
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 6166,
+  "completion_tokens": 440,
+  "seconds": 2.626634432002902,
+  "parse_failures": 0
+ },
+ "seconds": 2.6
+}

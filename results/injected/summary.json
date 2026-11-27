@@ -1,0 +1,1991 @@
+{
+  "faults": 31,
+  "faults_planned": 31,
+  "faults_dropped": 0,
+  "prs": 10,
+  "by_operator": {
+    "and_or": 7,
+    "arithmetic": 2,
+    "boundary": 6,
+    "drop_not": 3,
+    "negate_comparison": 8,
+    "return_none": 5
+  },
+  "near_lines": 5,
+  "systems": {
+    "b1_static": {
+      "located": 0,
+      "control": 0,
+      "detected": 0,
+      "recall": 0.0,
+      "recall_ci95": [
+        0.0,
+        0.0
+      ],
+      "recall_any_type": 0.0,
+      "findings_per_review": 0.1,
+      "by_operator": {
+        "and_or": [
+          0,
+          7
+        ],
+        "arithmetic": [
+          0,
+          2
+        ],
+        "boundary": [
+          0,
+          6
+        ],
+        "drop_not": [
+          0,
+          3
+        ],
+        "negate_comparison": [
+          0,
+          8
+        ],
+        "return_none": [
+          0,
+          5
+        ]
+      }
+    },
+    "b3_diff_llm": {
+      "located": 14,
+      "control": 4,
+      "detected": 11,
+      "recall": 0.355,
+      "recall_ci95": [
+        0.217,
+        0.5
+      ],
+      "recall_any_type": 0.387,
+      "findings_per_review": 2.77,
+      "by_operator": {
+        "and_or": [
+          3,
+          7
+        ],
+        "arithmetic": [
+          1,
+          2
+        ],
+        "boundary": [
+          1,
+          6
+        ],
+        "drop_not": [
+          3,
+          3
+        ],
+        "negate_comparison": [
+          1,
+          8
+        ],
+        "return_none": [
+          2,
+          5
+        ]
+      }
+    },
+    "b4_context_llm": {
+      "located": 13,
+      "control": 1,
+      "detected": 13,
+      "recall": 0.419,
+      "recall_ci95": [
+        0.216,
+        0.654
+      ],
+      "recall_any_type": 0.419,
+      "findings_per_review": 2.16,
+      "by_operator": {
+        "and_or": [
+          3,
+          7
+        ],
+        "arithmetic": [
+          1,
+          2
+        ],
+        "boundary": [
+          1,
+          6
+        ],
+        "drop_not": [
+          2,
+          3
+        ],
+        "negate_comparison": [
+          4,
+          8
+        ],
+        "return_none": [
+          2,
+          5
+        ]
+      }
+    },
+    "full": {
+      "located": 7,
+      "control": 1,
+      "detected": 7,
+      "recall": 0.226,
+      "recall_ci95": [
+        0.086,
+        0.4
+      ],
+      "recall_any_type": 0.323,
+      "findings_per_review": 1.81,
+      "by_operator": {
+        "and_or": [
+          0,
+          7
+        ],
+        "arithmetic": [
+          1,
+          2
+        ],
+        "boundary": [
+          0,
+          6
+        ],
+        "drop_not": [
+          2,
+          3
+        ],
+        "negate_comparison": [
+          2,
+          8
+        ],
+        "return_none": [
+          2,
+          5
+        ]
+      }
+    },
+    "no_requirements": {
+      "located": 6,
+      "control": 1,
+      "detected": 6,
+      "recall": 0.194,
+      "recall_ci95": [
+        0.074,
+        0.333
+      ],
+      "recall_any_type": 0.419,
+      "findings_per_review": 1.68,
+      "by_operator": {
+        "and_or": [
+          0,
+          7
+        ],
+        "arithmetic": [
+          0,
+          2
+        ],
+        "boundary": [
+          0,
+          6
+        ],
+        "drop_not": [
+          2,
+          3
+        ],
+        "negate_comparison": [
+          2,
+          8
+        ],
+        "return_none": [
+          2,
+          5
+        ]
+      }
+    },
+    "no_execution": {
+      "located": 6,
+      "control": 0,
+      "detected": 6,
+      "recall": 0.194,
+      "recall_ci95": [
+        0.074,
+        0.333
+      ],
+      "recall_any_type": 0.387,
+      "findings_per_review": 1.52,
+      "by_operator": {
+        "and_or": [
+          0,
+          7
+        ],
+        "arithmetic": [
+          0,
+          2
+        ],
+        "boundary": [
+          0,
+          6
+        ],
+        "drop_not": [
+          2,
+          3
+        ],
+        "negate_comparison": [
+          2,
+          8
+        ],
+        "return_none": [
+          2,
+          5
+        ]
+      }
+    },
+    "no_ranking": {
+      "located": 11,
+      "control": 2,
+      "detected": 10,
+      "recall": 0.323,
+      "recall_ci95": [
+        0.175,
+        0.5
+      ],
+      "recall_any_type": 0.226,
+      "findings_per_review": 5.29,
+      "by_operator": {
+        "and_or": [
+          2,
+          7
+        ],
+        "arithmetic": [
+          1,
+          2
+        ],
+        "boundary": [
+          1,
+          6
+        ],
+        "drop_not": [
+          2,
+          3
+        ],
+        "negate_comparison": [
+          2,
+          8
+        ],
+        "return_none": [
+          2,
+          5
+        ]
+      }
+    }
+  },
+  "mcnemar_full_vs": {
+    "b1_static": {
+      "full_only": 7,
+      "other_only": 0,
+      "p": 0.0156
+    },
+    "b3_diff_llm": {
+      "full_only": 1,
+      "other_only": 5,
+      "p": 0.2188
+    },
+    "b4_context_llm": {
+      "full_only": 1,
+      "other_only": 7,
+      "p": 0.0703
+    },
+    "no_requirements": {
+      "full_only": 1,
+      "other_only": 0,
+      "p": 1.0
+    },
+    "no_execution": {
+      "full_only": 1,
+      "other_only": 0,
+      "p": 1.0
+    },
+    "no_ranking": {
+      "full_only": 1,
+      "other_only": 4,
+      "p": 0.375
+    }
+  },
+  "rows": [
+    {
+      "pr_id": 3081213025,
+      "fault": 0,
+      "operator": "and_or",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": true
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 5,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3081213025,
+      "fault": 1,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": true,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": true
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 4,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3081213025,
+      "fault": 2,
+      "operator": "and_or",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3097537453,
+      "fault": 0,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": true,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": true
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3115073079,
+      "fault": 0,
+      "operator": "return_none",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3115073079,
+      "fault": 1,
+      "operator": "and_or",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 5,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3118735492,
+      "fault": 0,
+      "operator": "return_none",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 5,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3118735492,
+      "fault": 1,
+      "operator": "boundary",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 5,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3118735492,
+      "fault": 2,
+      "operator": "arithmetic",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3118735492,
+      "fault": 3,
+      "operator": "and_or",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": true,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": true,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": true,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3118735492,
+      "fault": 4,
+      "operator": "return_none",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "full": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_requirements": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": true
+      },
+      "no_execution": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3134885336,
+      "fault": 0,
+      "operator": "boundary",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 5,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3134885336,
+      "fault": 1,
+      "operator": "return_none",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": true
+      },
+      "full": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": true
+      },
+      "no_requirements": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_execution": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3134885336,
+      "fault": 2,
+      "operator": "boundary",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 7,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3150091151,
+      "fault": 0,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": true,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": true
+      },
+      "full": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      },
+      "no_requirements": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      },
+      "no_execution": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "no_ranking": {
+        "located": true,
+        "control": true,
+        "any_type": false,
+        "n": 6,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3150091151,
+      "fault": 1,
+      "operator": "drop_not",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "full": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      },
+      "no_requirements": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      },
+      "no_execution": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 6,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3150091151,
+      "fault": 2,
+      "operator": "and_or",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": true
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 6,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3169431698,
+      "fault": 0,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3170016626,
+      "fault": 0,
+      "operator": "return_none",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 5,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 7,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3170016626,
+      "fault": 1,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": true
+      },
+      "full": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 5,
+        "detected": true
+      },
+      "no_requirements": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_execution": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 8,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3170016626,
+      "fault": 2,
+      "operator": "and_or",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 4,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 7,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3170016626,
+      "fault": 3,
+      "operator": "boundary",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 5,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 4,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 8,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3170016626,
+      "fault": 4,
+      "operator": "drop_not",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 4,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 8,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3265688919,
+      "fault": 0,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 7,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3265688919,
+      "fault": 1,
+      "operator": "boundary",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 4,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 7,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3265688919,
+      "fault": 2,
+      "operator": "and_or",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 4,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 8,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3265688919,
+      "fault": 3,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 7,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3265688919,
+      "fault": 4,
+      "operator": "negate_comparison",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 5,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": true,
+        "any_type": false,
+        "n": 2,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": true,
+        "any_type": false,
+        "n": 7,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3273378564,
+      "fault": 0,
+      "operator": "drop_not",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": true
+      },
+      "full": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "no_requirements": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_execution": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 4,
+        "detected": true
+      }
+    },
+    {
+      "pr_id": 3273378564,
+      "fault": 1,
+      "operator": "boundary",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "b4_context_llm": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 0,
+        "detected": false
+      },
+      "full": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 4,
+        "detected": false
+      }
+    },
+    {
+      "pr_id": 3273378564,
+      "fault": 2,
+      "operator": "arithmetic",
+      "b1_static": {
+        "located": false,
+        "control": false,
+        "any_type": false,
+        "n": 1,
+        "detected": false
+      },
+      "b3_diff_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": true
+      },
+      "b4_context_llm": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 1,
+        "detected": true
+      },
+      "full": {
+        "located": true,
+        "control": false,
+        "any_type": true,
+        "n": 3,
+        "detected": true
+      },
+      "no_requirements": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_execution": {
+        "located": false,
+        "control": false,
+        "any_type": true,
+        "n": 2,
+        "detected": false
+      },
+      "no_ranking": {
+        "located": true,
+        "control": false,
+        "any_type": false,
+        "n": 3,
+        "detected": true
+      }
+    }
+  ]
+}

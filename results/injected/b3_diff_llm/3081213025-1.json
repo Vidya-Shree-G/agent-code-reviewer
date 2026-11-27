@@ -1,0 +1,113 @@
+{
+ "pr_id": 3081213025,
+ "fault": 1,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "        summary=dict(server_call.summary) if server_call.summary is None else {}",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect conditional logic for summary initialization",
+   "explanation": "The conditional logic on line 752 is inverted. It should initialize summary to an empty dict when server_call.summary is NOT None, but instead it does the opposite. This will cause summary to be initialized to an empty dict when there's already summary data, and will use the actual summary data when there's none, which is backwards.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Summary merge doesn't handle None case properly",
+   "explanation": "The code attempts to deep copy call.summary or {} but doesn't properly handle the case where call.summary might be None. The current implementation will work, but the logic is confusing and could be more explicit about handling None values. The requirement is to allow summary edits and ensure they're persisted, but the current approach could be more robust in edge cases.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1358,
+   "quote": "def _deep_update(dst: dict, src: dict) -> None:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Custom deep merge implementation",
+   "explanation": "The PR introduces a custom `_deep_update` function for merging dictionaries instead of using a standard library approach. While functional, this adds complexity to the codebase for a relatively simple operation that could be handled more elegantly with existing utilities like `collections.ChainMap` or a more standard deep merge approach.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1358
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "weave/trace/weave_client.py",
+   "line": 752,
+   "quote": "        summary=dict(server_call.summary) if server_call.summary is None else {}",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect conditional logic for summary initialization",
+   "explanation": "The conditional logic on line 752 is inverted. It should initialize summary to an empty dict when server_call.summary is NOT None, but instead it does the opposite. This will cause summary to be initialized to an empty dict when there's already summary data, and will use the actual summary data when there's none, which is backwards.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 752
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "weave/trace/weave_client.py",
+   "line": 1356,
+   "quote": "merged_summary = copy.deepcopy(call.summary or {})",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Summary merge doesn't handle None case properly",
+   "explanation": "The code attempts to deep copy call.summary or {} but doesn't properly handle the case where call.summary might be None. The current implementation will work, but the logic is confusing and could be more explicit about handling None values. The requirement is to allow summary edits and ensure they're persisted, but the current approach could be more robust in edge cases.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1356
+  },
+  {
+   "type": "complexity",
+   "file": "weave/trace/weave_client.py",
+   "line": 1358,
+   "quote": "def _deep_update(dst: dict, src: dict) -> None:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Custom deep merge implementation",
+   "explanation": "The PR introduces a custom `_deep_update` function for merging dictionaries instead of using a standard library approach. While functional, this adds complexity to the codebase for a relatively simple operation that could be handled more elegantly with existing utilities like `collections.ChainMap` or a more standard deep merge approach.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 1358
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 6165,
+  "completion_tokens": 475,
+  "seconds": 2.8688279308844358,
+  "parse_failures": 0
+ },
+ "seconds": 2.9
+}

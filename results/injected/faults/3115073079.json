@@ -1,0 +1,21 @@
+{
+ "pr_id": 3115073079,
+ "repository": "static-frame/static-frame",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "static_frame/core/index_auto.py",
+   "line": 142,
+   "operator": "return_none",
+   "before": "            return explicit_constructor(labels, loc_is_iloc=True) # type: ignore",
+   "after": "            return None # type: ignore"
+  },
+  {
+   "file": "static_frame/core/index_auto.py",
+   "line": 129,
+   "operator": "and_or",
+   "before": "            if isinstance(explicit_constructor, type) and issubclass(explicit_constructor, IndexDatetime):",
+   "after": "            if isinstance(explicit_constructor, type) or issubclass(explicit_constructor, IndexDatetime):"
+  }
+ ]
+}

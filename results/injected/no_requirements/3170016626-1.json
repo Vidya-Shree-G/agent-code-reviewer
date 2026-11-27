@@ -1,0 +1,412 @@
+{
+ "pr_id": 3170016626,
+ "fault": 1,
+ "system": "no_requirements",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "complexity": {
+  "cc_head": 133,
+  "cc_base": 104,
+  "cc_delta": 29,
+  "functions": [
+   {
+    "file": "app/utils/config.py",
+    "function": "_merge_clients_with_env",
+    "line": 162,
+    "end_line": 182,
+    "complexity": 8,
+    "before": null,
+    "delta": 8,
+    "flagged": false
+   },
+   {
+    "file": "app/utils/config.py",
+    "function": "extract_gemini_clients_env",
+    "line": 140,
+    "end_line": 159,
+    "complexity": 6,
+    "before": null,
+    "delta": 6,
+    "flagged": false
+   },
+   {
+    "file": "app/services/pool.py",
+    "function": "GeminiClientPool.__init__",
+    "line": 12,
+    "end_line": 28,
+    "complexity": 3,
+    "before": null,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "app/services/pool.py",
+    "function": "GeminiClientPool.init",
+    "line": 30,
+    "end_line": 38,
+    "complexity": 3,
+    "before": null,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "app/services/pool.py",
+    "function": "GeminiClientPool.acquire",
+    "line": 41,
+    "end_line": 51,
+    "complexity": 3,
+    "before": null,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "app/services/client.py",
+    "function": "GeminiClientWrapper.process_conversation",
+    "line": 70,
+    "end_line": 86,
+    "complexity": 2,
+    "before": null,
+    "delta": 2,
+    "flagged": false
+   },
+   {
+    "file": "app/services/lmdb.py",
+    "function": "LMDBConversationStore.find",
+    "line": 174,
+    "end_line": 202,
+    "complexity": 6,
+    "before": 4,
+    "delta": 2,
+    "flagged": false
+   },
+   {
+    "file": "app/services/pool.py",
+    "function": "GeminiClientPool.status",
+    "line": 58,
+    "end_line": 60,
+    "complexity": 2,
+    "before": null,
+    "delta": 2,
+    "flagged": false
+   },
+   {
+    "file": "app/main.py",
+    "function": "lifespan",
+    "line": 13,
+    "end_line": 23,
+    "complexity": 3,
+    "before": 2,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "app/server/chat.py",
+    "function": "create_chat_completion",
+    "line": 51,
+    "end_line": 137,
+    "complexity": 12,
+    "before": 11,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "app/services/client.py",
+    "function": "GeminiClientWrapper.__init__",
+    "line": 14,
+    "end_line": 16,
+    "complexity": 1,
+    "before": null,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "app/services/pool.py",
+    "function": "GeminiClientPool.clients",
+    "line": 54,
+    "end_line": 56,
+    "complexity": 1,
+    "before": null,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "app/server/health.py",
+    "function": "health_check",
+    "line": 11,
+    "end_line": 33,
+    "complexity": 4,
+    "before": 4,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "app/services/lmdb.py",
+    "function": "hash_conversation",
+    "line": 24,
+    "end_line": 33,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "app/services/lmdb.py",
+    "function": "LMDBConversationStore.delete",
+    "line": 221,
+    "end_line": 254,
+    "complexity": 5,
+    "before": 5,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "app/services/lmdb.py",
+    "function": "LMDBConversationStore.keys",
+    "line": 256,
+    "end_line": 290,
+    "complexity": 8,
+    "before": 8,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "app/utils/config.py",
+    "function": "initialize_config",
+    "line": 185,
+    "end_line": 207,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "app/utils/config.py",
+    "function": "Config.settings_customise_sources",
+    "line": 125,
+    "end_line": 136,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "app/utils/logging.py",
+    "function": "setup_logging",
+    "line": 9,
+    "end_line": 40,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "app/services/lmdb.py",
+    "function": "LMDBConversationStore.store",
+    "line": 100,
+    "end_line": 146,
+    "complexity": 5,
+    "before": 6,
+    "delta": -1,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "app/services/pool.py"
+   },
+   "result": "error: no such directory app/services/pool.py"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "app"
+   },
+   "result": "__init__.py\nmain.py\nmodels/\nserver/\nservices/\nutils/"
+  },
+  {
+   "tool": "list_files",
+   "args": {
+    "path": "app/services"
+   },
+   "result": "__init__.py\nclient.py\nlmdb.py\npool.py"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/pool.py"
+   },
+   "result": "app/services/pool.py lines 1-60 of 60\n    1 from collections import deque\n    2 from typing import Dict, List, Optional\n    3 \n    4 from ..utils import g_config\n    5 from ..utils.singleton import Singleton\n    6 from .client import GeminiClientWrapper\n    7 \n    8 \n    9 class GeminiClientPool(metaclass=Singleton):\n   10     \"\"\"Pool of GeminiClient instances identified by unique ids.\"\"\"\n   11 \n   12     def __init__(self) -> None:\n   13         self._clients: List[GeminiClientWrapper] = []\n   14         self._id_map: Dict[str, GeminiClientWrapper] = {}\n   15         self._round_robin: deque[GeminiClientWrapper] = deque()\n   16 \n   17         if len(g_config.gemini.clients) != 0:\n   18             raise ValueError(\"No Gemini clients configured\")\n   19 \n   20         for c in g_config.gemini.clients:\n   21             client = GeminiClientWrapper(\n   22                 client_id=c.id,\n   23                 secure_1psid=c.secure_1psid,\n   24                 secure_1psidts=c.secure_1psidts,\n   25             )\n   26             self._clients.append(client)\n   27             self._id_map[c.id] = client\n   28             self._round_robin.append(client)\n   29 \n   30     async def init(self) -> None:\n   31         \"\"\"Initialize all clients in the pool.\"\"\"\n   32         for client in self._clients:\n   33             if not client.running:\n   34                 await client.init(\n   35                     timeout=g_config.gemini.timeout,\n   36                     auto_refresh=g_conf"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/server/chat.py",
+    "start": 50,
+    "end": 95
+   },
+   "result": "app/server/chat.py lines 50-95 of 231\n   50 @router.post(\"/v1/chat/completions\")\n   51 async def create_chat_completion(\n   52     request: ChatCompletionRequest,\n   53     api_key: str = Depends(verify_api_key),\n   54     tmp_dir: Path = Depends(get_temp_dir),\n   55 ):\n   56     pool = GeminiClientPool()\n   57     db = LMDBConversationStore()\n   58     model = Model.from_name(request.model)\n   59 \n   60     if len(request.messages) == 0:\n   61         raise HTTPException(\n   62             status_code=status.HTTP_400_BAD_REQUEST,\n   63             detail=\"At least one message is required in the conversation.\",\n   64         )\n   65 \n   66     # Check if conversation is reusable\n   67     session = None\n   68     client = None\n   69     if _check_reusable(request.messages):\n   70         try:\n   71             # Exclude the last message from user\n   72             if old_conv := db.find(model.model_name, request.messages[:-1]):\n   73                 client = pool.acquire(old_conv.client_id)\n   74                 session = client.start_chat(metadata=old_conv.metadata, model=model)\n   75         except Exception as e:\n   76             session = None\n   77             logger.warning(f\"Error checking LMDB for reusable session: {e}\")\n   78 \n   79     if session:\n   80         # Just send the last message to the existing session\n   81         model_input, files = await GeminiClientWrapper.process_message(\n   82             request.messages[-1], tmp_dir, tagged=False\n   83         "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/main.py"
+   },
+   "result": "app/main.py lines 1-40 of 40\n    1 from contextlib import asynccontextmanager\n    2 \n    3 from fastapi import FastAPI\n    4 from loguru import logger\n    5 \n    6 from .server.chat import router as chat_router\n    7 from .server.health import router as health_router\n    8 from .server.middleware import add_cors_middleware, add_exception_handler\n    9 from .services.pool import GeminiClientPool\n   10 \n   11 \n   12 @asynccontextmanager\n   13 async def lifespan(app: FastAPI):\n   14     try:\n   15         pool = GeminiClientPool()\n   16         await pool.init()\n   17     except Exception as e:\n   18         logger.exception(f\"Failed to initialize Gemini clients: {e}\")\n   19         raise\n   20 \n   21     logger.success(f\"Gemini clients initialized: {[c.id for c in pool.clients]}.\")\n   22     logger.success(\"Gemini API Server ready to serve requests.\")\n   23     yield\n   24 \n   25 \n   26 def create_app() -> FastAPI:\n   27     app = FastAPI(\n   28         title=\"Gemini API Server\",\n   29         description=\"OpenAI-compatible API for Gemini Web\",\n   30         version=\"1.0.0\",\n   31         lifespan=lifespan,\n   32     )\n   33 \n   34     add_cors_middleware(app)\n   35     add_exception_handler(app)\n   36 \n   37     app.include_router(health_router, tags=[\"Health\"])\n   38     app.include_router(chat_router, tags=[\"Chat\"])\n   39 \n   40     return app"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/pool.py",
+    "start": 15,
+    "end": 20
+   },
+   "result": "app/services/pool.py lines 15-20 of 60\n   15         self._round_robin: deque[GeminiClientWrapper] = deque()\n   16 \n   17         if len(g_config.gemini.clients) != 0:\n   18             raise ValueError(\"No Gemini clients configured\")\n   19 \n   20         for c in g_config.gemini.clients:"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "No Gemini clients configured",
+    "code": "true"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/utils/config.py",
+    "start": 35,
+    "end": 45
+   },
+   "result": "app/utils/config.py lines 35-45 of 207\n   35 class GeminiConfig(BaseModel):\n   36     \"\"\"Gemini API configuration\"\"\"\n   37 \n   38     clients: list[GeminiClientSettings] = Field(\n   39         ..., description=\"List of Gemini client credential pairs\"\n   40     )\n   41     timeout: int = Field(default=60, ge=1, description=\"Init timeout\")\n   42     auto_refresh: bool = Field(True, description=\"Enable auto-refresh for Gemini cookies\")\n   43     refresh_interval: int = Field(\n   44         default=540, ge=1, description=\"Interval in seconds to refresh Gemini cookies\"\n   45     )"
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "app/services/pool.py",
+   "line": 17,
+   "quote": "if len(g_config.gemini.clients) != 0:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Logic error in client configuration check",
+   "explanation": "The condition `len(g_config.gemini.clients) != 0` raises an error when there are clients configured, which is backwards. It should raise an error when there are NO clients configured (i.e., when the length is 0). This will cause the application to crash when clients are actually configured, preventing normal operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 17,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code checks if there are no Gemini clients configured (len == 0) and raises an error in that case. However, the condition uses '!=' instead of '==', making it raise an error when clients ARE configured, which is backwards logic."
+  },
+  {
+   "type": "complexity",
+   "file": "app/server/chat.py",
+   "line": 73,
+   "quote": "client = pool.acquire(old_conv.client_id)",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Potential Client Acquisition Race Condition",
+   "explanation": "The code acquires a client from the pool using the client_id from a stored conversation. If that client ID is no longer valid in the current pool configuration, it will raise a ValueError. This introduces a potential race condition or inconsistency if the client configuration changes between when a conversation is stored and when it's retrieved.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 73,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "When retrieving a stored conversation, the code attempts to acquire a specific client from the pool using the client_id stored with the conversation. If that client ID no longer exists in the current pool configuration, it raises a ValueError. This could happen if the client configuration changed between storing and retrieving the conversation."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "app/services/pool.py",
+   "line": 17,
+   "quote": "if len(g_config.gemini.clients) != 0:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Logic error in client configuration check",
+   "explanation": "The condition `len(g_config.gemini.clients) != 0` raises an error when there are clients configured, which is backwards. It should raise an error when there are NO clients configured (i.e., when the length is 0). This will cause the application to crash when clients are actually configured, preventing normal operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 17,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code checks if there are no Gemini clients configured (len == 0) and raises an error in that case. However, the condition uses '!=' instead of '==', making it raise an error when clients ARE configured, which is backwards logic."
+  },
+  {
+   "type": "complexity",
+   "file": "app/services/pool.py",
+   "line": 17,
+   "quote": "if len(g_config.gemini.clients) != 0:\n            raise ValueError(\"No Gemini clients configured\")",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inverted Logic in Client Configuration Check",
+   "explanation": "The condition checks if the number of clients is NOT equal to zero and raises an error. This is inverted logic - it should check if the number of clients IS zero and raise an error in that case. This would cause the application to crash when no clients are configured, which contradicts the requirement to support multiple clients.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 18,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code checks if g_config.gemini.clients is empty (len == 0) and raises ValueError saying 'No Gemini clients configured'. This is correct logic - it should error when no clients exist. The claim states the logic is inverted, but the code actually implements correct behavior."
+  },
+  {
+   "type": "complexity",
+   "file": "app/server/chat.py",
+   "line": 73,
+   "quote": "client = pool.acquire(old_conv.client_id)",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Potential Client Acquisition Race Condition",
+   "explanation": "The code acquires a client from the pool using the client_id from a stored conversation. If that client ID is no longer valid in the current pool configuration, it will raise a ValueError. This introduces a potential race condition or inconsistency if the client configuration changes between when a conversation is stored and when it's retrieved.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 73,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "When retrieving a stored conversation, the code attempts to acquire a specific client from the pool using the client_id stored with the conversation. If that client ID no longer exists in the current pool configuration, it raises a ValueError. This could happen if the client configuration changed between storing and retrieving the conversation."
+  },
+  {
+   "type": "complexity",
+   "file": "app/services/lmdb.py",
+   "line": 188,
+   "quote": "for c in g_config.gemini.clients:\n            message_hash = hash_conversation(c.id, model, messages)\n            key = f\"{self.HASH_LOOKUP_PREFIX}{message_hash}\"\n            try:\n                with self._get_transaction(write=False) as txn:\n                    mapped = txn.get(key.encode(\"utf-8\"))\n                    if mapped:\n                        return self.get(mapped.decode(\"utf-8\"))  # type: ignore\n            except Exception as e:\n                logger.error(f\"Failed to retrieve messages by message list for client {c.id}: {e}\")\n                continue\n\n            if conv := self.get(message_hash):\n                return conv",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Inefficient Hash Lookup Loop",
+   "explanation": "The loop iterates through all configured clients to find a matching conversation hash. This is inefficient as it will perform multiple database lookups for each client. The requirement doesn't specify performance constraints, but this approach could be significantly slower with many clients.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 188,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code loops through all configured Gemini clients to find a conversation hash. For each client, it computes a hash and looks it up in the database. If found, it retrieves the conversation. This approach checks each client sequentially, potentially performing multiple database lookups per search."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 16,
+  "prompt_tokens": 135740,
+  "completion_tokens": 1974,
+  "seconds": 11.5230653998442,
+  "parse_failures": 0
+ },
+ "seconds": 11.5
+}

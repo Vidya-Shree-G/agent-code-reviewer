@@ -1,0 +1,42 @@
+{
+ "pr_id": 3118735492,
+ "repository": "a16z/halmos",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "src/halmos/memtrace.py",
+   "line": 19,
+   "operator": "return_none",
+   "before": "        return f\"{num / 1024:.1f}KiB\"",
+   "after": "        return None"
+  },
+  {
+   "file": "src/halmos/solve.py",
+   "line": 241,
+   "operator": "boundary",
+   "before": "            if args.verbose >= 1 or args.dump_smt_queries:",
+   "after": "            if args.verbose > 1 or args.dump_smt_queries:"
+  },
+  {
+   "file": "src/halmos/memtrace.py",
+   "line": 45,
+   "operator": "arithmetic",
+   "before": "        f\"[grey37]# {result_number + 1}:[/grey37] \" if result_number is not None else \"\"",
+   "after": "        f\"[grey37]# {result_number - 1}:[/grey37] \" if result_number is not None else \"\""
+  },
+  {
+   "file": "src/halmos/solve.py",
+   "line": 257,
+   "operator": "and_or",
+   "before": "            if args.verbose >= 1 or args.dump_smt_queries:",
+   "after": "            if args.verbose >= 1 and args.dump_smt_queries:"
+  },
+  {
+   "file": "src/halmos/solve.py",
+   "line": 38,
+   "operator": "return_none",
+   "before": "            return dump_dir.name",
+   "after": "            return None"
+  }
+ ]
+}

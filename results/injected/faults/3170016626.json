@@ -1,0 +1,42 @@
+{
+ "pr_id": 3170016626,
+ "repository": "Nativu5/Gemini-FastAPI",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "app/utils/config.py",
+   "line": 159,
+   "operator": "return_none",
+   "before": "    return env_overrides",
+   "after": "    return None"
+  },
+  {
+   "file": "app/services/pool.py",
+   "line": 17,
+   "operator": "negate_comparison",
+   "before": "        if len(g_config.gemini.clients) == 0:",
+   "after": "        if len(g_config.gemini.clients) != 0:"
+  },
+  {
+   "file": "app/server/chat.py",
+   "line": 102,
+   "operator": "and_or",
+   "before": "        assert session and client, \"Session and client not available\"",
+   "after": "        assert session or client, \"Session and client not available\""
+  },
+  {
+   "file": "app/utils/config.py",
+   "line": 173,
+   "operator": "boundary",
+   "before": "        if idx < len(result_clients):",
+   "after": "        if idx <= len(result_clients):"
+  },
+  {
+   "file": "app/server/health.py",
+   "line": 23,
+   "operator": "drop_not",
+   "before": "    if not all(client_status.values()):",
+   "after": "    if all(client_status.values()):"
+  }
+ ]
+}

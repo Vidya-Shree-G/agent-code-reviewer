@@ -1,0 +1,234 @@
+{
+ "pr_id": 3118735492,
+ "fault": 2,
+ "system": "no_requirements",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "complexity": {
+  "cc_head": 207,
+  "cc_base": 201,
+  "cc_delta": 6,
+  "functions": [
+   {
+    "file": "src/halmos/solve.py",
+    "function": "dirname",
+    "line": 34,
+    "end_line": 42,
+    "complexity": 3,
+    "before": null,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "src/halmos/solve.py",
+    "function": "FunctionContext.__post_init__",
+    "line": 218,
+    "end_line": 270,
+    "complexity": 8,
+    "before": 5,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "src/halmos/memtrace.py",
+    "function": "readable_size",
+    "line": 14,
+    "end_line": 21,
+    "complexity": 3,
+    "before": 3,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "src/halmos/memtrace.py",
+    "function": "pretty_frame_info",
+    "line": 41,
+    "end_line": 49,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "src/halmos/memtrace.py",
+    "function": "MemTracer.display_stats",
+    "line": 81,
+    "end_line": 106,
+    "complexity": 5,
+    "before": 5,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "src/halmos/solve.py",
+    "function": "PathContext.dump_file",
+    "line": 285,
+    "end_line": 289,
+    "complexity": 2,
+    "before": 2,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/halmos/config.py",
+    "start": 470,
+    "end": 490
+   },
+   "result": "src/halmos/config.py lines 470-490 of 976\n  470         group=debugging,\n  471     )\n  472 \n  473     dump_smt_queries: bool = arg(\n  474         help=\"dump SMT queries for assertion violations\",\n  475         global_default=False,\n  476         group=debugging,\n  477     )\n  478 \n  479     dump_smt_directory: str = arg(\n  480         help=\"directory to dump SMT queries (defaults to temporary directory)\",\n  481         global_default=\"\",\n  482         metavar=\"DIRECTORY_PATH\",\n  483         group=debugging,\n  484     )\n  485 \n  486     disable_gc: bool = arg(\n  487         help=\"disable Python's automatic garbage collection for cyclic objects. This does not affect reference counting based garbage collection.\",\n  488         global_default=False,\n  489         group=debugging,\n  490     )"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/halmos/solve.py",
+    "start": 1,
+    "end": 50
+   },
+   "result": "src/halmos/solve.py lines 1-50 of 591\n    1 import re\n    2 import subprocess\n    3 from concurrent.futures import ThreadPoolExecutor\n    4 from dataclasses import dataclass, field\n    5 from pathlib import Path\n    6 from tempfile import TemporaryDirectory\n    7 from types import MappingProxyType\n    8 from typing import Literal\n    9 \n   10 from z3 import CheckSatResult, Solver, sat, unknown, unsat\n   11 \n   12 from halmos.calldata import FunctionInfo\n   13 from halmos.config import Config as HalmosConfig\n   14 from halmos.logs import (\n   15     debug,\n   16     error,\n   17     warn,\n   18 )\n   19 from halmos.processes import (\n   20     ExecutorRegistry,\n   21     PopenExecutor,\n   22     PopenFuture,\n   23 )\n   24 from halmos.sevm import Address, Exec, SMTQuery\n   25 from halmos.utils import hexify\n   26 \n   27 EXIT_TIMEDOUT = 124\n   28 \n   29 \n   30 # Type alias for directory used for dumping SMT files\n   31 DumpDirectory = TemporaryDirectory | Path\n   32 \n   33 \n   34 def dirname(dump_dir: DumpDirectory) -> str:\n   35     \"\"\"Get the directory name from a DumpDirectory.\"\"\"\n   36     match dump_dir:\n   37         case TemporaryDirectory():\n   38             return dump_dir.name\n   39         case Path():\n   40             return str(dump_dir)\n   41         case _:\n   42             raise ValueError(f\"Unexpected dump directory type: {type(dump_dir)}\")\n   43 \n   44 \n   45 @dataclass\n   46 class ModelVariable:\n   47     full_name: str\n   48     variable_name: str\n   49    "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/halmos/solve.py",
+    "start": 210,
+    "end": 290
+   },
+   "result": "src/halmos/solve.py lines 210-290 of 591\n  210 \n  211     # map from path id to trace and call sequence\n  212     traces: dict[int, str] = field(default_factory=dict)\n  213     call_sequences: dict[int, str] = field(default_factory=dict)\n  214 \n  215     # map from path id to execution\n  216     exec_cache: dict[int, Exec] = field(default_factory=dict)\n  217 \n  218     def __post_init__(self):\n  219         args = self.args\n  220 \n  221         # create a directory for dumping solver files\n  222         prefix = (\n  223             f\"{self.info.name}-\"\n  224             if self.info.name\n  225             else f\"{self.contract_ctx.name}-constructor-\"\n  226         )\n  227 \n  228         if args.dump_smt_directory:\n  229             # use custom directory specified by user\n  230             custom_dir = Path(args.dump_smt_directory)\n  231 \n  232             # create the directory if it doesn't exist\n  233             custom_dir.mkdir(parents=True, exist_ok=True)\n  234 \n  235             # create a subdirectory with the prefix for this function/contract\n  236             function_dir = custom_dir / prefix.rstrip(\"-\")\n  237             function_dir.mkdir(parents=True, exist_ok=True)\n  238 \n  239             dump_dir = function_dir\n  240 \n  241             if args.verbose >= 1 or args.dump_smt_queries:\n  242                 print(f\"Generating SMT queries in {function_dir}\")\n  243         else:\n  244             # use temporary directory (existing behavior)\n  245             # if "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/halmos/solve.py",
+    "start": 160,
+    "end": 170
+   },
+   "result": "src/halmos/solve.py lines 160-170 of 591\n  160         object.__setattr__(self, \"inv_ctx\", ctx)\n  161 \n  162 \n  163 @dataclass(frozen=True)\n  164 class SolvingContext:\n  165     # directory for dumping solver files\n  166     dump_dir: DumpDirectory\n  167 \n  168     # shared solver executor for all paths in the same function\n  169     executor: PopenExecutor = field(default_factory=PopenExecutor)\n  170 "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "dump_smt_directory",
+    "start": 1,
+    "end": 100
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'start')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "dump_smt_directory"
+   },
+   "result": "src/halmos/config.py:479: dump_smt_directory: str = arg(\nsrc/halmos/solve.py:228: if args.dump_smt_directory:\nsrc/halmos/solve.py:230: custom_dir = Path(args.dump_smt_directory)"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "src/halmos/solve.py",
+    "start": 284,
+    "end": 290
+   },
+   "result": "src/halmos/solve.py lines 284-290 of 591\n  284     @property\n  285     def dump_file(self) -> Path:\n  286         refined_str = \".refined\" if self.is_refined else \"\"\n  287         filename = f\"{self.path_id}{refined_str}.smt2\"\n  288 \n  289         return Path(dirname(self.solving_ctx.dump_dir)) / filename\n  290 "
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "FunctionContext"
+   },
+   "result": "src/halmos/__main__.py:103: FunctionContext,\nsrc/halmos/__main__.py:288: def deploy_test(ctx: FunctionContext, sevm: SEVM) -> Exec:\nsrc/halmos/__main__.py:358: def setup(ctx: FunctionContext) -> Exec:\nsrc/halmos/__main__.py:739: ctx: FunctionContext, sevm: SEVM, message: Message, dyn_params: list\nsrc/halmos/__main__.py:747: The max tx depth to consider is specified in FunctionContext, which is given by --invariant-depth for invariant tests, and set to 0 for regular tests.\nsrc/halmos/__main__.py:771: def run_test(ctx: FunctionContext) -> TestResult:\nsrc/halmos/__main__.py:1407: setup_ctx = FunctionContext(\nsrc/halmos/__main__.py:1522: test_ctx = FunctionContext(\nsrc/halmos/solve.py:176: class FunctionContext:\nsrc/halmos/solve.py:196: # the FunctionContext initializes and owns the SolvingContext"
+  }
+ ],
+ "findings": [
+  {
+   "type": "complexity",
+   "file": "src/halmos/solve.py",
+   "line": 230,
+   "quote": "custom_dir = Path(args.dump_smt_directory)",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unvalidated path handling",
+   "explanation": "The code directly uses `Path(args.dump_smt_directory)` without validating that the path is a valid directory or that the user has write permissions. If the path is invalid or inaccessible, the program will crash later when trying to create subdirectories, which could be handled more gracefully.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 230,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "The code creates a Path object from user input and immediately calls mkdir() with parents=True, exist_ok=True. If the path is invalid or inaccessible, mkdir() will raise an exception that propagates up, causing the program to crash rather than handling it gracefully."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "src/halmos/solve.py",
+   "line": 258,
+   "quote": "print(f\"Generating SMT queries in {temp_dir.name}\")",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Incorrect variable reference in print statement",
+   "explanation": "In the else branch of the dump_smt_directory handling, the code prints `temp_dir.name` but the variable `temp_dir` is only defined in the else branch. However, there's a logic issue where `temp_dir` is only created when `not delete`, but the print statement is always executed. This could lead to a NameError if `delete` is True and the print statement is reached, though it's unlikely due to the conditional structure.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 258,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code creates a temporary directory only when 'delete' is False (i.e., when dump_smt_queries is enabled). However, the print statement on line 258 always executes when verbose >= 1 or dump_smt_queries is True, which could cause a NameError if temp_dir was never created. The variable temp_dir is only defined in the else branch, but the print statement is outside any conditional block."
+  },
+  {
+   "type": "complexity",
+   "file": "src/halmos/solve.py",
+   "line": 241,
+   "quote": "if args.verbose >= 1 or args.dump_smt_queries:",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Duplicated conditional logic",
+   "explanation": "The conditional check `if args.verbose >= 1 or args.dump_smt_queries:` appears twice in the FunctionContext.__post_init__ method (lines 241 and 257). This duplication increases complexity and makes it harder to maintain consistent behavior. The logic should be consolidated into a single check with a clear variable assignment.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 241,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code creates either a custom directory or a temporary directory for SMT file dumping based on whether --dump-smt-directory is specified. When specified, it creates the directory and subdirectory structure, otherwise uses a temporary directory. Both paths print the dump location and handle cleanup differently."
+  },
+  {
+   "type": "complexity",
+   "file": "src/halmos/solve.py",
+   "line": 230,
+   "quote": "custom_dir = Path(args.dump_smt_directory)",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Unvalidated path handling",
+   "explanation": "The code directly uses `Path(args.dump_smt_directory)` without validating that the path is a valid directory or that the user has write permissions. If the path is invalid or inaccessible, the program will crash later when trying to create subdirectories, which could be handled more gracefully.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 230,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "The code creates a Path object from user input and immediately calls mkdir() with parents=True, exist_ok=True. If the path is invalid or inaccessible, mkdir() will raise an exception that propagates up, causing the program to crash rather than handling it gracefully."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 14,
+  "prompt_tokens": 61101,
+  "completion_tokens": 1630,
+  "seconds": 8.99507348285988,
+  "parse_failures": 0
+ },
+ "seconds": 9.1
+}

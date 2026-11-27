@@ -1,0 +1,83 @@
+{
+ "pr_id": 3118735492,
+ "fault": 2,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "src/halmos/solve.py",
+   "line": 246,
+   "quote": "delete = not self.args.dump_smt_queries",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect cleanup logic for temporary directory",
+   "explanation": "The logic for determining whether to delete the temporary directory is inverted. When `dump_smt_queries` is enabled, the directory should NOT be deleted, but the current code sets `delete = not self.args.dump_smt_queries` which means it will delete when dumping is enabled. This will cause files to be deleted immediately after creation when the user wants to keep them.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 245
+  },
+  {
+   "type": "defect",
+   "file": "src/halmos/solve.py",
+   "line": 258,
+   "quote": "print(f\"Generating SMT queries in {temp_dir.name}\")",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect directory reference in print statement",
+   "explanation": "The print statement references `temp_dir.name` but the actual directory being used for dumping is stored in `dump_dir`. When using a custom directory, this will print the wrong path, misleading users about where files are actually being saved.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 258
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "src/halmos/solve.py",
+   "line": 246,
+   "quote": "delete = not self.args.dump_smt_queries",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect cleanup logic for temporary directory",
+   "explanation": "The logic for determining whether to delete the temporary directory is inverted. When `dump_smt_queries` is enabled, the directory should NOT be deleted, but the current code sets `delete = not self.args.dump_smt_queries` which means it will delete when dumping is enabled. This will cause files to be deleted immediately after creation when the user wants to keep them.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 245
+  },
+  {
+   "type": "defect",
+   "file": "src/halmos/solve.py",
+   "line": 258,
+   "quote": "print(f\"Generating SMT queries in {temp_dir.name}\")",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect directory reference in print statement",
+   "explanation": "The print statement references `temp_dir.name` but the actual directory being used for dumping is stored in `dump_dir`. When using a custom directory, this will print the wrong path, misleading users about where files are actually being saved.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 258
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 3435,
+  "completion_tokens": 304,
+  "seconds": 1.6434157527983189,
+  "parse_failures": 0
+ },
+ "seconds": 1.6
+}

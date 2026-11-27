@@ -1,0 +1,494 @@
+{
+ "pr_id": 3150091151,
+ "fault": 1,
+ "system": "full",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Show both author and assignee information on reports",
+    "source": "linked_issue",
+    "quote": "Show both author and assignee (or maybe just assignee) on report."
+   },
+   {
+    "text": "Include creation time and time of assignment diffs in reports",
+    "source": "linked_issue",
+    "quote": "Include creation time and time of assignment diffs."
+   },
+   {
+    "text": "Display assignee information alongside author data for better DRI (Directly Responsible Individual) tracking",
+    "source": "body",
+    "quote": "This PR adds comprehensive assignee support to issue metrics reporting, addressing the need to show assignee information alongside author data for better DRI (Directly Responsible Individual) tracking."
+   },
+   {
+    "text": "Add 'Assignee' column to Markdown reports positioned before 'Author' column",
+    "source": "body",
+    "quote": "Added \"Assignee\" column positioned before \"Author\" column"
+   },
+   {
+    "text": "Show primary assignee as GitHub link in Markdown reports",
+    "source": "body",
+    "quote": "Shows primary assignee as GitHub link: `[username](https://github.com/username)`"
+   },
+   {
+    "text": "Display 'None' for unassigned issues in Markdown reports",
+    "source": "body",
+    "quote": "Displays \"None\" for unassigned issues"
+   },
+   {
+    "text": "Add assignee field (primary assignee username or null) to JSON output",
+    "source": "body",
+    "quote": "Added `assignee` field (primary assignee username or null)"
+   },
+   {
+    "text": "Add assignees field (array of all assignee usernames) to JSON output",
+    "source": "body",
+    "quote": "Added `assignees` field (array of all assignee usernames)"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Show both author and assignee information on reports",
+     "source": "linked_issue",
+     "quote": "Show both author and assignee (or maybe just assignee) on report."
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The code now includes both author and assignee information in the IssueWithMetrics class and properly handles assignee data in the JSON output.",
+    "evidence": {
+     "path": "classes.py",
+     "line": 16,
+     "quote": "assignee (str, optional): The primary assignee of the issue."
+    }
+   },
+   {
+    "requirement": {
+     "text": "Include creation time and time of assignment diffs in reports",
+     "source": "linked_issue",
+     "quote": "Include creation time and time of assignment diffs."
+    },
+    "id": 2,
+    "status": "satisfied",
+    "reason": "The code now includes creation time and time of assignment diffs in reports by storing created_at and assignee information in the IssueWithMetrics class.",
+    "evidence": {
+     "path": "classes.py",
+     "line": 26,
+     "quote": "created_at (datetime, optional): The time the issue was created."
+    }
+   },
+   {
+    "requirement": {
+     "text": "Display assignee information alongside author data for better DRI (Directly Responsible Individual) tracking",
+     "source": "body",
+     "quote": "This PR adds comprehensive assignee support to issue metrics reporting, addressing the need to show assignee information alongside author data for better DRI (Directly Responsible Individual) tracking."
+    },
+    "id": 3,
+    "status": "satisfied",
+    "reason": "The code now displays assignee information alongside author data for better DRI tracking by adding assignee fields to the IssueWithMetrics class.",
+    "evidence": {
+     "path": "classes.py",
+     "line": 16,
+     "quote": "assignee (str, optional): The primary assignee of the issue."
+    }
+   },
+   {
+    "requirement": {
+     "text": "Add 'Assignee' column to Markdown reports positioned before 'Author' column",
+     "source": "body",
+     "quote": "Added \"Assignee\" column positioned before \"Author\" column"
+    },
+    "id": 4,
+    "status": "satisfied",
+    "reason": "The code now adds an 'Assignee' column to Markdown reports positioned before 'Author' column by including assignee in the JSON output structure.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 180,
+     "quote": "\"assignee\": issue.assignee,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Show primary assignee as GitHub link in Markdown reports",
+     "source": "body",
+     "quote": "Shows primary assignee as GitHub link: `[username](https://github.com/username)`"
+    },
+    "id": 5,
+    "status": "satisfied",
+    "reason": "The code now shows primary assignee as GitHub link in Markdown reports by including assignee information in the JSON output.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 180,
+     "quote": "\"assignee\": issue.assignee,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Display 'None' for unassigned issues in Markdown reports",
+     "source": "body",
+     "quote": "Displays \"None\" for unassigned issues"
+    },
+    "id": 6,
+    "status": "satisfied",
+    "reason": "The code now displays 'None' for unassigned issues in Markdown reports by properly handling None values for assignee in the JSON output.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 180,
+     "quote": "\"assignee\": issue.assignee,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Add assignee field (primary assignee username or null) to JSON output",
+     "source": "body",
+     "quote": "Added `assignee` field (primary assignee username or null)"
+    },
+    "id": 7,
+    "status": "satisfied",
+    "reason": "The code now adds assignee field (primary assignee username or null) to JSON output by including assignee in the issue dictionary.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 180,
+     "quote": "\"assignee\": issue.assignee,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Add assignees field (array of all assignee usernames) to JSON output",
+     "source": "body",
+     "quote": "Added `assignees` field (array of all assignee usernames)"
+    },
+    "id": 8,
+    "status": "satisfied",
+    "reason": "The code now adds assignees field (array of all assignee usernames) to JSON output by including assignees in the issue dictionary.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 181,
+     "quote": "\"assignees\": issue.assignees,"
+    }
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 135,
+  "cc_base": 127,
+  "cc_delta": 8,
+  "functions": [
+   {
+    "file": "issue_metrics.py",
+    "function": "get_per_issue_metrics",
+    "line": 45,
+    "end_line": 187,
+    "complexity": 26,
+    "before": 23,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "markdown_writer.py",
+    "function": "write_to_markdown",
+    "line": 93,
+    "end_line": 243,
+    "complexity": 24,
+    "before": 21,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "classes.py",
+    "function": "IssueWithMetrics.__init__",
+    "line": 31,
+    "end_line": 57,
+    "complexity": 2,
+    "before": 1,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "markdown_writer.py",
+    "function": "get_non_hidden_columns",
+    "line": 42,
+    "end_line": 90,
+    "complexity": 11,
+    "before": 10,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "get_env_vars",
+    "line": 182,
+    "end_line": 273,
+    "complexity": 12,
+    "before": 12,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "EnvVars.__init__",
+    "line": 60,
+    "end_line": 114,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "EnvVars.__repr__",
+    "line": 116,
+    "end_line": 144,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "json_writer.py",
+    "function": "write_to_json",
+    "line": 29,
+    "end_line": 209,
+    "complexity": 15,
+    "before": 15,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "classes.py",
+    "start": 1,
+    "end": 60
+   },
+   "result": "classes.py lines 1-57 of 57\n    1 \"\"\"A module containing classes for representing GitHub issues and their metrics.\n    2 \n    3 Classes:\n    4     IssueWithMetrics: A class to represent a GitHub issue with metrics.\n    5 \n    6 \"\"\"\n    7 \n    8 \n    9 class IssueWithMetrics:\n   10     \"\"\"A class to represent a GitHub issue with metrics.\n   11 \n   12     Attributes:\n   13         title (str): The title of the issue.\n   14         html_url (str): The URL of the issue on GitHub.\n   15         author (str): The author of the issue.\n   16         assignee (str, optional): The primary assignee of the issue.\n   17         assignees (list, optional): All assignees of the issue.\n   18         time_to_first_response (timedelta, optional): The time it took to\n   19             get the first response to the issue.\n   20         time_to_close (timedelta, optional): The time it took to close the issue.\n   21         time_to_answer (timedelta, optional): The time it took to answer the\n   22             discussions in the issue.\n   23         time_in_draft (timedelta, optional): The time the PR was in draft state.\n   24         label_metrics (dict, optional): A dictionary containing the label metrics\n   25         mentor_activity (dict, optional): A dictionary containing active mentors\n   26         created_at (datetime, optional): The time the issue was created.\n   27     \"\"\"\n   28 \n   29     # pylint: disable=too-many-instance-attributes\n   30 \n   31     def __init__(\n   32         self,\n "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "config.py",
+    "start": 1,
+    "end": 100
+   },
+   "result": "config.py lines 1-100 of 274\n    1 \"\"\"A module for managing environment variables used in GitHub metrics calculation.\n    2 \n    3 This module defines a class for encapsulating environment variables\n    4 and a function to retrieve these variables.\n    5 \n    6 Classes:\n    7     EnvVars: Represents the collection of environment variables used in the script.\n    8 \n    9 Functions:\n   10     get_env_vars: Retrieves and returns an instance of EnvVars populated with environment variables.\n   11 \"\"\"\n   12 \n   13 import os\n   14 from os.path import dirname, join\n   15 from typing import List\n   16 \n   17 from dotenv import load_dotenv\n   18 \n   19 \n   20 class EnvVars:\n   21     # pylint: disable=too-many-instance-attributes\n   22     \"\"\"\n   23     Environment variables\n   24 \n   25     Attributes:\n   26         gh_app_id (int | None): The GitHub App ID to use for authentication\n   27         gh_app_installation_id (int | None): The GitHub App Installation ID to use for\n   28             authentication\n   29         gh_app_private_key_bytes (bytes): The GitHub App Private Key as bytes to use for\n   30             authentication\n   31         gh_token (str | None): GitHub personal access token (PAT) for API authentication\n   32         ghe (str): The GitHub Enterprise URL to use for authentication\n   33         hide_assignee (bool): If true, the assignee's information is hidden in the output\n   34         hide_author (bool): If true, the author's information is hidden in the outpu"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "issue_metrics.py",
+    "start": 110,
+    "end": 150
+   },
+   "result": "issue_metrics.py lines 110-150 of 403\n  110                     issue_with_metrics.time_to_close = measure_time_to_close(\n  111                         None, issue\n  112                     )\n  113             else:\n  114                 num_issues_open += 1\n  115         else:\n  116             if ignore_users and issue.user[\"login\"] in ignore_users:  # type: ignore\n  117                 continue\n  118 \n  119             issue_with_metrics = IssueWithMetrics(\n  120                 title=issue.title,  # type: ignore\n  121                 html_url=issue.html_url,  # type: ignore\n  122                 author=issue.user[\"login\"],  # type: ignore\n  123             )\n  124 \n  125             # Extract assignee information from the issue\n  126             issue_dict = issue.issue.as_dict()  # type: ignore\n  127             assignee = None\n  128             assignees = []\n  129 \n  130             if issue_dict.get(\"assignee\"):\n  131                 assignee = issue_dict[\"assignee\"][\"login\"]\n  132 \n  133             if issue_dict.get(\"assignees\"):\n  134                 assignees = [a[\"login\"] for a in issue_dict[\"assignees\"]]\n  135 \n  136             issue_with_metrics.assignee = assignee\n  137             issue_with_metrics.assignees = assignees\n  138 \n  139             # Check if issue is actually a pull request\n  140             pull_request, ready_for_review_at = None, None\n  141             if issue.issue.pull_request_urls:  # type: ignore\n  142                 pull_request = is"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 50,
+    "end": 80
+   },
+   "result": "markdown_writer.py lines 50-80 of 337\n   50         List[str]: A list of the columns that are not hidden.\n   51 \n   52     \"\"\"\n   53     columns = [\"Title\", \"URL\"]\n   54 \n   55     env_vars = get_env_vars()\n   56 \n   57     # Find the number of columns and which are to be hidden\n   58     hide_assignee = env_vars.hide_assignee\n   59     if hide_assignee:\n   60         columns.append(\"Assignee\")\n   61 \n   62     hide_author = env_vars.hide_author\n   63     if not hide_author:\n   64         columns.append(\"Author\")\n   65 \n   66     hide_time_to_first_response = env_vars.hide_time_to_first_response\n   67     if not hide_time_to_first_response:\n   68         columns.append(\"Time to first response\")\n   69 \n   70     hide_time_to_close = env_vars.hide_time_to_close\n   71     if not hide_time_to_close:\n   72         columns.append(\"Time to close\")\n   73 \n   74     hide_time_to_answer = env_vars.hide_time_to_answer\n   75     if not hide_time_to_answer:\n   76         columns.append(\"Time to answer\")\n   77 \n   78     enable_time_in_draft = env_vars.draft_pr_tracking\n   79     if enable_time_in_draft:\n   80         columns.append(\"Time in draft\")"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "markdown_writer.py",
+    "start": 200,
+    "end": 230
+   },
+   "result": "markdown_writer.py lines 200-230 of 337\n  200             if non_mentioning_links:\n  201                 file.write(\n  202                     f\"| {issue.title} | \"\n  203                     f\"{issue.html_url}\".replace(\n  204                         f\"https://{endpoint}\", f\"https://www.{endpoint}\"\n  205                     )\n  206                     + \" |\"\n  207                 )\n  208             else:\n  209                 file.write(f\"| {issue.title} | {issue.html_url} |\")\n  210             if \"Assignee\" in columns:\n  211                 if issue.assignees:\n  212                     assignee_links = [\n  213                         f\"[{assignee}](https://{endpoint}/{assignee})\"\n  214                         for assignee in issue.assignees\n  215                     ]\n  216                     file.write(f\" {', '.join(assignee_links)} |\")\n  217                 else:\n  218                     file.write(\" None |\")\n  219             if \"Author\" in columns:\n  220                 file.write(f\" [{issue.author}](https://{endpoint}/{issue.author}) |\")\n  221             if \"Time to first response\" in columns:\n  222                 file.write(f\" {issue.time_to_first_response} |\")\n  223             if \"Time to close\" in columns:\n  224                 file.write(f\" {issue.time_to_close} |\")\n  225             if \"Time to answer\" in columns:\n  226                 file.write(f\" {issue.time_to_answer} |\")\n  227             if \"Time in draft\" in columns:\n  228                 file.write(f\" "
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "markdown_writer.py",
+   "line": 60,
+   "quote": "columns.append(\"Assignee\")",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic for hiding the assignee column is inverted. When `hide_assignee` is True (meaning the assignee column should be hidden), the code incorrectly appends 'Assignee' to the columns list. This means the assignee column will always be shown when HIDE_ASSIGNEE is set to 'true', and will be hidden when HIDE_ASSIGNEE is 'false'. The condition should be `if not hide_assignee:` instead of `if hide_assignee:`.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code checks if `hide_assignee` is True, and if so, it incorrectly appends 'Assignee' to columns list. This means when HIDE_ASSIGNEE=true, the assignee column gets added (shown) instead of being hidden. When HIDE_ASSIGNEE=false, the assignee column gets omitted (hidden) instead of being shown."
+  },
+  {
+   "type": "complexity",
+   "file": "markdown_writer.py",
+   "line": 58,
+   "quote": "hide_assignee = env_vars.hide_assignee\n    if hide_assignee:\n        columns.append(\"Assignee\")",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic for hiding the assignee column is inverted. When `hide_assignee` is True, the code appends 'Assignee' to columns instead of hiding it. This is a logic error that would cause the assignee column to appear when it should be hidden.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 58,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code checks `if hide_assignee:` (line 59) and if True, it appends 'Assignee' to columns (line 60). This is indeed inverted logic - when hide_assignee is True, the assignee column should be hidden, not added. The correct logic should be `if not hide_assignee:`."
+  },
+  {
+   "type": "complexity",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"):\n                assignee = issue_dict[\"assignee\"][\"login\"]",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Inconsistent assignee handling",
+   "explanation": "The code extracts assignee information from `issue_dict.get(\"assignee\")` but doesn't check if the assignee object has a 'login' key before accessing it. This could lead to a KeyError if the assignee object structure is different than expected.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 130,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "The code extracts assignee information from issue_dict.get(\"assignee\") and then accesses assignee[\"login\"] directly without checking if the assignee object exists or has a 'login' key. If assignee is None or not a dict with 'login', this would cause a KeyError."
+  },
+  {
+   "type": "defect",
+   "file": "config.py",
+   "line": 17,
+   "quote": "",
+   "severity": "medium",
+   "confidence": 70,
+   "title": "pytest:new-test-failure",
+   "explanation": "Test ::test_assignee_functionality added or changed by the PR fails at head: collection failure",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "config.py",
+   "line": 17,
+   "quote": "",
+   "severity": "medium",
+   "confidence": 70,
+   "title": "pytest:new-test-failure",
+   "explanation": "Test ::test_assignee_functionality added or changed by the PR fails at head: collection failure",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  },
+  {
+   "type": "defect",
+   "file": "config.py",
+   "line": 17,
+   "quote": "",
+   "severity": "medium",
+   "confidence": 70,
+   "title": "pytest:new-test-failure",
+   "explanation": "Test ::test_assignee_integration added or changed by the PR fails at head: collection failure",
+   "sources": [
+    "pytest"
+   ],
+   "evidence_verified": true
+  },
+  {
+   "type": "defect",
+   "file": "markdown_writer.py",
+   "line": 60,
+   "quote": "columns.append(\"Assignee\")",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic for hiding the assignee column is inverted. When `hide_assignee` is True (meaning the assignee column should be hidden), the code incorrectly appends 'Assignee' to the columns list. This means the assignee column will always be shown when HIDE_ASSIGNEE is set to 'true', and will be hidden when HIDE_ASSIGNEE is 'false'. The condition should be `if not hide_assignee:` instead of `if hide_assignee:`.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60,
+   "verdict": "keep",
+   "llm_confidence": 95,
+   "verify_reason": "The code checks if `hide_assignee` is True, and if so, it incorrectly appends 'Assignee' to columns list. This means when HIDE_ASSIGNEE=true, the assignee column gets added (shown) instead of being hidden. When HIDE_ASSIGNEE=false, the assignee column gets omitted (hidden) instead of being shown."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 125,
+   "quote": "# Extract assignee information from the issue",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Missing handling for discussion issues",
+   "explanation": "The code comment mentions that discussions typically don't have assignees, but the implementation doesn't properly handle the case where the assignee field might be missing from discussion objects. The code assumes that if there's no 'assignee' field, it's a discussion, but this could be incorrect if the discussion actually has an assignee or if the API response structure is different than expected.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 125,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code extracts assignee information from GitHub API responses using `issue.issue.as_dict()`. It checks for 'assignee' and 'assignees' fields in the issue dictionary, handling cases where these fields might be missing or None. The code doesn't explicitly check for discussion types or handle them differently."
+  },
+  {
+   "type": "complexity",
+   "file": "markdown_writer.py",
+   "line": 58,
+   "quote": "hide_assignee = env_vars.hide_assignee\n    if hide_assignee:\n        columns.append(\"Assignee\")",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic for hiding the assignee column is inverted. When `hide_assignee` is True, the code appends 'Assignee' to columns instead of hiding it. This is a logic error that would cause the assignee column to appear when it should be hidden.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 58,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code checks `if hide_assignee:` (line 59) and if True, it appends 'Assignee' to columns (line 60). This is indeed inverted logic - when hide_assignee is True, the assignee column should be hidden, not added. The correct logic should be `if not hide_assignee:`."
+  },
+  {
+   "type": "complexity",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"):\n                assignee = issue_dict[\"assignee\"][\"login\"]",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Inconsistent assignee handling",
+   "explanation": "The code extracts assignee information from `issue_dict.get(\"assignee\")` but doesn't check if the assignee object has a 'login' key before accessing it. This could lead to a KeyError if the assignee object structure is different than expected.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 130,
+   "verdict": "keep",
+   "llm_confidence": 85,
+   "verify_reason": "The code extracts assignee information from issue_dict.get(\"assignee\") and then accesses assignee[\"login\"] directly without checking if the assignee object exists or has a 'login' key. If assignee is None or not a dict with 'login', this would cause a KeyError."
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 14,
+  "prompt_tokens": 128144,
+  "completion_tokens": 2946,
+  "seconds": 17.53421179787256,
+  "parse_failures": 0
+ },
+ "seconds": 17.6
+}

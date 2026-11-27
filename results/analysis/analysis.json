@@ -1,0 +1,126 @@
+{
+  "prs": 19,
+  "stability": {
+    "b3_diff_llm": {
+      "mean_jaccard": 0.642,
+      "pairs": 51,
+      "empty_reviews": 7,
+      "reviews": 57
+    },
+    "b4_context_llm": {
+      "mean_jaccard": 0.473,
+      "pairs": 54,
+      "empty_reviews": 10,
+      "reviews": 57
+    },
+    "full": {
+      "mean_jaccard": 0.37,
+      "pairs": 41,
+      "empty_reviews": 20,
+      "reviews": 57
+    },
+    "no_requirements": {
+      "mean_jaccard": 0.248,
+      "pairs": 39,
+      "empty_reviews": 26,
+      "reviews": 57
+    },
+    "no_execution": {
+      "mean_jaccard": 0.271,
+      "pairs": 32,
+      "empty_reviews": 32,
+      "reviews": 57
+    }
+  },
+  "agreement_with_full": {
+    "b3_diff_llm": 0.286,
+    "b4_context_llm": 0.444
+  },
+  "type_mix": {
+    "b3_diff_llm": {
+      "requirement_mismatch": 71,
+      "defect": 32,
+      "complexity": 17
+    },
+    "b4_context_llm": {
+      "requirement_mismatch": 58,
+      "complexity": 27,
+      "defect": 20
+    },
+    "full": {
+      "requirement_mismatch": 24,
+      "defect": 24,
+      "complexity": 15
+    },
+    "no_requirements": {
+      "complexity": 10,
+      "defect": 23,
+      "requirement_mismatch": 17
+    },
+    "no_execution": {
+      "defect": 14,
+      "requirement_mismatch": 14,
+      "complexity": 8
+    }
+  },
+  "full_funnel": {
+    "raw": 216,
+    "evidence_verified": 208,
+    "verdict_keep": 55,
+    "final": 63,
+    "verdict_reject": 135,
+    "verdict_tool": 18,
+    "verdict_none": 8
+  },
+  "full_raw_by_source": {
+    "llm": 101,
+    "complexity": 84,
+    "tools": 18,
+    "requirement_check": 13
+  },
+  "requirements": {
+    "verdicts": {
+      "satisfied": 96,
+      "unclear": 19,
+      "violated": 13
+    },
+    "mean_requirements_per_pr": 2.61
+  },
+  "complexity": {
+    "prs": 19,
+    "rating_mean": 4.11,
+    "rating_counts": {
+      "5": 3,
+      "4": 15,
+      "3": 1
+    },
+    "spearman_rating_vs_cc_delta": -0.428,
+    "spearman_rating_vs_changed_lines": -0.454,
+    "spearman_cc_delta_vs_changed_lines": 0.742
+  },
+  "human_inline_overlap": {
+    "prs_with_inline_comments": 4,
+    "systems": {
+      "b3_diff_llm": {
+        "reviews_with_findings": 11,
+        "of_which_flag_a_human_commented_file": 9
+      },
+      "b4_context_llm": {
+        "reviews_with_findings": 12,
+        "of_which_flag_a_human_commented_file": 9
+      },
+      "full": {
+        "reviews_with_findings": 10,
+        "of_which_flag_a_human_commented_file": 9
+      },
+      "no_requirements": {
+        "reviews_with_findings": 7,
+        "of_which_flag_a_human_commented_file": 6
+      },
+      "no_execution": {
+        "reviews_with_findings": 6,
+        "of_which_flag_a_human_commented_file": 2
+      }
+    }
+  }
+}

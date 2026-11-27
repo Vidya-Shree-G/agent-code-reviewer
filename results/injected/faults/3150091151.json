@@ -1,0 +1,28 @@
+{
+ "pr_id": 3150091151,
+ "repository": "github/issue-metrics",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "markdown_writer.py",
+   "line": 210,
+   "operator": "negate_comparison",
+   "before": "            if \"Assignee\" in columns:",
+   "after": "            if \"Assignee\" not in columns:"
+  },
+  {
+   "file": "markdown_writer.py",
+   "line": 59,
+   "operator": "drop_not",
+   "before": "    if not hide_assignee:",
+   "after": "    if hide_assignee:"
+  },
+  {
+   "file": "classes.py",
+   "line": 50,
+   "operator": "and_or",
+   "before": "        self.assignees = assignees or []",
+   "after": "        self.assignees = assignees and []"
+  }
+ ]
+}

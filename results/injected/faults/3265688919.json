@@ -1,0 +1,42 @@
+{
+ "pr_id": 3265688919,
+ "repository": "lrzjason/T2ITrainer",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 617,
+   "operator": "negate_comparison",
+   "before": "                    if arg_type == bool:",
+   "after": "                    if arg_type != bool:"
+  },
+  {
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1694,
+   "operator": "boundary",
+   "before": "                    if args.dry_run and global_step >= 2:",
+   "after": "                    if args.dry_run and global_step > 2:"
+  },
+  {
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1711,
+   "operator": "and_or",
+   "before": "                if args.dry_run and global_step >= 2:",
+   "after": "                if args.dry_run or global_step >= 2:"
+  },
+  {
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1232,
+   "operator": "negate_comparison",
+   "before": "    if args.algo.lower() not in [\"locon\", \"loha\", \"lokr\"]:",
+   "after": "    if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:"
+  },
+  {
+   "file": "train_flux_lora_ui_with_mask.py",
+   "line": 1094,
+   "operator": "negate_comparison",
+   "before": "    if args.algo.lower() in [\"locon\", \"loha\", \"lokr\"]:",
+   "after": "    if args.algo.lower() not in [\"locon\", \"loha\", \"lokr\"]:"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "pr_id": 3115073079,
+ "fault": 0,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 142,
+   "quote": "            return None # type: ignore",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect return value for IndexDefaultConstructorFactory",
+   "explanation": "When `explicit_constructor` is an instance of `IndexDefaultConstructorFactory`, the code returns `None` instead of the constructed index. This contradicts the requirement to use `loc_is_iloc=True` and will cause a crash or incorrect behavior when the function is expected to return an Index object. The return statement should return the result of the `default_constructor` call instead of `None`.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 142
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 142,
+   "quote": "            return None # type: ignore",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect return value for IndexDefaultConstructorFactory",
+   "explanation": "When `explicit_constructor` is an instance of `IndexDefaultConstructorFactory`, the code returns `None` instead of the constructed index. This contradicts the requirement to use `loc_is_iloc=True` and will cause a crash or incorrect behavior when the function is expected to return an Index object. The return statement should return the result of the `default_constructor` call instead of `None`.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 142
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 932,
+  "completion_tokens": 175,
+  "seconds": 0.9491236319299787,
+  "parse_failures": 0
+ },
+ "seconds": 0.9
+}

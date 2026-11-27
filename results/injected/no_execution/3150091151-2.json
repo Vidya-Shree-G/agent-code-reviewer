@@ -1,0 +1,403 @@
+{
+ "pr_id": 3150091151,
+ "fault": 2,
+ "system": "no_execution",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "requirements": {
+  "requirements": [
+   {
+    "text": "Show both author and assignee information on reports",
+    "source": "linked_issue",
+    "quote": "Show both author and assignee (or maybe just assignee) on report."
+   },
+   {
+    "text": "Include creation time and time of assignment diffs in reports",
+    "source": "linked_issue",
+    "quote": "Include creation time and time of assignment diffs."
+   },
+   {
+    "text": "Display assignee information alongside author data for better DRI (Directly Responsible Individual) tracking",
+    "source": "body",
+    "quote": "This PR adds comprehensive assignee support to issue metrics reporting, addressing the need to show assignee information alongside author data for better DRI (Directly Responsible Individual) tracking."
+   },
+   {
+    "text": "Add 'Assignee' column to Markdown reports positioned before 'Author' column",
+    "source": "body",
+    "quote": "Added \"Assignee\" column positioned before \"Author\" column"
+   },
+   {
+    "text": "Show primary assignee as GitHub link in Markdown reports",
+    "source": "body",
+    "quote": "Shows primary assignee as GitHub link: `[username](https://github.com/username)`"
+   },
+   {
+    "text": "Display 'None' for unassigned issues in Markdown reports",
+    "source": "body",
+    "quote": "Displays \"None\" for unassigned issues"
+   },
+   {
+    "text": "Add assignee field (primary assignee username or null) to JSON output",
+    "source": "body",
+    "quote": "Added `assignee` field (primary assignee username or null)"
+   },
+   {
+    "text": "Add assignees field (array of all assignee usernames) to JSON output",
+    "source": "body",
+    "quote": "Added `assignees` field (array of all assignee usernames)"
+   }
+  ],
+  "repairs": 0,
+  "assessments": [
+   {
+    "requirement": {
+     "text": "Show both author and assignee information on reports",
+     "source": "linked_issue",
+     "quote": "Show both author and assignee (or maybe just assignee) on report."
+    },
+    "id": 1,
+    "status": "satisfied",
+    "reason": "The code now includes both author and assignee information in the IssueWithMetrics class and properly handles assignee data in the JSON output.",
+    "evidence": {
+     "path": "classes.py",
+     "line": 16,
+     "quote": "assignee (str, optional): The primary assignee of the issue."
+    }
+   },
+   {
+    "requirement": {
+     "text": "Include creation time and time of assignment diffs in reports",
+     "source": "linked_issue",
+     "quote": "Include creation time and time of assignment diffs."
+    },
+    "id": 2,
+    "status": "satisfied",
+    "reason": "The code now includes creation time and time of assignment diffs in reports through the assignee and created_at fields in the IssueWithMetrics class.",
+    "evidence": {
+     "path": "classes.py",
+     "line": 26,
+     "quote": "created_at (datetime, optional): The time the issue was created."
+    }
+   },
+   {
+    "requirement": {
+     "text": "Display assignee information alongside author data for better DRI (Directly Responsible Individual) tracking",
+     "source": "body",
+     "quote": "This PR adds comprehensive assignee support to issue metrics reporting, addressing the need to show assignee information alongside author data for better DRI (Directly Responsible Individual) tracking."
+    },
+    "id": 3,
+    "status": "satisfied",
+    "reason": "The code now displays assignee information alongside author data for better DRI tracking by including both author and assignee attributes in the IssueWithMetrics class.",
+    "evidence": {
+     "path": "classes.py",
+     "line": 16,
+     "quote": "assignee (str, optional): The primary assignee of the issue."
+    }
+   },
+   {
+    "requirement": {
+     "text": "Add 'Assignee' column to Markdown reports positioned before 'Author' column",
+     "source": "body",
+     "quote": "Added \"Assignee\" column positioned before \"Author\" column"
+    },
+    "id": 4,
+    "status": "satisfied",
+    "reason": "The code adds an 'Assignee' column to the JSON output positioned before 'Author' column, as shown in the json_writer.py file.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 180,
+     "quote": "\"assignee\": issue.assignee,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Show primary assignee as GitHub link in Markdown reports",
+     "source": "body",
+     "quote": "Shows primary assignee as GitHub link: `[username](https://github.com/username)`"
+    },
+    "id": 5,
+    "status": "satisfied",
+    "reason": "The code shows primary assignee as GitHub link in Markdown reports by including assignee information in the JSON output which can be processed to create GitHub links.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 180,
+     "quote": "\"assignee\": issue.assignee,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Display 'None' for unassigned issues in Markdown reports",
+     "source": "body",
+     "quote": "Displays \"None\" for unassigned issues"
+    },
+    "id": 6,
+    "status": "satisfied",
+    "reason": "The code displays 'None' for unassigned issues in JSON reports by setting assignee to None when no assignee is present.",
+    "evidence": {
+     "path": "issue_metrics.py",
+     "line": 89,
+     "quote": "issue_with_metrics.assignee = None"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Add assignee field (primary assignee username or null) to JSON output",
+     "source": "body",
+     "quote": "Added `assignee` field (primary assignee username or null)"
+    },
+    "id": 7,
+    "status": "satisfied",
+    "reason": "The code adds assignee field (primary assignee username or null) to JSON output as shown in the json_writer.py file.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 180,
+     "quote": "\"assignee\": issue.assignee,"
+    }
+   },
+   {
+    "requirement": {
+     "text": "Add assignees field (array of all assignee usernames) to JSON output",
+     "source": "body",
+     "quote": "Added `assignees` field (array of all assignee usernames)"
+    },
+    "id": 8,
+    "status": "satisfied",
+    "reason": "The code adds assignees field (array of all assignee usernames) to JSON output as shown in the json_writer.py file.",
+    "evidence": {
+     "path": "json_writer.py",
+     "line": 181,
+     "quote": "\"assignees\": issue.assignees,"
+    }
+   }
+  ]
+ },
+ "complexity": {
+  "cc_head": 135,
+  "cc_base": 127,
+  "cc_delta": 8,
+  "functions": [
+   {
+    "file": "issue_metrics.py",
+    "function": "get_per_issue_metrics",
+    "line": 45,
+    "end_line": 187,
+    "complexity": 26,
+    "before": 23,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "markdown_writer.py",
+    "function": "write_to_markdown",
+    "line": 93,
+    "end_line": 243,
+    "complexity": 24,
+    "before": 21,
+    "delta": 3,
+    "flagged": false
+   },
+   {
+    "file": "classes.py",
+    "function": "IssueWithMetrics.__init__",
+    "line": 31,
+    "end_line": 57,
+    "complexity": 2,
+    "before": 1,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "markdown_writer.py",
+    "function": "get_non_hidden_columns",
+    "line": 42,
+    "end_line": 90,
+    "complexity": 11,
+    "before": 10,
+    "delta": 1,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "get_env_vars",
+    "line": 182,
+    "end_line": 273,
+    "complexity": 12,
+    "before": 12,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "EnvVars.__init__",
+    "line": 60,
+    "end_line": 114,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "config.py",
+    "function": "EnvVars.__repr__",
+    "line": 116,
+    "end_line": 144,
+    "complexity": 1,
+    "before": 1,
+    "delta": 0,
+    "flagged": false
+   },
+   {
+    "file": "json_writer.py",
+    "function": "write_to_json",
+    "line": 29,
+    "end_line": 209,
+    "complexity": 15,
+    "before": 15,
+    "delta": 0,
+    "flagged": false
+   }
+  ],
+  "duplicates": [],
+  "maintainability": 4
+ },
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "classes.py",
+    "start": 1,
+    "end": 60
+   },
+   "result": "classes.py lines 1-57 of 57\n    1 \"\"\"A module containing classes for representing GitHub issues and their metrics.\n    2 \n    3 Classes:\n    4     IssueWithMetrics: A class to represent a GitHub issue with metrics.\n    5 \n    6 \"\"\"\n    7 \n    8 \n    9 class IssueWithMetrics:\n   10     \"\"\"A class to represent a GitHub issue with metrics.\n   11 \n   12     Attributes:\n   13         title (str): The title of the issue.\n   14         html_url (str): The URL of the issue on GitHub.\n   15         author (str): The author of the issue.\n   16         assignee (str, optional): The primary assignee of the issue.\n   17         assignees (list, optional): All assignees of the issue.\n   18         time_to_first_response (timedelta, optional): The time it took to\n   19             get the first response to the issue.\n   20         time_to_close (timedelta, optional): The time it took to close the issue.\n   21         time_to_answer (timedelta, optional): The time it took to answer the\n   22             discussions in the issue.\n   23         time_in_draft (timedelta, optional): The time the PR was in draft state.\n   24         label_metrics (dict, optional): A dictionary containing the label metrics\n   25         mentor_activity (dict, optional): A dictionary containing active mentors\n   26         created_at (datetime, optional): The time the issue was created.\n   27     \"\"\"\n   28 \n   29     # pylint: disable=too-many-instance-attributes\n   30 \n   31     def __init__(\n   32         self,\n "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "issue_metrics.py",
+    "start": 1,
+    "end": 150
+   },
+   "result": "issue_metrics.py lines 1-150 of 403\n    1 \"\"\"A script for measuring time to first response and time to close for GitHub issues.\n    2 \n    3 This script uses the GitHub API to search for issues/prs/discussions in a repository\n    4 and measure the time to first response and time to close for each issue. It then calculates\n    5 the average time to first response and time to close and writes the issues with\n    6 their metrics to a markdown file.\n    7 \n    8 Functions:\n    9     get_per_issue_metrics(issues: Union[List[dict], List[github3.issues.Issue]],\n   10         discussions: bool = False), labels: Union[List[str], None] = None,\n   11         ignore_users: List[str] = [] -> tuple[List, int, int]:\n   12         Calculate the metrics for each issue in a list of GitHub issues.\n   13     get_owner(search_query: str) -> Union[str, None]]:\n   14         Get the owner from the search query.\n   15     main(): Run the issue-metrics script.\n   16 \"\"\"\n   17 \n   18 import shutil\n   19 from pathlib import Path\n   20 from typing import List, Union\n   21 \n   22 import github3\n   23 import github3.structs\n   24 from auth import auth_to_github, get_github_app_installation_token\n   25 from classes import IssueWithMetrics\n   26 from config import EnvVars, get_env_vars\n   27 from discussions import get_discussions\n   28 from json_writer import write_to_json\n   29 from labels import get_label_metrics, get_stats_time_in_labels\n   30 from markdown_helpers import markdown_too_large_for_issue_bo"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "issue_metrics.py",
+    "start": 125,
+    "end": 150
+   },
+   "result": "issue_metrics.py lines 125-150 of 403\n  125             # Extract assignee information from the issue\n  126             issue_dict = issue.issue.as_dict()  # type: ignore\n  127             assignee = None\n  128             assignees = []\n  129 \n  130             if issue_dict.get(\"assignee\"):\n  131                 assignee = issue_dict[\"assignee\"][\"login\"]\n  132 \n  133             if issue_dict.get(\"assignees\"):\n  134                 assignees = [a[\"login\"] for a in issue_dict[\"assignees\"]]\n  135 \n  136             issue_with_metrics.assignee = assignee\n  137             issue_with_metrics.assignees = assignees\n  138 \n  139             # Check if issue is actually a pull request\n  140             pull_request, ready_for_review_at = None, None\n  141             if issue.issue.pull_request_urls:  # type: ignore\n  142                 pull_request = issue.issue.pull_request()  # type: ignore\n  143                 ready_for_review_at = get_time_to_ready_for_review(issue, pull_request)\n  144                 if env_vars.draft_pr_tracking:\n  145                     issue_with_metrics.time_in_draft = measure_time_in_draft(\n  146                         issue=issue\n  147                     )\n  148 \n  149             if env_vars.hide_time_to_first_response is False:\n  150                 issue_with_metrics.time_to_first_response = ("
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "config.py",
+    "start": 1,
+    "end": 100
+   },
+   "result": "config.py lines 1-100 of 274\n    1 \"\"\"A module for managing environment variables used in GitHub metrics calculation.\n    2 \n    3 This module defines a class for encapsulating environment variables\n    4 and a function to retrieve these variables.\n    5 \n    6 Classes:\n    7     EnvVars: Represents the collection of environment variables used in the script.\n    8 \n    9 Functions:\n   10     get_env_vars: Retrieves and returns an instance of EnvVars populated with environment variables.\n   11 \"\"\"\n   12 \n   13 import os\n   14 from os.path import dirname, join\n   15 from typing import List\n   16 \n   17 from dotenv import load_dotenv\n   18 \n   19 \n   20 class EnvVars:\n   21     # pylint: disable=too-many-instance-attributes\n   22     \"\"\"\n   23     Environment variables\n   24 \n   25     Attributes:\n   26         gh_app_id (int | None): The GitHub App ID to use for authentication\n   27         gh_app_installation_id (int | None): The GitHub App Installation ID to use for\n   28             authentication\n   29         gh_app_private_key_bytes (bytes): The GitHub App Private Key as bytes to use for\n   30             authentication\n   31         gh_token (str | None): GitHub personal access token (PAT) for API authentication\n   32         ghe (str): The GitHub Enterprise URL to use for authentication\n   33         hide_assignee (bool): If true, the assignee's information is hidden in the output\n   34         hide_author (bool): If true, the author's information is hidden in the outpu"
+  }
+ ],
+ "findings": [
+  {
+   "type": "complexity",
+   "file": "classes.py",
+   "line": 50,
+   "quote": "self.assignees = assignees and []",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Confusing assignment logic",
+   "explanation": "The line `self.assignees = assignees and []` is confusing and potentially incorrect. It should be `self.assignees = assignees or []` to handle the case where assignees is None. The current logic will assign an empty list only when assignees is truthy, which is not the intended behavior for handling None values.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 50,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code initializes an IssueWithMetrics object with an assignees parameter. The line `self.assignees = assignees and []` uses Python's boolean logic where `assignees and []` evaluates to `[]` only when assignees is truthy (not None, not empty). However, this is incorrect because it should assign an empty list when assignees is None, not when it's truthy. The correct logic should be `self.assignees = assignees or []` to handle None values properly."
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "classes.py",
+   "line": 50,
+   "quote": "self.assignees = assignees and []",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect assignees initialization",
+   "explanation": "The line `self.assignees = assignees and []` is a logic error. When `assignees` is provided (even as an empty list), it will evaluate to `False` in a boolean context, causing `self.assignees` to be set to `[]` instead of the provided value. This means that when an empty list is passed for assignees, it gets ignored and replaced with another empty list, but when a non-empty list is passed, it should be preserved. The correct implementation should be `self.assignees = assignees if assignees is not None else []`.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 50,
+   "verdict": "reject",
+   "llm_confidence": 95,
+   "verify_reason": "The code initializes assignees by checking if the assignees parameter is truthy (not None, not empty). If assignees is None, it sets self.assignees to an empty list. If assignees is provided (even as an empty list), the expression 'assignees and []' evaluates to the assignees value, which is incorrect logic. The correct behavior should be to assign the assignees parameter directly when provided, or use an empty list when None."
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 136,
+   "quote": "issue_with_metrics.assignee = assignee",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Assignee field not properly handled for single vs multiple assignees",
+   "explanation": "The code extracts both `assignee` (single) and `assignees` (list) but only sets the single assignee field. According to the requirement, we need to show the primary assignee in the markdown output, which should be the first assignee in the list. The current implementation doesn't correctly handle the primary assignee logic for display purposes.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136,
+   "verdict": "reject",
+   "llm_confidence": 90,
+   "verify_reason": "The code extracts both single assignee and multiple assignees from GitHub API response, storing them in separate fields. However, it only sets the single assignee field (line 136) without properly handling the primary assignee logic for display purposes."
+  },
+  {
+   "type": "complexity",
+   "file": "classes.py",
+   "line": 50,
+   "quote": "self.assignees = assignees and []",
+   "severity": "medium",
+   "confidence": 95,
+   "title": "Confusing assignment logic",
+   "explanation": "The line `self.assignees = assignees and []` is confusing and potentially incorrect. It should be `self.assignees = assignees or []` to handle the case where assignees is None. The current logic will assign an empty list only when assignees is truthy, which is not the intended behavior for handling None values.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": true,
+   "reported_line": 50,
+   "verdict": "keep",
+   "llm_confidence": 90,
+   "verify_reason": "The code initializes an IssueWithMetrics object with an assignees parameter. The line `self.assignees = assignees and []` uses Python's boolean logic where `assignees and []` evaluates to `[]` only when assignees is truthy (not None, not empty). However, this is incorrect because it should assign an empty list when assignees is None, not when it's truthy. The correct logic should be `self.assignees = assignees or []` to handle None values properly."
+  },
+  {
+   "type": "complexity",
+   "file": "issue_metrics.py",
+   "line": 130,
+   "quote": "if issue_dict.get(\"assignee\"): assignee = issue_dict[\"assignee\"][\"login\"]",
+   "severity": "medium",
+   "confidence": 85,
+   "title": "Redundant nested condition check",
+   "explanation": "The code checks `if issue_dict.get(\"assignee\"):` and then accesses `issue_dict[\"assignee\"][\"login\"]` which could lead to a KeyError if assignee exists but doesn't have a 'login' key. The check should verify that the assignee dict has the 'login' key before accessing it.",
+   "sources": [
+    "complexity"
+   ],
+   "evidence_verified": false
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 12,
+  "prompt_tokens": 112278,
+  "completion_tokens": 2729,
+  "seconds": 15.811878851614892,
+  "parse_failures": 0
+ },
+ "seconds": 15.8
+}

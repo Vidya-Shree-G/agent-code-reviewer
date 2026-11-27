@@ -1,0 +1,53 @@
+{
+ "pr_id": 3169431698,
+ "fault": 0,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for preserving falsy model",
+   "explanation": "The fix changes the logic from `model if model else Model()` to `model if model is None else Model()`. This means that falsy models like empty strings, zero, or empty collections will now be replaced with a default Model() instead of being preserved. The requirement was to 'ensure state machine keeps a provided model even if it's falsy', but this change breaks that requirement by still replacing falsy values that aren't None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "statemachine/statemachine.py",
+   "line": 78,
+   "quote": "self.model = model if model is None else Model()",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for preserving falsy model",
+   "explanation": "The fix changes the logic from `model if model else Model()` to `model if model is None else Model()`. This means that falsy models like empty strings, zero, or empty collections will now be replaced with a default Model() instead of being preserved. The requirement was to 'ensure state machine keeps a provided model even if it's falsy', but this change breaks that requirement by still replacing falsy values that aren't None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 78
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 662,
+  "completion_tokens": 185,
+  "seconds": 0.8968098848126829,
+  "parse_failures": 0
+ },
+ "seconds": 0.9
+}

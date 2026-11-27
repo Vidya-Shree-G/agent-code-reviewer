@@ -1,0 +1,28 @@
+{
+ "pr_id": 3273378564,
+ "repository": "bugsink/bugsink",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "ingest/management/commands/vacuum_ingest_dir.py",
+   "line": 35,
+   "operator": "drop_not",
+   "before": "        if not os.path.exists(ingest_dir):",
+   "after": "        if os.path.exists(ingest_dir):"
+  },
+  {
+   "file": "ingest/tests.py",
+   "line": 910,
+   "operator": "boundary",
+   "before": "        if age_days > 0:",
+   "after": "        if age_days >= 0:"
+  },
+  {
+   "file": "ingest/management/commands/vacuum_ingest_dir.py",
+   "line": 68,
+   "operator": "arithmetic",
+   "before": "                        age_days = (time.time() - file_mtime) / (24 * 60 * 60)",
+   "after": "                        age_days = (time.time() + file_mtime) / (24 * 60 * 60)"
+  }
+ ]
+}

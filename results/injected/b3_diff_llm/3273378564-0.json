@@ -1,0 +1,53 @@
+{
+ "pr_id": 3273378564,
+ "fault": 0,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "defect",
+   "file": "ingest/management/commands/vacuum_ingest_dir.py",
+   "line": 36,
+   "quote": "            self.stdout.write(\"Ingest directory does not exist: {}\".format(ingest_dir))",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for directory existence check",
+   "explanation": "The code checks `if os.path.exists(ingest_dir):` and then writes a message saying the directory does not exist. This is backwards logic - it should be `if not os.path.exists(ingest_dir):` to properly handle the case where the directory doesn't exist. This will cause the command to proceed with an empty directory instead of exiting early when the directory is missing.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 36
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "ingest/management/commands/vacuum_ingest_dir.py",
+   "line": 36,
+   "quote": "            self.stdout.write(\"Ingest directory does not exist: {}\".format(ingest_dir))",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect logic for directory existence check",
+   "explanation": "The code checks `if os.path.exists(ingest_dir):` and then writes a message saying the directory does not exist. This is backwards logic - it should be `if not os.path.exists(ingest_dir):` to properly handle the case where the directory doesn't exist. This will cause the command to proceed with an empty directory instead of exiting early when the directory is missing.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 36
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 4590,
+  "completion_tokens": 189,
+  "seconds": 1.3937845220789313,
+  "parse_failures": 0
+ },
+ "seconds": 1.4
+}

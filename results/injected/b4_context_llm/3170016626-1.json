@@ -1,0 +1,124 @@
+{
+ "pr_id": 3170016626,
+ "fault": 1,
+ "system": "b4_context_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/pool.py",
+    "start": 1,
+    "end": 60
+   },
+   "result": "app/services/pool.py lines 1-60 of 60\n    1 from collections import deque\n    2 from typing import Dict, List, Optional\n    3 \n    4 from ..utils import g_config\n    5 from ..utils.singleton import Singleton\n    6 from .client import GeminiClientWrapper\n    7 \n    8 \n    9 class GeminiClientPool(metaclass=Singleton):\n   10     \"\"\"Pool of GeminiClient instances identified by unique ids.\"\"\"\n   11 \n   12     def __init__(self) -> None:\n   13         self._clients: List[GeminiClientWrapper] = []\n   14         self._id_map: Dict[str, GeminiClientWrapper] = {}\n   15         self._round_robin: deque[GeminiClientWrapper] = deque()\n   16 \n   17         if len(g_config.gemini.clients) != 0:\n   18             raise ValueError(\"No Gemini clients configured\")\n   19 \n   20         for c in g_config.gemini.clients:\n   21             client = GeminiClientWrapper(\n   22                 client_id=c.id,\n   23                 secure_1psid=c.secure_1psid,\n   24                 secure_1psidts=c.secure_1psidts,\n   25             )\n   26             self._clients.append(client)\n   27             self._id_map[c.id] = client\n   28             self._round_robin.append(client)\n   29 \n   30     async def init(self) -> None:\n   31         \"\"\"Initialize all clients in the pool.\"\"\"\n   32         for client in self._clients:\n   33             if not client.running:\n   34                 await client.init(\n   35                     timeout=g_config.gemini.timeout,\n   36                     auto_refresh=g_conf"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "GeminiClientPool",
+    "code": "true"
+   },
+   "result": "error: bad arguments (RepoTools._search() got an unexpected keyword argument 'code')"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "GeminiClientPool"
+   },
+   "result": "app/main.py:9: from .services.pool import GeminiClientPool\napp/main.py:15: pool = GeminiClientPool()\napp/server/chat.py:19: GeminiClientPool,\napp/server/chat.py:56: pool = GeminiClientPool()\napp/server/health.py:5: from ..services import GeminiClientPool, LMDBConversationStore\napp/server/health.py:12: pool = GeminiClientPool()\napp/services/__init__.py:3: from .pool import GeminiClientPool\napp/services/__init__.py:6: \"GeminiClientPool\",\napp/services/pool.py:9: class GeminiClientPool(metaclass=Singleton):"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/pool.py",
+    "start": 1,
+    "end": 20
+   },
+   "result": "app/services/pool.py lines 1-20 of 60\n    1 from collections import deque\n    2 from typing import Dict, List, Optional\n    3 \n    4 from ..utils import g_config\n    5 from ..utils.singleton import Singleton\n    6 from .client import GeminiClientWrapper\n    7 \n    8 \n    9 class GeminiClientPool(metaclass=Singleton):\n   10     \"\"\"Pool of GeminiClient instances identified by unique ids.\"\"\"\n   11 \n   12     def __init__(self) -> None:\n   13         self._clients: List[GeminiClientWrapper] = []\n   14         self._id_map: Dict[str, GeminiClientWrapper] = {}\n   15         self._round_robin: deque[GeminiClientWrapper] = deque()\n   16 \n   17         if len(g_config.gemini.clients) != 0:\n   18             raise ValueError(\"No Gemini clients configured\")\n   19 \n   20         for c in g_config.gemini.clients:"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/utils/config.py",
+    "start": 35,
+    "end": 45
+   },
+   "result": "app/utils/config.py lines 35-45 of 207\n   35 class GeminiConfig(BaseModel):\n   36     \"\"\"Gemini API configuration\"\"\"\n   37 \n   38     clients: list[GeminiClientSettings] = Field(\n   39         ..., description=\"List of Gemini client credential pairs\"\n   40     )\n   41     timeout: int = Field(default=60, ge=1, description=\"Init timeout\")\n   42     auto_refresh: bool = Field(True, description=\"Enable auto-refresh for Gemini cookies\")\n   43     refresh_interval: int = Field(\n   44         default=540, ge=1, description=\"Interval in seconds to refresh Gemini cookies\"\n   45     )"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/server/chat.py",
+    "start": 65,
+    "end": 95
+   },
+   "result": "app/server/chat.py lines 65-95 of 231\n   65 \n   66     # Check if conversation is reusable\n   67     session = None\n   68     client = None\n   69     if _check_reusable(request.messages):\n   70         try:\n   71             # Exclude the last message from user\n   72             if old_conv := db.find(model.model_name, request.messages[:-1]):\n   73                 client = pool.acquire(old_conv.client_id)\n   74                 session = client.start_chat(metadata=old_conv.metadata, model=model)\n   75         except Exception as e:\n   76             session = None\n   77             logger.warning(f\"Error checking LMDB for reusable session: {e}\")\n   78 \n   79     if session:\n   80         # Just send the last message to the existing session\n   81         model_input, files = await GeminiClientWrapper.process_message(\n   82             request.messages[-1], tmp_dir, tagged=False\n   83         )\n   84         logger.debug(f\"Found reusable session: {session.metadata}\")\n   85     else:\n   86         # Start a new session and concat messages into a single string\n   87         try:\n   88             client = pool.acquire()\n   89             session = client.start_chat(model=model)\n   90             model_input, files = await GeminiClientWrapper.process_conversation(\n   91                 request.messages, tmp_dir\n   92             )\n   93         except ValueError as e:\n   94             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))\n   95         except "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/pool.py",
+    "start": 15,
+    "end": 20
+   },
+   "result": "app/services/pool.py lines 15-20 of 60\n   15         self._round_robin: deque[GeminiClientWrapper] = deque()\n   16 \n   17         if len(g_config.gemini.clients) != 0:\n   18             raise ValueError(\"No Gemini clients configured\")\n   19 \n   20         for c in g_config.gemini.clients:"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "app/services/lmdb.py",
+    "start": 20,
+    "end": 35
+   },
+   "result": "app/services/lmdb.py lines 20-35 of 318\n   20     message_bytes = orjson.dumps(message_dict, option=orjson.OPT_SORT_KEYS)\n   21     return hashlib.sha256(message_bytes).hexdigest()\n   22 \n   23 \n   24 def hash_conversation(client_id: str, model: str, messages: List[Message]) -> str:\n   25     \"\"\"Generate a hash for a list of messages and client id.\"\"\"\n   26     # Create a combined hash from all individual message hashes\n   27     combined_hash = hashlib.sha256()\n   28     combined_hash.update(client_id.encode(\"utf-8\"))\n   29     combined_hash.update(model.encode(\"utf-8\"))\n   30     for message in messages:\n   31         message_hash = hash_message(message)\n   32         combined_hash.update(message_hash.encode(\"utf-8\"))\n   33     return combined_hash.hexdigest()\n   34 \n   35 "
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "app/services/pool.py",
+   "line": 17,
+   "quote": "if len(g_config.gemini.clients) != 0:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect condition for checking empty clients",
+   "explanation": "The condition checks if the number of clients is not equal to 0, which means it raises an error when there ARE clients configured. This is backwards - it should raise an error when there are NO clients configured (len == 0). This will cause the application to crash when clients are actually configured, preventing normal operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 17
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "app/services/pool.py",
+   "line": 17,
+   "quote": "if len(g_config.gemini.clients) != 0:",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect condition for checking empty clients",
+   "explanation": "The condition checks if the number of clients is not equal to 0, which means it raises an error when there ARE clients configured. This is backwards - it should raise an error when there are NO clients configured (len == 0). This will cause the application to crash when clients are actually configured, preventing normal operation.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 17
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 10,
+  "prompt_tokens": 112723,
+  "completion_tokens": 1242,
+  "seconds": 7.419024642324075,
+  "parse_failures": 0
+ },
+ "seconds": 7.4
+}

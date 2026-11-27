@@ -1,0 +1,83 @@
+{
+ "pr_id": 3115073079,
+ "fault": 1,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 129,
+   "quote": "if isinstance(explicit_constructor, type) or issubclass(explicit_constructor, IndexDatetime):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect condition for IndexDatetime validation",
+   "explanation": "The condition checks if explicit_constructor is a type OR if it's a subclass of IndexDatetime. This is logically incorrect because issubclass() expects both arguments to be types, but when explicit_constructor is a type, the condition will fail. The correct logic should be isinstance(explicit_constructor, type) and issubclass(explicit_constructor, IndexDatetime) to properly detect when a class (not an instance) is being used as a constructor.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 129
+  },
+  {
+   "type": "defect",
+   "file": "static_frame/core/index_auto.py",
+   "line": 136,
+   "quote": "return default_constructor(",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Potential attribute access error",
+   "explanation": "The code accesses explicit_constructor._name without checking if the attribute exists. If explicit_constructor doesn't have a _name attribute, this will raise an AttributeError. The code should use getattr() with a default value or check for the attribute existence first.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "requirement_mismatch",
+   "file": "static_frame/core/index_auto.py",
+   "line": 129,
+   "quote": "if isinstance(explicit_constructor, type) or issubclass(explicit_constructor, IndexDatetime):",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect condition for IndexDatetime validation",
+   "explanation": "The condition checks if explicit_constructor is a type OR if it's a subclass of IndexDatetime. This is logically incorrect because issubclass() expects both arguments to be types, but when explicit_constructor is a type, the condition will fail. The correct logic should be isinstance(explicit_constructor, type) and issubclass(explicit_constructor, IndexDatetime) to properly detect when a class (not an instance) is being used as a constructor.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 129
+  },
+  {
+   "type": "defect",
+   "file": "static_frame/core/index_auto.py",
+   "line": 136,
+   "quote": "return default_constructor(",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Potential attribute access error",
+   "explanation": "The code accesses explicit_constructor._name without checking if the attribute exists. If explicit_constructor doesn't have a _name attribute, this will raise an AttributeError. The code should use getattr() with a default value or check for the attribute existence first.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 136
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 941,
+  "completion_tokens": 314,
+  "seconds": 1.4314688900485635,
+  "parse_failures": 0
+ },
+ "seconds": 1.4
+}

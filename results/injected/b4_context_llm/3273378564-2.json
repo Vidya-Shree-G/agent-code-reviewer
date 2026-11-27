@@ -1,0 +1,107 @@
+{
+ "pr_id": 3273378564,
+ "fault": 2,
+ "system": "b4_context_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "tool_calls": [
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "ingest/management/commands/vacuum_ingest_dir.py",
+    "start": 1,
+    "end": 97
+   },
+   "result": "ingest/management/commands/vacuum_ingest_dir.py lines 1-97 of 97\n    1 import os\n    2 import re\n    3 import time\n    4 \n    5 from django.core.management.base import BaseCommand, CommandError\n    6 \n    7 from bugsink.app_settings import get_settings\n    8 \n    9 \n   10 class Command(BaseCommand):\n   11     help = \"Clean up old files from the ingest directory. Removes files older than specified days (default: 7).\"\n   12 \n   13     def add_arguments(self, parser):\n   14         parser.add_argument(\n   15             '--days',\n   16             type=int,\n   17             default=7,\n   18             help='Remove files older than this many days (default: 7)'\n   19         )\n   20         parser.add_argument(\n   21             '--dry-run',\n   22             action='store_true',\n   23             help='Show what would be deleted without actually deleting'\n   24         )\n   25 \n   26     def handle(self, *args, **options):\n   27         days = options['days']\n   28         dry_run = options['dry_run']\n   29 \n   30         if days < 0:\n   31             raise CommandError(\"Days must be a non-negative number\")\n   32 \n   33         ingest_dir = get_settings().INGEST_STORE_BASE_DIR\n   34 \n   35         if not os.path.exists(ingest_dir):\n   36             self.stdout.write(\"Ingest directory does not exist: {}\".format(ingest_dir))\n   37             return\n   38 \n   39         # Calculate cutoff time (files older than this will be removed)\n   40         cutoff_time = time.time() - (da"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "ingest/tests.py",
+    "start": 890,
+    "end": 1043
+   },
+   "result": "ingest/tests.py lines 890-1043 of 1043\n  890 \n  891 class VacuumIngestDirTestCase(TransactionTestCase):\n  892     \"\"\"Tests for the vacuum_ingest_dir management command\"\"\"\n  893 \n  894     def setUp(self):\n  895         # Create a temporary directory for testing\n  896         self.test_dir = tempfile.mkdtemp()\n  897         self.addCleanup(lambda: self._cleanup_test_dir())\n  898 \n  899     def _cleanup_test_dir(self):\n  900         import shutil\n  901         if os.path.exists(self.test_dir):\n  902             shutil.rmtree(self.test_dir)\n  903 \n  904     def _create_test_file(self, filename, age_days=0):\n  905         \"\"\"Create a test file with specified age\"\"\"\n  906         filepath = os.path.join(self.test_dir, filename)\n  907         with open(filepath, 'w') as f:\n  908             f.write(\"test data\")\n  909 \n  910         if age_days > 0:\n  911             # Set file modification time to age_days ago\n  912             old_time = time.time() - (age_days * 24 * 60 * 60)\n  913             os.utime(filepath, (old_time, old_time))\n  914 \n  915         return filepath\n  916 \n  917     def test_nonexistent_directory(self):\n  918         \"\"\"Test command behavior when ingest directory doesn't exist\"\"\"\n  919         nonexistent_dir = \"/tmp/nonexistent_ingest_dir\"\n  920         with override_settings(INGEST_STORE_BASE_DIR=nonexistent_dir):\n  921             out = io.StringIO()\n  922             call_command('vacuum_ingest_dir', stdout=out)\n  923             output = out.getvalue()\n "
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "pkg/mod.py",
+    "start": 1,
+    "end": 120
+   },
+   "result": "error: no such file pkg/mod.py"
+  },
+  {
+   "tool": "search",
+   "args": {
+    "pattern": "INGEST_STORE_BASE_DIR"
+   },
+   "result": "bugsink/app_settings.py:68: \"INGEST_STORE_BASE_DIR\": \"/tmp/bugsink/ingestion\",\ningest/filestore.py:10: return os.path.join(get_settings().INGEST_STORE_BASE_DIR, event_id)\ningest/management/commands/vacuum_ingest_dir.py:33: ingest_dir = get_settings().INGEST_STORE_BASE_DIR\ningest/tests.py:920: with override_settings(INGEST_STORE_BASE_DIR=nonexistent_dir):\ningest/tests.py:937: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:960: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:983: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:1008: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:1018: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):\ningest/tests.py:1033: with override_settings(INGEST_STORE_BASE_DIR=self.test_dir):"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "ingest/management/commands/vacuum_ingest_dir.py",
+    "start": 64,
+    "end": 70
+   },
+   "result": "ingest/management/commands/vacuum_ingest_dir.py lines 64-70 of 97\n   64                 # Check file age\n   65                 try:\n   66                     file_mtime = os.path.getmtime(filepath)\n   67                     if file_mtime < cutoff_time:\n   68                         age_days = (time.time() + file_mtime) / (24 * 60 * 60)\n   69                         if dry_run:\n   70                             self.stdout.write(\"Would remove: {} (age: {:.1f} days)\".format(filename, age_days))"
+  },
+  {
+   "tool": "read_file",
+   "args": {
+    "path": "ingest/management/commands/vacuum_ingest_dir.py",
+    "start": 68,
+    "end": 68
+   },
+   "result": "ingest/management/commands/vacuum_ingest_dir.py lines 68-68 of 97\n   68                         age_days = (time.time() + file_mtime) / (24 * 60 * 60)"
+  }
+ ],
+ "findings": [
+  {
+   "type": "defect",
+   "file": "ingest/management/commands/vacuum_ingest_dir.py",
+   "line": 68,
+   "quote": "age_days = (time.time() + file_mtime) / (24 * 60 * 60)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect age calculation",
+   "explanation": "The calculation for age_days is incorrect. It should be `(time.time() - file_mtime) / (24 * 60 * 60)` to get the difference in days, but instead it's adding the times which would produce a nonsensical result. This will cause incorrect age reporting in the output and potentially affect the logic if it were used elsewhere.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 68
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "ingest/management/commands/vacuum_ingest_dir.py",
+   "line": 68,
+   "quote": "age_days = (time.time() + file_mtime) / (24 * 60 * 60)",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect age calculation",
+   "explanation": "The calculation for age_days is incorrect. It should be `(time.time() - file_mtime) / (24 * 60 * 60)` to get the difference in days, but instead it's adding the times which would produce a nonsensical result. This will cause incorrect age reporting in the output and potentially affect the logic if it were used elsewhere.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 68
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 8,
+  "prompt_tokens": 59220,
+  "completion_tokens": 942,
+  "seconds": 5.512197423260659,
+  "parse_failures": 0
+ },
+ "seconds": 5.5
+}

@@ -1,0 +1,21 @@
+{
+ "pr_id": 3273378564,
+ "fault": 1,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [],
+ "raw_findings": [],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 4591,
+  "completion_tokens": 9,
+  "seconds": 0.515458770096302,
+  "parse_failures": 0
+ },
+ "seconds": 0.5
+}

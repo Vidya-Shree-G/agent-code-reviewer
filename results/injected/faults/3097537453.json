@@ -1,0 +1,14 @@
+{
+ "pr_id": 3097537453,
+ "repository": "meilisearch/meilisearch-mcp",
+ "seed": 572,
+ "faults": [
+  {
+   "file": "src/meilisearch_mcp/documents.py",
+   "line": 25,
+   "operator": "negate_comparison",
+   "before": "            if fields is not None:",
+   "after": "            if fields is None:"
+  }
+ ]
+}

@@ -20,7 +20,7 @@ The data comes from the AIDev-pop subset of AIDev.
 | `results/injected/` | Injected-fault recall. See [`SUMMARY.md`](results/injected/SUMMARY.md) |
 | `results/analysis/` | Label-free analyses (stability, ranking funnel, complexity). See [`ANALYSIS.md`](results/analysis/ANALYSIS.md) |
 | `docs/review_agent.md` | How the review agent and the evaluation work and how to run them |
-| `report/` | Final report (ACM sigconf) source and PDF |
+| `slides/` | Final presentation, generated from the result files by `slides/make_deck.py` (`pip install -e ".[slides]"`) |
 | `tests/` | Unit tests, including an injected-fault check for the static analyser |
 
 ## Quick start

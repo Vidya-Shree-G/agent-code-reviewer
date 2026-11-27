@@ -1,0 +1,113 @@
+{
+ "pr_id": 3150091151,
+ "fault": 1,
+ "system": "b3_diff_llm",
+ "model": "qwen3-coder-30b-q4_k_m",
+ "seed": 573,
+ "temperature": 0.3,
+ "env_status": "failed",
+ "executor_available": false,
+ "findings": [
+  {
+   "type": "defect",
+   "file": "markdown_writer.py",
+   "line": 60,
+   "quote": "columns.append(\"Assignee\")",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic in markdown_writer.py line 60 is inverted. It appends 'Assignee' to columns when hide_assignee is True, which means the assignee column is shown when it should be hidden. This should be 'if not hide_assignee: columns.append(\"Assignee\")'.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 89,
+   "quote": "issue_with_metrics.assignee = None",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect assignee handling for discussions",
+   "explanation": "The code sets assignee to None for discussions, but according to the requirement, discussions should be handled consistently with issues/PRs. The comment mentions discussions don't have assignees 'in the same way', but the implementation should still extract assignee information from the issue data rather than hardcoding to None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 89
+  },
+  {
+   "type": "complexity",
+   "file": "markdown_writer.py",
+   "line": 210,
+   "quote": "if \"Assignee\" in columns:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Duplicated assignee rendering logic",
+   "explanation": "The assignee rendering logic is duplicated in markdown_writer.py around lines 210-218. This logic should be extracted into a separate helper function to avoid duplication and improve maintainability, especially since it's also present in the test files.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 210
+  }
+ ],
+ "raw_findings": [
+  {
+   "type": "defect",
+   "file": "markdown_writer.py",
+   "line": 60,
+   "quote": "columns.append(\"Assignee\")",
+   "severity": "high",
+   "confidence": 90,
+   "title": "Incorrect logic for hiding assignee column",
+   "explanation": "The logic in markdown_writer.py line 60 is inverted. It appends 'Assignee' to columns when hide_assignee is True, which means the assignee column is shown when it should be hidden. This should be 'if not hide_assignee: columns.append(\"Assignee\")'.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 60
+  },
+  {
+   "type": "requirement_mismatch",
+   "file": "issue_metrics.py",
+   "line": 89,
+   "quote": "issue_with_metrics.assignee = None",
+   "severity": "high",
+   "confidence": 95,
+   "title": "Incorrect assignee handling for discussions",
+   "explanation": "The code sets assignee to None for discussions, but according to the requirement, discussions should be handled consistently with issues/PRs. The comment mentions discussions don't have assignees 'in the same way', but the implementation should still extract assignee information from the issue data rather than hardcoding to None.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 89
+  },
+  {
+   "type": "complexity",
+   "file": "markdown_writer.py",
+   "line": 210,
+   "quote": "if \"Assignee\" in columns:",
+   "severity": "medium",
+   "confidence": 80,
+   "title": "Duplicated assignee rendering logic",
+   "explanation": "The assignee rendering logic is duplicated in markdown_writer.py around lines 210-218. This logic should be extracted into a separate helper function to avoid duplication and improve maintainability, especially since it's also present in the test files.",
+   "sources": [
+    "llm"
+   ],
+   "evidence_verified": true,
+   "reported_line": 210
+  }
+ ],
+ "status": "ok",
+ "usage": {
+  "calls": 1,
+  "prompt_tokens": 11812,
+  "completion_tokens": 414,
+  "seconds": 3.5840821431484073,
+  "parse_failures": 0
+ },
+ "seconds": 3.6
+}
